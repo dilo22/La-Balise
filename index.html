@@ -3,14 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La Balise</title>
+  <title>Que voulez-vous faire ? · La Balise</title>
+  <meta name="description" content="La Balise : des vidéos courtes et gratuites pour apprendre le numérique du quotidien. Sans compte, sans cookie.">
+  <meta name="theme-color" content="#1E22AA">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/reglages.js"></script>
 </head>
 <body>
-  <main>
-    <h1>La Balise</h1>
-    <!-- Ton contenu ici -->
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="marque" href="#accueil" aria-label="La Balise, accueil">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M24 10 0 2v16ZM24 10 48 2v16Z" fill="#DEF772"/>
+        <path d="M19 19h10l3 23H16z" fill="#1E22AA"/>
+        <path d="M18 26.5h12l1 8H17z" fill="#005C52"/>
+        <circle cx="24" cy="10" r="8.5" fill="#DEF772" stroke="#fff" stroke-width="2"/>
+        <path d="M24 6.2v3.6M21.2 7.9a3.8 3.8 0 1 0 5.6 0" fill="none" stroke="#1E22AA" stroke-width="2" stroke-linecap="round"/>
+        <path d="M2 45q3.7-2.6 7.4 0t7.4 0 7.4 0 7.4 0 7.4 0 7.4 0" fill="none" stroke="#005C52" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span>La Balise</span>
+    </a>
+    <button class="ouvrir" id="ouvrir-reglages" type="button" aria-expanded="false" aria-controls="reglages" hidden>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 9h14M25 9h2M5 16h4M15 16h12M5 23h10M21 23h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="22" cy="9" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="18" cy="23" r="3"/></g></svg>
+      Réglages
+    </button>
+
+    <!-- Visible dès qu'un réglage est actif, même quand le panneau est fermé -->
+    <div class="normal" id="affichage-normal" hidden>
+      <button id="bouton-normal" type="button">Revenir à l'affichage normal</button>
+    </div>
+
+    <section class="reglages" id="reglages" aria-labelledby="reglages-titre" hidden>
+      <h2 id="reglages-titre">Réglages</h2>
+      <p>Touchez un choix. La page change tout de suite.</p>
+      <div class="groupes">
+        <fieldset>
+          <legend>Taille du texte</legend>
+          <label class="choix"><input type="radio" name="taille" value="100"><span>Normale</span></label>
+          <label class="choix"><input type="radio" name="taille" value="125"><span>Grande</span></label>
+          <label class="choix"><input type="radio" name="taille" value="150"><span>Très grande</span></label>
+          <label class="choix"><input type="radio" name="taille" value="200"><span>La plus grande</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Lecture</legend>
+          <label class="choix"><input type="radio" name="lecture" value="normale"><span>Normale</span></label>
+          <label class="choix"><input type="radio" name="lecture" value="espacee"><span>Texte espacé</span></label>
+          <label class="choix"><input type="radio" name="lecture" value="dys"><span>Lettres adaptées à la dyslexie</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Couleurs</legend>
+          <label class="choix"><input type="radio" name="couleurs" value="normales"><span>Normales</span></label>
+          <label class="choix"><input type="radio" name="couleurs" value="rouge-vert"><span>Je confonds le rouge et le vert</span></label>
+          <label class="choix"><input type="radio" name="couleurs" value="bleu-jaune"><span>Je confonds le bleu et le jaune</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Contraste</legend>
+          <label class="choix"><input type="checkbox" name="contraste" value="fort"><span>Couleurs plus fortes</span></label>
+        </fieldset>
+      </div>
+      <p>Vos réglages restent sur cet appareil. Rien n'est envoyé.</p>
+      <button class="bouton" id="fermer-reglages" type="button">Fermer les réglages</button>
+    </section>
+    <p class="lecteur" id="annonce" role="status"></p>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- Accueil : une question, six tuiles -->
+    <section id="accueil" aria-labelledby="question">
+      <h1 id="question" tabindex="-1">Que voulez-vous faire&nbsp;?</h1>
+      <p class="consigne">Touchez un dessin.</p>
+
+      <ul class="tuiles" role="list">
+        <li>
+          <a class="tuile" href="#se-deplacer">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="t" d="M12 50h9v7a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3zM43 50h9v7a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3zM3 22h5v13H6a3 3 0 0 1-3-3zM56 22h5v10a3 3 0 0 1-3 3h-2z"/>
+              <rect class="a" x="8" y="5" width="48" height="48" rx="8"/>
+              <path class="c" d="M14 19h36v17H14z"/>
+              <path class="l" d="M20 9.5h24v5H20z"/>
+              <circle class="l" cx="17" cy="45" r="3.5"/><circle class="l" cx="47" cy="45" r="3.5"/>
+              <path class="c" d="M26 43h12v4H26z"/>
+            </svg>
+            <span class="texte"><strong>Prendre le bus</strong>
+            <span class="detail">L'appli Mistral, le ticket, les horaires</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="tuile" href="#papiers-sante">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect class="a" x="3" y="11" width="58" height="42" rx="6"/>
+              <rect class="c" x="9" y="18" width="20" height="28" rx="3"/>
+              <circle class="t" cx="19" cy="27" r="5"/>
+              <path class="t" d="M10.5 44c.5-6.5 4-9.5 8.5-9.5s8 3 8.5 9.5z"/>
+              <path class="l" d="M35 19h20v5H35z"/>
+              <path class="c" d="M35 29h20v4H35zM35 38h13v4H35z"/>
+            </svg>
+            <span class="texte"><strong>Papiers, CAF et santé</strong>
+            <span class="detail">Mes aides, la CAF, Ameli, un médecin, le permis</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="tuile" href="#emploi">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="t" d="M21 18v-5a7 7 0 0 1 7-7h8a7 7 0 0 1 7 7v5h-6v-5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v5z"/>
+              <rect class="a" x="4" y="16" width="56" height="41" rx="6"/>
+              <path class="c" d="M4 33h56v4H4z"/>
+              <rect class="l" x="26" y="29" width="12" height="13" rx="2.5"/>
+            </svg>
+            <span class="texte"><strong>Trouver un travail</strong>
+            <span class="detail">France Travail, scanner et envoyer un document</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="tuile" href="#acheter-proteger">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="a" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z"/>
+              <path class="t" d="M32 3v58C18 56 8 45 8 30V12z"/>
+              <path class="lt" d="m20 32 9 9 16-18"/>
+            </svg>
+            <span class="texte"><strong>Acheter sans arnaque</strong>
+            <span class="detail">Reconnaître un faux SMS de la banque</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="tuile" href="#commune-culture">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="t" d="M30.5 2h3v15h-3z"/><path class="l o" d="M33.5 3h13l-3.5 4 3.5 4h-13z"/>
+              <path class="a" d="M32 14 59 28v5H5v-5z"/>
+              <path class="t" d="M9 33h46v22H9z"/>
+              <path class="c" d="M14 37h6v14h-6zM44 37h6v14h-6z"/>
+              <path class="l" d="M26 55V43a6 6 0 0 1 12 0v12z"/>
+              <path class="a" d="M4 54h56v6H4z"/>
+            </svg>
+            <span class="texte"><strong>Ma ville</strong>
+            <span class="detail">Ma mairie : adresse, horaires, téléphone</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="tuile aide" href="#aide">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle class="t" cx="45" cy="25" r="9"/>
+              <path class="t" d="M28 59c0-14 7-21 17-21s17 7 17 21z"/>
+              <circle class="a" cx="22" cy="17" r="11"/>
+              <path class="a" d="M2 59c0-17 8-26 20-26s20 9 20 26z"/>
+            </svg>
+            <span class="texte"><strong>Une personne pour m'aider</strong>
+            <span class="detail">Près de chez moi, gratuit</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Rubriques et tutoriels, remplis par js/main.js -->
+    <div id="page" hidden></div>
+
+    <!-- Page d'attente, tant que les rubriques ne sont pas construites -->
+    <section id="attente" aria-labelledby="attente-titre" hidden>
+      <h1 id="attente-titre" tabindex="-1"></h1>
+      <p class="consigne">Cette page n'est pas encore prête. Elle arrive bientôt.</p>
+      <a class="bouton" href="#accueil">Revenir à l'accueil</a>
+    </section>
+
   </main>
+
+  <footer class="pied">
+    <p>Gratuit. Sans compte. Sans cookie.</p>
+  </footer>
+
+  <script src="js/tutos.js"></script>
+  <script src="js/lieux.js"></script>
+  <script src="js/contours.js"></script>
+  <script src="js/carte.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

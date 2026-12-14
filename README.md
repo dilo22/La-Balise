@@ -8,7 +8,12 @@ Site statique (HTML, CSS, JavaScript) publié gratuitement avec GitHub Pages.
 ```
 index.html        Page d'accueil
 css/style.css     Styles
-js/main.js        Scripts
+js/main.js        Affichage des pages
+js/tutos.js       Textes des tutoriels (à modifier ici)
+js/lieux.js       Lieux d'aide par commune (à modifier ici)
+js/carte.js       Dessin de la carte (sans service extérieur)
+js/contours.js    Contours des communes (IGN, licence ouverte)
+js/reglages.js    Réglages d'affichage (taille, lecture, couleurs, contraste)
 videos/           Vidéos des tutoriels
 subs/             Sous-titres (.vtt)
 fonts/            Polices
