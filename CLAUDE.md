@@ -30,8 +30,9 @@ proprement dans ce dépôt, sans le copier tel quel.
 ## Parcours clés
 
 1. **Accueil** : une seule question, « Que voulez-vous faire ? », puis des grandes
-   tuiles illustrées (Le bus, Papiers et santé, Travail, Acheter sans arnaque,
-   Ma ville, et l'aide près de chez moi). Plus un champ « Chercher » avec « Parler ».
+   tuiles illustrées (Me déplacer, Faire mes démarches, Ma santé, Trouver un travail,
+   Éviter les arnaques, Ma ville), et une bande pour l'aide humaine. Sur téléphone,
+   tout doit tenir sur un écran. Plus un champ « Chercher » (« Parler » : plus tard).
 2. **Vidéo** : regarder, sous-titres, grand écran, « Lire les étapes », ce qu'il faut
    avoir avec soi, lien vers le site officiel, « Garder sur mon téléphone »,
    « Cette vidéo vous a aidé ? ».
@@ -91,7 +92,8 @@ l'aide sur La Balise. »
 ```
 index.html        Page unique (l'application)
 css/style.css     Styles
-js/main.js        Scripts
+js/main.js        Affichage des pages
+js/recherche.js   Recherche locale (mots-clés dans js/tutos.js)
 videos/           Vidéos des tutoriels (MP4)
 subs/             Sous-titres (.vtt)
 fonts/            Polices hébergées localement

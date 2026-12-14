@@ -10,19 +10,29 @@
 //
 // « parcours: true » : les tutos se suivent (étape 1, 2, 3). Sinon, ce sont des questions au choix.
 // Une rubrique avec un seul tuto ouvre directement ce tuto.
+// Un tuto peut être cité dans plusieurs rubriques : son texte n'est écrit qu'une fois.
+//
+// « mots » : les mots que les gens emploient, pour la recherche (js/recherche.js).
+// Ils ne sont pas affichés. Pas besoin des accents ni des mots déjà dans le titre.
 var RUBRIQUES = {
   "se-deplacer": {
-    titre: "Prendre le bus",
+    titre: "Me déplacer",
     parcours: true,
     intro: "Trois étapes pour prendre le bus avec Mistral. Commencez par celle que vous voulez.",
     retour: "Les 3 étapes du bus",
     tutos: ["appli-mistral", "ticket-mistral", "horaires-mistral"]
   },
-  "papiers-sante": {
-    titre: "Papiers, CAF et santé",
+  "demarches": {
+    titre: "Faire mes démarches",
     intro: "Touchez votre question.",
-    retour: "Papiers, CAF et santé",
-    tutos: ["aides-droits", "prime-activite", "declaration-caf", "compte-ameli", "rdv-doctolib", "numero-neph"]
+    retour: "Faire mes démarches",
+    tutos: ["aides-droits", "prime-activite", "declaration-caf", "numero-neph", "scanner-document", "reduire-pdf"]
+  },
+  "sante": {
+    titre: "Ma santé",
+    intro: "Touchez votre question.",
+    retour: "Ma santé",
+    tutos: ["compte-ameli", "rdv-doctolib"]
   },
   "emploi": {
     titre: "Trouver un travail",
@@ -31,7 +41,7 @@ var RUBRIQUES = {
     tutos: ["inscription-france-travail", "scanner-document", "reduire-pdf"]
   },
   "acheter-proteger": {
-    titre: "Acheter sans arnaque",
+    titre: "Éviter les arnaques",
     tutos: ["faux-sms"]
   }
 };
@@ -39,6 +49,7 @@ var RUBRIQUES = {
 var TUTOS = {
   "appli-mistral": {
     rubrique: "se-deplacer",
+    mots: "bus bateau transport application reseau trajet itineraire telecharger installer",
     court: "L'appli",
     titre: "Comment installer l'appli Mistral ?",
     resume: "Pour préparer vos trajets sur votre téléphone",
@@ -64,6 +75,7 @@ var TUTOS = {
 
   "ticket-mistral": {
     rubrique: "se-deplacer",
+    mots: "bus bateau transport billet titre payer valider acheter reseau tarif carte abonnement",
     court: "Le ticket",
     titre: "Comment acheter mon ticket de bus ?",
     resume: "Et le valider. Avec l'appli, ou sans l'appli",
@@ -101,6 +113,7 @@ var TUTOS = {
 
   "horaires-mistral": {
     rubrique: "se-deplacer",
+    mots: "bus bateau transport heure arret ligne passage reseau attendre",
     court: "Les horaires",
     titre: "Comment consulter les horaires ?",
     resume: "Pour savoir quand passe le prochain bus",
@@ -125,10 +138,11 @@ var TUTOS = {
     relu: "13 décembre 2026"
   },
 
-  // ---------- Papiers, CAF et santé ----------
+  // ---------- Démarches et santé ----------
 
   "aides-droits": {
-    rubrique: "papiers-sante",
+    rubrique: "demarches",
+    mots: "argent caf allocation rsa apl logement social simulateur simulation aide",
     titre: "Comment savoir à quelles aides j'ai droit ?",
     resume: "Un site officiel cherche pour vous",
     video: null,
@@ -154,7 +168,8 @@ var TUTOS = {
   },
 
   "prime-activite": {
-    rubrique: "papiers-sante",
+    rubrique: "demarches",
+    mots: "argent caf allocation salaire simulateur aide",
     titre: "Comment faire une simulation de prime d'activité ?",
     resume: "Une aide pour les personnes qui travaillent avec un petit salaire",
     video: null,
@@ -184,7 +199,8 @@ var TUTOS = {
   },
 
   "declaration-caf": {
-    rubrique: "papiers-sante",
+    rubrique: "demarches",
+    mots: "rsa prime revenus ressources trimestre mois declarer",
     titre: "Comment faire ma déclaration trimestrielle à la CAF ?",
     resume: "Tous les 3 mois, pour la prime d'activité ou le RSA",
     video: null,
@@ -214,7 +230,8 @@ var TUTOS = {
   },
 
   "compte-ameli": {
-    rubrique: "papiers-sante",
+    rubrique: "sante",
+    mots: "carte vitale secu securite sociale assurance maladie sante remboursement cpam",
     titre: "Comment créer mon compte Ameli ?",
     resume: "Pour suivre vos remboursements de santé",
     video: null,
@@ -244,7 +261,8 @@ var TUTOS = {
   },
 
   "rdv-doctolib": {
-    rubrique: "papiers-sante",
+    rubrique: "sante",
+    mots: "medecin docteur dentiste sante consultation specialiste rendez vous rdv",
     titre: "Comment prendre un rendez-vous sur Doctolib ?",
     resume: "Pour voir un médecin, un dentiste ou un autre soignant",
     video: null,
@@ -278,7 +296,8 @@ var TUTOS = {
   },
 
   "numero-neph": {
-    rubrique: "papiers-sante",
+    rubrique: "demarches",
+    mots: "permis conduire code route auto ecole voiture ants",
     titre: "Comment obtenir mon numéro NEPH ?",
     resume: "Le numéro qu'il faut pour passer le permis",
     video: null,
@@ -314,6 +333,7 @@ var TUTOS = {
 
   "inscription-france-travail": {
     rubrique: "emploi",
+    mots: "pole emploi chomage chomeur allocation inscrire",
     titre: "Comment m'inscrire à France Travail ?",
     resume: "L'ancien Pôle emploi. C'est gratuit.",
     video: null,
@@ -350,7 +370,8 @@ var TUTOS = {
   },
 
   "scanner-document": {
-    rubrique: "emploi",
+    rubrique: "demarches",
+    mots: "photo papier justificatif photocopie numeriser pdf envoyer",
     titre: "Comment scanner un document avec mon téléphone ?",
     resume: "Pour envoyer un papier sans photocopieuse",
     video: null,
@@ -377,7 +398,8 @@ var TUTOS = {
   },
 
   "reduire-pdf": {
-    rubrique: "emploi",
+    rubrique: "demarches",
+    mots: "lourd poids compresser mo gros trop justificatif",
     titre: "Comment réduire la taille d'un fichier PDF ?",
     resume: "Quand un site répond « fichier trop lourd »",
     video: null,
@@ -407,6 +429,7 @@ var TUTOS = {
 
   "faux-sms": {
     rubrique: "acheter-proteger",
+    mots: "arnaque banque message escroc fraude piege carte vol phishing hameconnage",
     titre: "Comment reconnaître un faux SMS bancaire ?",
     resume: "Les signes à repérer et ce qu'il faut faire",
     video: null,

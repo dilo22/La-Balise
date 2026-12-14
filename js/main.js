@@ -15,6 +15,17 @@
   var attente = document.getElementById("attente");
   var page = document.getElementById("page");
   var precedente = "";
+  var origine = "";   // dernière rubrique ouverte, ou « recherche »
+
+  var champ = document.getElementById("mot");
+  var reponses = document.getElementById("reponses");
+  var annonce = document.getElementById("annonce-recherche");
+  var tuiles = accueil.querySelector(".tuiles");
+
+  // Object.hasOwn n'existe pas sur les téléphones d'avant 2022.
+  function existe(objet, cle) {
+    return Object.prototype.hasOwnProperty.call(objet, cle);
+  }
 
   // Espaces insécables : « », ?, :, € et dates ne se retrouvent pas seuls à la ligne.
   function typo(html) {
@@ -64,13 +75,16 @@
       "</video>";
   }
 
+  // Le retour mène là d'où la personne vient : sa recherche, ou la rubrique ouverte.
   function htmlTuto(cle, t) {
-    var r = RUBRIQUES[t.rubrique];
+    var cherche = origine === "recherche";
+    var rubrique = existe(RUBRIQUES, origine) && RUBRIQUES[origine].tutos.indexOf(cle) >= 0 ? origine : t.rubrique;
+    var r = RUBRIQUES[rubrique];
     var i = r.tutos.indexOf(cle);
     var suivant = r.parcours && r.tutos[i + 1];
     var seul = r.tutos.length === 1;
 
-    return (seul ? lien("retour", "accueil", "Accueil") : lien("retour", t.rubrique, r.retour)) +
+    return (cherche ? lien("retour", "accueil", "Ma recherche") : seul ? lien("retour", "accueil", "Accueil") : lien("retour", rubrique, r.retour)) +
       (r.parcours ? '<p class="position">Étape ' + (i + 1) + " sur " + r.tutos.length + "</p>" : "") +
       '<h1 tabindex="-1">' + t.titre + "</h1>" +
       htmlVideo(t) +
@@ -95,7 +109,7 @@
         ? lien("bouton large", suivant, "Étape suivante : " + TUTOS[suivant].court.toLowerCase())
         : r.parcours || seul
           ? lien("bouton large", "accueil", "Revenir à l'accueil")
-          : lien("bouton large", t.rubrique, "Voir les autres questions")) +
+          : lien("bouton large", rubrique, "Voir les autres questions")) +
 
       (t.voir ? '<section class="voir"><h2 class="question2">Cela peut aussi vous aider</h2>' + listeTutos(t.voir) + "</section>" : "") +
 
@@ -172,15 +186,70 @@
       lien("bouton large", aide, "Trouver une personne pour m'aider " + a(COMMUNES[aide].nom));
   }
 
+  // ---------- Recherche ----------
+
+  function htmlReponses(trouves) {
+    if (!trouves.length) {
+      return '<h2 class="question2" tabindex="-1">Nous n\'avons pas trouvé</h2>' +
+        '<p>Essayez un seul mot. Par exemple :</p><p class="exemples">' + ["bus", "CAF", "médecin", "arnaque"].map(function (m) {
+          return '<button type="button" class="exemple">' + m + "</button>";
+        }).join("") + "</p>" +
+        "<p>Une personne peut aussi vous répondre, gratuitement.</p>" +
+        lien("bouton large", "aide", "Trouver une personne pour m'aider");
+    }
+    return '<h2 class="question2" tabindex="-1">' + (trouves.length === 1 ? "1 réponse" : trouves.length + " réponses") + "</h2>" +
+      '<ul class="parcours" role="list">' + trouves.map(function (f) {
+        return '<li><a class="etape" href="#' + f.cle + '"><span class="texte"><strong>' + f.titre + "</strong>" +
+          '<span class="detail">' + f.resume + "</span></span></a></li>";
+      }).join("") + "</ul>";
+  }
+
+  // Les réponses prennent la place des tuiles. Champ vide : les tuiles reviennent.
+  // Ce que la personne écrit n'est ni affiché, ni gardé, ni envoyé.
+  function chercher() {
+    var trouves = Recherche.trouver(champ.value);
+    tuiles.hidden = !!trouves;
+    reponses.hidden = !trouves;
+    reponses.innerHTML = trouves
+      ? typo(htmlReponses(trouves)) + '<button type="button" class="bouton large clair" id="effacer">Revenir aux dessins</button>'
+      : "";
+    annonce.textContent = trouves ? reponses.querySelector("h2").textContent : "";
+  }
+  function effacer() {
+    champ.value = "";
+    chercher();
+  }
+
+  champ.addEventListener("input", chercher);
+  document.getElementById("chercher").addEventListener("submit", function (e) {
+    e.preventDefault();
+    chercher();
+    // Le clavier du téléphone se ferme et laisse voir les réponses.
+    if (reponses.hidden) champ.focus();
+    else reponses.querySelector("h2").focus();
+  });
+  reponses.addEventListener("click", function (e) {
+    if (e.target.id === "effacer") {
+      effacer();
+      accueil.querySelector("h1").focus();
+      window.scrollTo(0, 0);
+    } else if (e.target.className === "exemple") {
+      champ.value = e.target.textContent;
+      chercher();
+      reponses.querySelector("h2").focus();
+    }
+  });
+  document.querySelector(".marque").addEventListener("click", effacer);
+
   // Donne le contenu de la page demandée, ou rien si l'adresse n'est pas connue.
   function contenu(cle) {
-    if (Object.hasOwn(RUBRIQUES, cle)) {
+    if (existe(RUBRIQUES, cle)) {
       var r = RUBRIQUES[cle];
       return r.tutos.length === 1 ? htmlTuto(r.tutos[0], TUTOS[r.tutos[0]]) : htmlRubrique(r);
     }
-    if (Object.hasOwn(TUTOS, cle)) return htmlTuto(cle, TUTOS[cle]);
-    if (Object.hasOwn(COMMUNES, cle)) return htmlCommune(cle);
-    if (Object.hasOwn(MAIRIES, cle)) return htmlVille(cle);
+    if (existe(TUTOS, cle)) return htmlTuto(cle, TUTOS[cle]);
+    if (existe(COMMUNES, cle)) return htmlCommune(cle);
+    if (existe(MAIRIES, cle)) return htmlVille(cle);
     if (cle === "aide") return htmlAide();
     if (cle === "commune-culture") {
       return choixCommune("Ma ville", "Trouvez votre mairie : l'adresse, les horaires et le téléphone.", "ville-");
@@ -192,6 +261,10 @@
     var cle = location.hash.slice(1);
     // Le lien « Aller au contenu » ne change pas de page.
     if (cle === "contenu" && !premierChargement) return;
+
+    if (cle === "papiers-sante") cle = "demarches"; // ancienne adresse
+    if (existe(RUBRIQUES, cle)) origine = cle;
+    else if (!precedente || precedente === "accueil") origine = champ.value ? "recherche" : "";
 
     var html = contenu(cle);
     var tuile = Array.from(accueil.querySelectorAll(".tuile")).find(function (t) {
@@ -215,8 +288,8 @@
     // De retour sur une page de choix, on retrouve celui qu'on avait touché.
     if (!premierChargement) {
       // Les liens proposés en bas d'un tuto n'en font pas partie.
-      var choix = Array.from(visible.querySelectorAll(".tuile, #page > .parcours .etape, .commune")).find(function (a) {
-        return a.getAttribute("href") === "#" + precedente;
+      var choix = Array.from(visible.querySelectorAll(".tuile, #page > .parcours .etape, #reponses .etape, .commune")).find(function (a) {
+        return a.offsetParent && a.getAttribute("href") === "#" + precedente;
       });
       window.scrollTo(0, 0);
       (choix || h1).focus();

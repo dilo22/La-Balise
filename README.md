@@ -10,6 +10,7 @@ index.html        Page d'accueil
 css/style.css     Styles
 js/main.js        Affichage des pages
 js/tutos.js       Textes des tutoriels (à modifier ici)
+js/recherche.js   Recherche par mots, sur l'appareil
 js/lieux.js       Lieux d'aide par commune (à modifier ici)
 js/carte.js       Dessin de la carte (sans service extérieur)
 js/contours.js    Contours des communes (IGN, licence ouverte)
