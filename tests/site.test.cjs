@@ -133,9 +133,8 @@ test('Contraste des principales paires de couleurs dans les six configurations',
     for (const fort of [false,true]) {
       const p = palette(':root');
       if (mode !== 'normales') Object.assign(p,palette(':root[data-couleurs="' + mode + '"]'));
-      p.fond = p.bleu;
       if (fort) Object.assign(p,palette(':root[data-contraste="fort"]'));
-      for (const pair of ['blanc fond','marine blanc','marine lime','detail blanc','bleu blanc','lime fond','marine clair']) {
+      for (const pair of ['encre fond','marine blanc','marine lime','detail blanc','bleu blanc','marine aide','marine clair']) {
         const [l,h] = pair.split(' ').map(k => luminance(p[k])).sort((a,b) => a-b);
         assert.ok((h+0.05)/(l+0.05) >= 4.5, mode + ' ' + pair);
       }

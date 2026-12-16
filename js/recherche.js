@@ -170,7 +170,7 @@ var Recherche = (function () {
     champ.value = "";
     zone.hidden = true;
     zone.textContent = "";
-    consigne.textContent = "Touchez un dessin.";
+    consigne.textContent = "Choisissez un thème.";
     champ.focus();
   }
 
@@ -181,7 +181,7 @@ var Recherche = (function () {
     zone.setAttribute("aria-label", "Résultats de recherche");
     if (normaliser(mots).length < 2) {
       zone.hidden = true;
-      consigne.textContent = "Touchez un dessin.";
+      consigne.textContent = "Choisissez un thème.";
       return "";
     }
     var fiches = chercher(mots);
@@ -223,7 +223,7 @@ var Recherche = (function () {
     zone.appendChild(bouton);
 
     zone.hidden = false;
-    consigne.textContent = "Ou touchez un dessin.";
+    consigne.textContent = "Ou choisissez un thème.";
     return phrase + ".";
   }
 

@@ -39,3 +39,55 @@
 .garder { margin-block: .75rem; background: var(--clair); width: 100%; justify-content: center; }
 .garder[aria-pressed="true"] { border: 3px solid var(--marine); }
 .garder:disabled { cursor: progress; }
+
+/* Surfaces et commandes partagées */
+.champ input::placeholder { color: #53617A; opacity: 1; }
+.champ .bouton { background: var(--bleu); color: var(--blanc); justify-content: center; }
+.tuile::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  right: 1.25rem;
+  width: .55rem;
+  height: .55rem;
+  border-top: 3px solid var(--bleu);
+  border-right: 3px solid var(--bleu);
+  transform: rotate(45deg);
+}
+.tuile svg { max-width: 70%; }
+.tuiles li, .films > *, .parcours li, .communes li, .onglets, .champ, .champ .bouton { min-width: 0; }
+.tuile .texte, .tuile strong { overflow-wrap: anywhere; }
+.bouton.clair { border: 2px solid var(--marine); }
+.pied { border-top: 1px solid var(--bord); background: var(--blanc); color: var(--marine); }
+[data-contraste="fort"] .pied { background: var(--fond); color: var(--encre); }
+[data-contraste="fort"] .tuile { border-width: 3px; }
+@media (hover: hover) {
+  .tuile:hover, .commune:hover, .etape:hover { border-color: var(--bleu); }
+  .champ .bouton:hover { background: var(--marine); }
+}
+@media (max-width: 41.99em) {
+  main { padding-top: 1.125rem; }
+  .tuile { min-height: 8.75rem; gap: .5rem; }
+  .tuile svg { width: 3.25rem; height: 3.25rem; }
+  .tuile strong { font-size: 1.125rem; }
+  .tuile::after { top: 1.1rem; right: 1rem; }
+  .champ .bouton { padding-inline: .875rem; }
+  .recherche label { font-size: 1.125rem; }
+  .champ input { font-size: 1.0625rem; }
+  .champ input, .champ .bouton { min-height: 3.125rem; }
+  [data-taille="125"] .tuiles, [data-taille="150"] .tuiles, [data-taille="200"] .tuiles,
+  [data-lecture="espacee"] .tuiles, [data-lecture="dys"] .tuiles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 25em) {
+  .champ .bouton { flex-basis: 100%; }
+  .onglets a { padding-inline: .45rem; font-size: 1.0625rem; }
+}
+@media (max-width: 22em) {
+  .tuiles { grid-template-columns: minmax(0, 1fr); }
+  .tuile { flex-direction: row; align-items: center; padding-right: 2.25rem; min-height: 5rem; }
+  .tuile::after { top: calc(50% - .3rem); }
+  .tuile svg { width: 2.75rem; height: 2.75rem; }
+}
+@media (min-width: 42em) and (max-width: 54em) {
+  .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

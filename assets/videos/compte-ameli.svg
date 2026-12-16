@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
   <title>Compte Ameli</title>
-  <rect width="640" height="360" fill="#1E22AA"/>
+  <rect width="640" height="360" fill="#E8EFF5"/>
   <g transform="translate(36 36) scale(1.5)"><rect width="48" height="48" rx="10" fill="#1E22AA"/><path d="M24 13 4 6v14ZM24 13 44 6v14Z" fill="#DEF772"/><path d="M19 20h10l3 22H16z" fill="#fff"/><path d="M18 27h12l1 8H17z" fill="#005C52"/><circle cx="24" cy="13" r="7.5" fill="#DEF772"/></g>
   <g font-family="system-ui,sans-serif" font-weight="700">
-    <text x="126" y="83" fill="#DEF772" font-size="32">La Balise</text>
-    <text x="42" y="212" fill="white" font-size="46">Compte Ameli</text>
+    <text x="126" y="83" fill="#005C52" font-size="32">La Balise</text>
+    <text x="42" y="212" fill="#19264A" font-size="46">Compte Ameli</text>
   </g>
 </svg>

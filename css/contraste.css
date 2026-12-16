@@ -6,9 +6,9 @@
 
 /* Le focus reste visible avec ou sans prise en charge de :focus-visible. */
 a:focus, button:focus, input:focus, video:focus {
-  outline: 3px solid var(--lime);
+  outline: 3px solid var(--encre);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--marine);
+  box-shadow: 0 0 0 3px var(--blanc);
 }
 .entete :focus, .carte :focus {
   outline-color: var(--marine);

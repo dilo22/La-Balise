@@ -7,7 +7,7 @@
   min-width: 0;
   min-height: 3.5rem;
   padding: .5rem 1rem;
-  border: 3px solid var(--marine);
+  border: 2px solid #637394;
   border-radius: 1rem;
   background: var(--blanc);
   color: var(--marine);
@@ -16,11 +16,11 @@
   -webkit-appearance: none;
   appearance: none;
 }
-.champ input:focus-visible { outline: 4px solid var(--lime); outline-offset: 2px; }
+.champ input:focus-visible { outline: 4px solid var(--encre); outline-offset: 2px; }
 .champ .bouton { flex: 0 0 auto; gap: .5rem; }
 .champ .bouton svg { width: 1.5rem; height: 1.5rem; flex: none; }
 #resultats { max-width: 46rem; margin-top: .5rem; }
-#resultats:focus { outline: 3px solid var(--lime); outline-offset: 4px; }
+#resultats:focus { outline: 3px solid var(--encre); outline-offset: 4px; }
 #resultats .question2 { margin-top: 1.25rem; }
 .effacer {
   min-height: 3rem;
@@ -28,7 +28,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--blanc);
+  color: var(--encre);
   font: inherit;
   font-weight: 700;
   text-decoration: underline;
@@ -41,8 +41,8 @@
    Si le texte est très agrandi, elles passent seules sur une colonne. */
 .tuiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  gap: .875rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -54,7 +54,9 @@
   height: 100%;
   min-height: 9.5rem;
   padding: min(1rem, 4.2vw);
-  border: 3px solid var(--bord);
+  border: 1px solid var(--bord);
+  box-shadow: 0 3px 8px #19264A0A;
+  position: relative;
   border-radius: 1rem;
   background: var(--blanc);
   color: var(--marine);
@@ -65,7 +67,7 @@
 .tuile .detail { display: none; color: var(--detail); line-height: 1.4; }
 .tuile:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .tuile:active { background: var(--clair); }
-.tuile.aide { background: var(--lime); }
+.tuile.aide { background: var(--aide); border-color: var(--vert); }
 .tuile.aide:active { background: var(--blanc); }
 .tuile.aide .detail { color: var(--marine); }
 
@@ -84,14 +86,14 @@
   .onglets { flex: 0 1 auto; margin-inline: auto 0; padding: 0; }
   .ouvrir { order: 1; }
   .normal, .reglages { order: 2; }
-  .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .tuile { min-height: 15rem; padding: 1.5rem; gap: 1rem; }
-  .tuile svg { max-width: 100%; width: 5.5rem; height: 5.5rem; }
-  .tuile strong { font-size: 1.5rem; }
+  .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .tuile { min-height: 12rem; padding: clamp(1rem, 2vw, 1.5rem); gap: .75rem; }
+  .tuile svg { max-width: 100%; width: 4.25rem; height: 4.25rem; }
+  .tuile strong { font-size: 1.375rem; }
   .tuile .detail { display: block; margin-top: .375rem; }
   /* Texte très agrandi ou espacé : autant de colonnes que la place le permet, trois au plus */
   [data-taille="150"] .tuiles, [data-taille="200"] .tuiles,
-  [data-lecture="espacee"] .tuiles, [data-lecture="dys"] .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  [data-lecture="espacee"] .tuiles, [data-lecture="dys"] .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 27%)), 1fr)); }
 }
 
 /* Bouton */

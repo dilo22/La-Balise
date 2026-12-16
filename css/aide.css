@@ -14,7 +14,7 @@
   height: 100%;
   min-height: 4.25rem;
   padding: .75rem min(1rem, 4.2vw);
-  border: 3px solid var(--bord);
+  border: 1px solid var(--bord);
   border-radius: 1rem;
   background: var(--blanc);
   color: var(--marine);
@@ -30,7 +30,7 @@
 
 /* Carte. « commune » : vue serrée sur une ville, avec les lieux numérotés. */
 .plan { margin: 0 0 1.5rem; }
-.plan svg { display: block; width: 100%; height: auto; border: 3px solid var(--bord); border-radius: 1rem; background: var(--clair); }
+.plan svg { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: 1rem; background: var(--clair); }
 .plan .terre { fill: #C3C6DC; }
 .plan .zone { fill: var(--blanc); stroke: var(--marine); stroke-linejoin: round; }
 .plan .zone.ici { fill: var(--lime); }
@@ -46,6 +46,6 @@
 .plan.commune-seule { max-width: 34rem; margin-top: 1rem; }
 
 .lieu h3 { margin: 1rem 0 .125rem; font-size: 1.1875rem; font-weight: 800; }
-.tel { white-space: nowrap; }
+.tel { white-space: normal; overflow-wrap: anywhere; }
 .bouton.appel { margin: 1.25rem 0 .75rem; font-size: min(1.25rem, 6.5vw); background: var(--bleu); color: var(--blanc); }
 .source { margin: 1rem 0; }

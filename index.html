@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Que voulez-vous faire ? · La Balise</title>
   <meta name="description" content="La Balise aide à réaliser vos démarches en ligne avec 13 fiches gratuites, 7 vidéos sous-titrées et une carte des lieux d’aide de la métropole toulonnaise.">
-  <meta name="theme-color" content="#1E22AA">
+  <meta name="theme-color" content="#F3F6F8">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/balise-180.png">
@@ -98,9 +98,9 @@
 
       <!-- Recherche : tout se passe sur le téléphone, rien n'est envoyé (js/recherche.js) -->
       <form class="recherche" id="recherche" role="search" hidden>
-        <label for="mots">Écrivez un mot, par exemple «&nbsp;bus&nbsp;» ou «&nbsp;CAF&nbsp;»</label>
+        <label for="mots">Rechercher un sujet</label>
         <div class="champ">
-          <input id="mots" aria-controls="resultats" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+          <input id="mots" placeholder="Ex. bus, CAF, Ameli" aria-controls="resultats" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
           <button class="bouton" type="submit">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
             Chercher
@@ -109,7 +109,7 @@
       </form>
       <div id="resultats" role="region" aria-label="Résultats de recherche" tabindex="-1" hidden></div>
 
-      <p class="consigne" id="consigne-tuiles">Touchez un dessin.</p>
+      <p class="consigne" id="consigne-tuiles">Choisissez un thème.</p>
 
       <ul class="tuiles" role="list">
         <li>

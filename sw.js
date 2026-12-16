@@ -1,7 +1,7 @@
 // Le script de publication remplace la version locale par une empreinte des fichiers.
 const ROOT = self.registration.scope;
 const PREFIX = 'balise:' + ROOT;
-const SHELL = PREFIX + 'site-v3';
+const SHELL = PREFIX + 'site-v4';
 const MEDIA = PREFIX + 'films';
 const FILES = [
   'index.html', 'manifest.webmanifest',
