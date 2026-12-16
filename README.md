@@ -62,3 +62,16 @@ Ouvrir http://127.0.0.1:8000/medias-prives/ pour activer le mode de test.
 L'adresse habituelle reste utilisable sans ces fichiers.
 
 Le dossier est ignoré par Git. Ne pas le copier vers un hébergement public ni le servir sur un réseau partagé. Le paramètre d’aperçu ne protège pas les fichiers d’un serveur exposé. Vérifier les droits et les informations visibles avant toute publication.
+
+## Installation et hors connexion
+
+Le manifeste utilise le chemin relatif du site. Le service worker fonctionne sur HTTPS et en local sur 127.0.0.1 ou localhost. Garder la même adresse et le même port pour retrouver les copies enregistrées. Une adresse locale de l’ordinateur ne permet pas l’installation sur un téléphone distant.
+
+1. Ouvrir le site avec une connexion et attendre le message en bas de page.
+2. Choisir « Garder hors connexion » sous une vidéo disponible. Attendre la confirmation.
+3. Couper la connexion puis recharger la page. Tester la recherche, la carte, une fiche et la lecture de la vidéo choisie. Les liens externes nécessitent Internet.
+4. Utiliser « Retirer de cet appareil » pour effacer la copie du navigateur. Les fichiers téléchargés séparément restent dans le dossier de téléchargement.
+
+Avant chaque publication, actualiser la version de SHELL dans sw.js et la liste FILES si nécessaire. Fermer les anciens onglets pour laisser la nouvelle version prendre la main. Le cache des vidéos est séparé du cache de l’interface. Utiliser de nouveaux noms de fichiers si le contenu d’une vidéo change.
+
+Tests avec Node.js 20 ou plus récent : `node --test tests/site.test.cjs tests/hors-ligne.test.cjs`.

@@ -7,6 +7,8 @@
   <meta name="description" content="La Balise : des vidéos courtes et gratuites pour apprendre le numérique du quotidien. Sans compte, sans cookie.">
   <meta name="theme-color" content="#1E22AA">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/balise-180.png">
   <link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/navigation.css">
@@ -203,6 +205,15 @@
   </main>
 
   <footer class="pied">
+    <p role="status" id="reseau"></p>
+    <button type="button" class="bouton" id="installer" hidden>Installer La Balise</button>
+    <details class="installation">
+      <summary>Comment utiliser La Balise sans Internet ?</summary>
+      <p>Ouvrez le site avec Internet et attendez la confirmation ci-dessus. Les fiches et les adresses restent sur cet appareil. Les sites externes nécessitent une connexion.</p>
+      <p>Pour garder une vidéo avec ses sous-titres, choisissez « Garder hors connexion ». Utilisez le Wi-Fi pour économiser votre forfait.</p>
+      <p>Sur iPhone, ouvrez le site dans Safari, puis choisissez Partager et Sur l’écran d’accueil. Sur Android, cherchez Installer ou Ajouter à l’écran d’accueil dans le menu du navigateur.</p>
+      <p>Ouvrez ensuite l’application avec Internet une première fois et enregistrez vos vidéos dans celle-ci. Le navigateur peut effacer les données si l’espace manque.</p>
+    </details>
     <p>Gratuit. Sans compte. Sans cookie.</p>
   </footer>
 
@@ -214,5 +225,6 @@
   <script src="js/lecteur.js"></script>
   <script src="js/vues.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/hors-ligne.js"></script>
 </body>
 </html>

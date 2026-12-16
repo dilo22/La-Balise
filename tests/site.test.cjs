@@ -16,7 +16,7 @@ const site = vm.createContext({
 const html = read('index.html');
 for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
   const script = new vm.Script(read(file), {filename: file});
-  if (!['js/main.js', 'js/reglages.js'].includes(file)) script.runInContext(site);
+  if (!['js/main.js', 'js/reglages.js', 'js/hors-ligne.js'].includes(file)) script.runInContext(site);
 }
 
 test('Feuilles de style, icône et polices locales', () => {

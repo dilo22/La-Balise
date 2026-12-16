@@ -32,3 +32,10 @@
 
 .pied { padding: 1rem; text-align: center; }
 .pied p { margin: 0; }
+
+.installation { max-width: 38rem; margin: .5rem auto; text-align: left; }
+.installation summary { padding: .8rem 0; cursor: pointer; text-align: center; text-decoration: underline; }
+.installation p, #reseau:not(:empty) { margin-bottom: 1rem; }
+.garder { margin-block: .75rem; background: var(--clair); width: 100%; justify-content: center; }
+.garder[aria-pressed="true"] { border: 3px solid var(--marine); }
+.garder:disabled { cursor: progress; }
