@@ -1,7 +1,7 @@
 // Contenu des tutoriels de La Balise. Aucun code d'affichage ici.
 //
 // Pour ajouter une vidéo tournée : remplacer « video: null » par
-//   video: { mp4: "assets/videos/nom.mp4", soustitres: "assets/subtitles/nom.vtt", affiche: "assets/videos/nom.jpg", duree: "1 minute" }
+//   video: { mp4: "assets/videos/nom.mp4", soustitres: "assets/subtitles/nom.vtt", affiche: "assets/videos/nom.svg", duree: "1 minute" }
 // (« affiche » : l'image montrée avant de lancer la vidéo)
 // La vidéo apparaît alors toute seule dans sa page, dans sa rubrique et dans l'onglet « Les vidéos ».
 //
@@ -108,8 +108,12 @@ var TUTOS = {
     titre: "Comment consulter les horaires ?",
     resume: "Pour savoir quand passe le prochain bus",
     mots: "horaire, heure, prochain bus, passage, arrêt, ligne, direction, attendre, retard, bateau-bus",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/horaires-mistral.mp4",
+      webm: "assets/videos/horaires-mistral.webm",
+      affiche: "assets/videos/horaires-mistral.svg",
+      soustitres: "assets/subtitles/horaires-mistral.vtt"
+    },
     preparer: [
       "Votre téléphone, avec Internet",
       "Le nom de votre arrêt",
@@ -140,8 +144,12 @@ var TUTOS = {
     titre: "Comment savoir à quelles aides j'ai droit ?",
     resume: "Un site officiel cherche pour vous",
     mots: "aides, droits, mes droits, simulateur, simulation, allocation, APL, logement, loyer, RSA, argent",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/aides-droits.mp4",
+      webm: "assets/videos/aides-droits.webm",
+      affiche: "assets/videos/aides-droits.svg",
+      soustitres: "assets/subtitles/aides-droits.vtt"
+    },
     preparer: [
       "Votre dernier avis d'impôt",
       "Vos dernières fiches de paie, ou vos autres revenus",
@@ -229,8 +237,12 @@ var TUTOS = {
     titre: "Comment créer mon compte Ameli ?",
     resume: "Pour suivre vos remboursements de santé",
     mots: "Ameli, Sécu, sécurité sociale, assurance maladie, carte Vitale, remboursement, santé, médicaments, compte",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/compte-ameli.mp4",
+      webm: "assets/videos/compte-ameli.webm",
+      affiche: "assets/videos/compte-ameli.svg",
+      soustitres: "assets/subtitles/compte-ameli.vtt"
+    },
     preparer: [
       "Votre carte Vitale",
       "Votre RIB, celui que l'Assurance Maladie connaît déjà",
@@ -295,8 +307,12 @@ var TUTOS = {
     titre: "Comment obtenir mon numéro NEPH ?",
     resume: "Le numéro qu'il faut pour passer le permis",
     mots: "NEPH, permis, permis de conduire, auto-école, code de la route, ANTS, examen",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/numero-neph.mp4",
+      webm: "assets/videos/numero-neph.webm",
+      affiche: "assets/videos/numero-neph.svg",
+      soustitres: "assets/subtitles/numero-neph.vtt"
+    },
     preparer: [
       "Votre pièce d'identité",
       "Un justificatif de domicile de moins de 6 mois",
@@ -331,8 +347,12 @@ var TUTOS = {
     titre: "Comment m'inscrire à France Travail ?",
     resume: "L'ancien Pôle emploi. C'est gratuit.",
     mots: "France Travail, Pôle emploi, chômage, emploi, travail, job, boulot, inscription, demandeur d'emploi, CV",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/inscription-france-travail.mp4",
+      webm: "assets/videos/inscription-france-travail.webm",
+      affiche: "assets/videos/inscription-france-travail.svg",
+      soustitres: "assets/subtitles/inscription-france-travail.vtt"
+    },
     preparer: [
       "Votre pièce d'identité, ou votre titre de séjour",
       "Votre numéro de sécurité sociale",
@@ -369,8 +389,12 @@ var TUTOS = {
     titre: "Comment scanner un document avec mon téléphone ?",
     resume: "Pour envoyer un papier sans photocopieuse",
     mots: "scanner, scan, photocopie, photo, document, papier, envoyer, pièce justificative, PDF",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/scanner-document.mp4",
+      webm: "assets/videos/scanner-document.webm",
+      affiche: "assets/videos/scanner-document.svg",
+      soustitres: "assets/subtitles/scanner-document.vtt"
+    },
     preparer: ["Votre téléphone", "Le papier, posé à plat", "Un endroit bien éclairé"],
     etapes: [
       ["Posez le papier à plat", "Choisissez un endroit bien éclairé."],
@@ -427,8 +451,12 @@ var TUTOS = {
     titre: "Comment reconnaître un faux SMS bancaire ?",
     resume: "Les signes à repérer et ce qu'il faut faire",
     mots: "arnaque, escroquerie, fraude, faux SMS, message, banque, carte bancaire, colis, phishing, piratage, lien",
-    video: null,
-    filmPrevu: true,
+    video: {
+      mp4: "assets/videos/faux-sms.mp4",
+      webm: "assets/videos/faux-sms.webm",
+      affiche: "assets/videos/faux-sms.svg",
+      soustitres: "assets/subtitles/faux-sms.vtt"
+    },
     preparer: ["Le SMS reçu. Ne l'effacez pas tout de suite.", "Votre carte bancaire : le numéro de votre banque est souvent au dos"],
     etapes: [
       ["Ne touchez à rien", "Ne touchez pas le lien. Ne répondez pas. N'appelez pas le numéro écrit dans le SMS : il peut être celui de l'escroc."],

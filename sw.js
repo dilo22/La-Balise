@@ -1,7 +1,7 @@
-// Incrémenter la version à chaque publication de fichiers de l’application.
+// Le script de publication remplace la version locale par une empreinte des fichiers.
 const ROOT = self.registration.scope;
 const PREFIX = 'balise:' + ROOT;
-const SHELL = PREFIX + 'site-v1';
+const SHELL = PREFIX + 'site-v2';
 const MEDIA = PREFIX + 'films';
 const FILES = [
   'index.html', 'manifest.webmanifest',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', event => {
   if (FILES.includes(path)) {
     event.respondWith(caches.open(SHELL).then(async cache =>
       (await cache.match(ROOT + path)) || fetch(request)));
-  } else if (/\.(mp4|webm|vtt|jpg)$/i.test(path)) {
+  } else if (/\.(mp4|webm|vtt|jpg|svg)$/i.test(path)) {
     event.respondWith((async () => {
       const cache = await caches.open(MEDIA);
       const stored = await cache.match(request.url);

@@ -49,19 +49,7 @@ https://dilo22.github.io/La-Balise/
 
 ## Vidéos
 
-Les fiches avec `video: null` restent lisibles sans média.
-Pour ajouter un film, placer le MP4 dans `assets/videos/` et le VTT dans
-`assets/subtitles/`, puis renseigner les deux chemins dans `data/tutos.js`.
-Créer ces dossiers lors de l’ajout des premiers fichiers. Vérifier les droits
-et les données visibles avant toute publication sur ce dépôt public.
-
-## Tester les vidéos en local
-
-Extraire le dossier `medias-prives` à côté de `index.html`. Il contient les MP4, leurs variantes WebM, les affiches JPG et les sous-titres VTT. Lancer `py -m http.server 8000 --bind 127.0.0.1` sous Windows ou `python3 -m http.server 8000 --bind 127.0.0.1` sous macOS ou Linux.
-Ouvrir http://127.0.0.1:8000/medias-prives/ pour activer le mode de test.
-L'adresse habituelle reste utilisable sans ces fichiers.
-
-Le dossier est ignoré par Git. Ne pas le copier vers un hébergement public ni le servir sur un réseau partagé. Le paramètre d’aperçu ne protège pas les fichiers d’un serveur exposé. Vérifier les droits et les informations visibles avant toute publication.
+Sept tutoriels ont une version MP4 et WebM, une vignette créée avec le logo de La Balise et des sous-titres VTT. Les chemins sont déclarés dans `data/tutos.js`. Les fiches sans vidéo restent disponibles. Ouvrir `/#videos` sur le serveur local pour vérifier les lecteurs. Le dossier medias-prives est ignoré et n’est plus nécessaire.
 
 ## Installation et hors connexion
 
@@ -72,6 +60,12 @@ Le manifeste utilise le chemin relatif du site. Le service worker fonctionne sur
 3. Couper la connexion puis recharger la page. Tester la recherche, la carte, une fiche et la lecture de la vidéo choisie. Les liens externes nécessitent Internet.
 4. Utiliser « Retirer de cet appareil » pour effacer la copie du navigateur. Les fichiers téléchargés séparément restent dans le dossier de téléchargement.
 
-Avant chaque publication, actualiser la version de SHELL dans sw.js et la liste FILES si nécessaire. Fermer les anciens onglets pour laisser la nouvelle version prendre la main. Le cache des vidéos est séparé du cache de l’interface. Utiliser de nouveaux noms de fichiers si le contenu d’une vidéo change.
+Mettre à jour FILES dans sw.js si nécessaire. Pour une publication, scripts/preparer.cjs calcule automatiquement la version du cache. Fermer les anciens onglets pour laisser la nouvelle version prendre la main. Le cache des vidéos est séparé du cache de l’interface. Utiliser de nouveaux noms de fichiers si le contenu d’une vidéo change.
 
 Tests avec Node.js 20 ou plus récent : `node --test tests/site.test.cjs tests/hors-ligne.test.cjs`.
+
+## Préparer la publication
+
+Exécuter `node --test tests/site.test.cjs tests/hors-ligne.test.cjs` puis `node scripts/preparer.cjs` avec un dossier dist absent ou vide. La sortie dist est réservée au site public. Seuls les médias déclarés dans les fiches sont inclus. Les dossiers de travail, les tests et les archives privées sont exclus.
+
+GitHub Actions lance les contrôles sur develop et main. Seule main peut déployer. Avant de fusionner, confirmer les informations de l’éditeur, relire les liens Mistral et vérifier les parcours sur téléphone.
