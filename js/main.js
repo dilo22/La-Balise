@@ -16,6 +16,8 @@
   var attente = document.getElementById("attente");
   var page = document.getElementById("page");
   var precedente = "";
+  activerApercu(TUTOS, window.location);
+  Lecteur.brancher(page);
 
   // Espaces insécables : « », ?, :, € et dates ne se retrouvent pas seuls à la ligne.
   function typo(html) {

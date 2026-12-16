@@ -54,3 +54,11 @@ Pour ajouter un film, placer le MP4 dans `assets/videos/` et le VTT dans
 `assets/subtitles/`, puis renseigner les deux chemins dans `data/tutos.js`.
 Créer ces dossiers lors de l’ajout des premiers fichiers. Vérifier les droits
 et les données visibles avant toute publication sur ce dépôt public.
+
+## Tester les vidéos en local
+
+Extraire le dossier `medias-prives` à côté de `index.html`. Il contient les MP4, leurs variantes WebM, les affiches JPG et les sous-titres VTT. Lancer `py -m http.server 8000 --bind 127.0.0.1` sous Windows ou `python3 -m http.server 8000 --bind 127.0.0.1` sous macOS ou Linux.
+Ouvrir http://127.0.0.1:8000/medias-prives/ pour activer le mode de test.
+L'adresse habituelle reste utilisable sans ces fichiers.
+
+Le dossier est ignoré par Git. Ne pas le copier vers un hébergement public ni le servir sur un réseau partagé. Le paramètre d’aperçu ne protège pas les fichiers d’un serveur exposé. Vérifier les droits et les informations visibles avant toute publication.

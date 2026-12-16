@@ -118,3 +118,9 @@
 .bloque p { margin: 0 0 1rem; }
 
 .voir { margin-top: 2rem; }
+
+.lecteur-video { min-width: 0; color: var(--marine); background: var(--blanc); }
+.lecteur-video .lancer { justify-content: center; }
+.telechargements { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .75rem; }
+.telechargements a { display: flex; align-items: center; min-height: 2.75rem; color: var(--bleu); font-weight: 700; overflow-wrap: anywhere; }
+.etat-video:not(:empty) { padding: .75rem; font-weight: 700; }

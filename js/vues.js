@@ -97,7 +97,7 @@ var Vues = (function () {
       // Sur ordinateur : la vidéo et les étapes à gauche, le reste à droite.
       // Sur téléphone : tout se suit, dans le même ordre.
       '<div class="deux"><div class="principal">' +
-      htmlVideo(t) +
+      (t.video ? '<div class="carte film">' + htmlVideo(t) + "</div>" : htmlVideo(t)) +
 
       '<section class="carte"><h2>À avoir avec vous</h2>' + liste(t.preparer) + "</section>" +
 

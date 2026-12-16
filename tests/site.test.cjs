@@ -76,3 +76,30 @@ test('Une faute de frappe ne bloque pas la recherche et la fiche retrouve son on
   assert.equal(site.Recherche.trouver('amelli')[0].cle, 'compte-ameli');
   assert.match(site.Vues.contenu('compte-ameli', 'videos'), /href="#videos"/);
 });
+
+test('Aucun média privé sur un domaine public, même avec le paramètre local', () => {
+  const tutos = { exemple: {filmPrevu: true} };
+  site.activerApercu(tutos, {hostname: 'dilo22.github.io', search: '?apercu=local'});
+  assert.equal(tutos.exemple.video, undefined);
+  site.activerApercu(tutos, {hostname: 'localhost', search: ''});
+  assert.equal(tutos.exemple.video, undefined);
+});
+
+test('Aperçu local avec sept lecteurs, miniatures, trois vitesses et téléchargements', () => {
+  const tutos = JSON.parse(JSON.stringify(site.TUTOS));
+  site.activerApercu(tutos, {hostname: '127.0.0.1', search: '?apercu=local'});
+  const films = Object.values(tutos).filter(t => t.video);
+  assert.equal(films.length, 7);
+  for (const t of films) {
+    const rendu = site.htmlVideo(t);
+    assert.match(rendu, /poster="[^"]+\.jpg"/);
+    assert.match(rendu, /type="video\/webm"/);
+    assert.match(rendu, /download href="[^"]+\.mp4"/);
+    assert.match(rendu, /download href="[^"]+\.vtt"/);
+    assert.equal(rendu.match(/data-vitesse=/g).length, 3);
+    if (fs.existsSync(path.join(root, 'medias-prives'))) {
+      for (const f of Object.values(t.video)) assert.ok(fs.statSync(path.join(root, f)).size);
+      assert.match(read(t.video.soustitres), /^WEBVTT/);
+    }
+  }
+});
