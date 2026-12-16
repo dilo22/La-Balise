@@ -141,3 +141,17 @@ test('Contraste des principales paires de couleurs dans les six configurations',
     }
   }
 });
+
+test('Les 24 fiches donnent accès à toutes les autres villes de la même rubrique', () => {
+  for (const prefix of ['aide-', 'ville-']) {
+    const ids = Object.keys(site.COMMUNES).map(id => id.replace('aide-', prefix));
+    for (const current of ids) {
+      const page = site.Vues.contenu(current);
+      const menu = page.match(/<details class="changer">([\s\S]*?)<\/details>/)[1];
+      assert.deepEqual([...menu.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids.filter(id => id !== current));
+      assert.match(menu, /aria-current="page"/);
+      const overview = page.split('<div class="ensemble" hidden>')[1].split('</figure>')[0];
+      assert.equal(new Set([...overview.matchAll(/data-commune="([^"]+)"/g)].map(m => m[1])).size, 12);
+    }
+  }
+});

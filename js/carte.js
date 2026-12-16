@@ -19,7 +19,8 @@ var Carte = (function () {
     var pris = reperes.map(function (r) { return [r.x - u * 1.1, r.y - u * 1.1, r.x + u * 1.1, r.y + u * 1.1]; });
     var noms = {};
     var cles = Object.keys(CONTOURS.communes).sort(function (a, b) { return (b === ici) - (a === ici); });
-    cles.forEach(function (cle) {
+    function placer(cle) {
+      if (noms[cle]) return;
       var c = CONTOURS.communes[cle];
       var demi = c.nom.length * u * .3;
       var forme = new Path2D(c.d);
@@ -35,7 +36,11 @@ var Carte = (function () {
         pris.push(b);
         return true;
       });
-    });
+    }
+    cles.forEach(placer);
+    // Garder les noms des autres villes prêts pour le déplacement de la carte.
+    cadre = [0, 0, 950, 690];
+    cles.forEach(placer);
     return noms;
   }
 
@@ -61,11 +66,11 @@ var Carte = (function () {
       titre + '">' + dessin + "</svg>" + SOURCE + "</figure>";
   }
 
-  function metropole() {
+  function metropole(ici) {
     var noms = {};
     Object.keys(CONTOURS.communes).forEach(function (cle) { noms[cle] = CONTOURS.communes[cle].etiquette; });
     return figure("", [5, 5, 925, 655],
-      "Carte des 12 communes. Les mêmes villes sont dans la liste au-dessus.", fond("", 31, noms));
+      "Carte des 12 communes. Les mêmes villes sont dans la liste.", fond(ici, 31, noms));
   }
 
   // Écarte les numéros qui se chevauchent. Un trait les relie au point exact.
@@ -112,8 +117,79 @@ var Carte = (function () {
 
     var titre = "Carte des lieux : " + lieux.map(function (lieu, i) { return (i + 1) + ", " + lieu.nom; }).join(" ; ") +
       ". Les adresses sont écrites dessous.";
-    return figure("commune-seule", cadre, titre, dessin);
+    return '<div class="exploration"><div class="detail-plan">' +
+      figure("commune-seule", cadre, titre, dessin) + '</div>' +
+      '<div class="ensemble" hidden>' + metropole(cle) + '</div>' +
+      '<div class="outils-plan"><button type="button" class="ensemble-btn">Voir les 12 villes</button>' +
+      '<button type="button" class="recentrer" hidden>Recentrer</button></div>' +
+      '<p class="indication">Faites glisser la carte pour la déplacer.</p></div>';
   }
 
-  return { metropole: metropole, commune: commune };
+  function activer(page) {
+    var bloc = page.querySelector(".exploration");
+    if (!bloc) return;
+    var detail = bloc.querySelector(".detail-plan");
+    var svg = detail.querySelector("svg");
+    var cadre = svg.viewBox.baseVal;
+    var origine = [cadre.x, cadre.y];
+    var ensemble = bloc.querySelector(".ensemble");
+    var bouton = bloc.querySelector(".ensemble-btn");
+    var recentrer = bloc.querySelector(".recentrer");
+    var indication = bloc.querySelector(".indication");
+    var depart = null, glisse = false;
+
+    function restaurer() {
+      cadre.x = origine[0];
+      cadre.y = origine[1];
+      recentrer.hidden = true;
+      ensemble.hidden = true;
+      detail.hidden = false;
+      bouton.textContent = "Voir les 12 villes";
+      indication.textContent = "Faites glisser la carte pour la déplacer.";
+    }
+    recentrer.onclick = function () {
+      restaurer();
+      bouton.focus({preventScroll: true});
+    };
+    bouton.onclick = function () {
+      if (!ensemble.hidden) return restaurer();
+      detail.hidden = true;
+      ensemble.hidden = false;
+      recentrer.hidden = true;
+      bouton.textContent = "Revoir les lieux";
+      indication.textContent = "Touchez une ville pour voir ses adresses.";
+    };
+
+    // Attendre un vrai mouvement avant de capturer le pointeur pour préserver les clics.
+    svg.onpointerdown = function (e) {
+      if (!e.isPrimary || e.button !== 0) return;
+      glisse = false;
+      depart = { id: e.pointerId, x: e.clientX, y: e.clientY, gauche: cadre.x, haut: cadre.y,
+        echelle: svg.getScreenCTM().a };
+    };
+    svg.onpointermove = function (e) {
+      if (!depart || depart.id !== e.pointerId) return;
+      var dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+      if (!glisse && Math.hypot(dx, dy) < 6) return;
+      if (!glisse) {
+        glisse = true;
+        svg.setPointerCapture(e.pointerId);
+        svg.classList.add("glisse");
+        recentrer.hidden = false;
+      }
+      cadre.x = Math.max(Math.min(-30, origine[0]), Math.min(955 - cadre.width, depart.gauche - dx / depart.echelle));
+      cadre.y = Math.max(Math.min(-30, origine[1]), Math.min(690 - cadre.height, depart.haut - dy / depart.echelle));
+    };
+    svg.onpointerup = svg.onpointercancel = svg.onlostpointercapture = svg.onpointerleave = function (e) {
+      if (!depart || depart.id !== e.pointerId) return;
+      if (e.type === "pointerleave" && glisse) return;
+      depart = null;
+      svg.classList.remove("glisse");
+    };
+    svg.addEventListener("click", function (e) {
+      if (glisse) e.stopPropagation();
+    }, true);
+  }
+
+  return { metropole: metropole, commune: commune, activer: activer };
 })();

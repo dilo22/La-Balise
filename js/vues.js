@@ -130,18 +130,28 @@ var Vues = (function () {
       "</div></div>";
   }
 
-  // prefixe : « aide- » mène aux lieux d'aide, « ville- » aux mairies.
-  // apres : ajouté sous la liste des villes.
+  function villes(prefixe, active) {
+    return '<ul class="communes" role="list" aria-label="Les 12 villes">' +
+      Object.keys(COMMUNES).map(function (cle) {
+        var nom = COMMUNES[cle].nom;
+        return "<li>" + (cle === active ? '<span class="commune" aria-current="page">' + nom + "</span>" :
+          lien("commune", cle.replace("aide-", prefixe), nom)) + "</li>";
+      }).join("") + "</ul>";
+  }
+
   function choixCommune(titre, consigne, prefixe, apres) {
     return lien("retour", "accueil", "Accueil") +
       '<h1 tabindex="-1">' + titre + "</h1>" +
       '<p class="consigne">' + consigne + "</p>" +
-      '<div class="deux villes"><div>' +
-      '<h2 class="question2" id="ou">Où habitez-vous ?</h2>' +
-      '<ul class="communes" role="list" aria-labelledby="ou">' + Object.keys(COMMUNES).map(function (cle) {
-        return "<li>" + lien("commune", cle.replace("aide-", prefixe), COMMUNES[cle].nom) + "</li>";
-      }).join("") + "</ul>" + (apres || "") + "</div>" +
-      '<div><h2 class="question2">Ou touchez votre ville sur la carte</h2>' + Carte.metropole() + "</div></div>";
+      '<div class="deux villes"><div><h2 class="question2">Choisissez une ville</h2>' +
+      villes(prefixe) + "</div>" +
+      '<div><h2 class="question2">Ou touchez la carte</h2>' + Carte.metropole() + "</div></div>" + (apres || "");
+  }
+
+  function plan(cle, lieux, prefixe) {
+    return '<div class="deux avec-plan"><div class="cote">' +
+      '<details class="changer"><summary>Changer de ville</summary>' + villes(prefixe, cle) + '</details>' +
+      Carte.commune(cle, lieux) + '</div><div class="principal">';
   }
 
   function htmlAide() {
@@ -170,9 +180,9 @@ var Vues = (function () {
     var c = COMMUNES[cle];
     var lieux = c.lieux.concat(c.voisin || []).map(function (l) { return LIEUX[l]; });
     function fiche(l, i) { return htmlLieu(l, i + 1); }
-    return lien("retour", "aide", "Changer de ville") +
+    return lien("retour", "aide", "Toutes les villes") +
       '<h1 tabindex="-1">Être aidé ' + a(c.nom) + "</h1>" +
-      '<div class="deux avec-plan"><div class="cote">' + Carte.commune(cle, lieux) + '</div><div class="principal">' +
+      plan(cle, lieux, "aide-") +
       lieux.slice(0, c.lieux.length).map(fiche).join("") +
       (c.voisin ? '<h2 class="question2">Pour vos démarches, dans une ville voisine</h2>' + fiche(LIEUX[c.voisin], c.lieux.length) : "") +
       '<section class="carte"><h2>À prendre avec vous</h2>' +
@@ -188,9 +198,9 @@ var Vues = (function () {
   function htmlVille(cle) {
     var m = MAIRIES[cle];
     var aide = cle.replace("ville-", "aide-");
-    return lien("retour", "commune-culture", "Changer de ville") +
+    return lien("retour", "commune-culture", "Toutes les villes") +
       '<h1 tabindex="-1">Ma ville : ' + COMMUNES[aide].nom + "</h1>" +
-      '<div class="deux avec-plan"><div class="cote">' + Carte.commune(aide, [m]) + '</div><div class="principal">' +
+      plan(aide, [m], "ville-") +
       htmlLieu(m, 1) +
       '<section class="carte"><h2>Le site de la ville</h2>' +
       "<p>Cherchez-y les démarches en ligne, l'école, la médiathèque et les sorties.</p>" +

@@ -42,6 +42,7 @@
 
     var visible = accueil;
     page.innerHTML = typo(html); // remplace tout : une vidéo en cours s'arrête aussi
+    Carte.activer(page);
     if (html) {
       visible = page;
     } else if (tuile) {
@@ -62,7 +63,7 @@
     // De retour sur une page de choix, on retrouve celui qu'on avait touché.
     if (!premierChargement) {
       // Les liens proposés en bas d'un tuto n'en font pas partie.
-      var choix = Array.from(visible.querySelectorAll(".tuile, #resultats .etape, .questions .etape, .commune")).find(function (a) {
+      var choix = Array.from(visible.querySelectorAll(".tuile, #resultats .etape, .questions .etape, .villes .commune")).find(function (a) {
         return a.getAttribute("href") === "#" + precedente;
       });
       window.scrollTo(0, 0);
@@ -85,7 +86,9 @@
     if (!zone) return;
     var cle = zone.getAttribute("data-commune");
     var mairies = /^#(commune-culture|ville-)/.test(location.hash);
-    location.hash = mairies ? cle.replace("aide-", "ville-") : cle;
+    var cible = mairies ? cle.replace("aide-", "ville-") : cle;
+    if (location.hash === "#" + cible) page.querySelector(".recentrer").click();
+    else location.hash = cible;
   });
 
   window.addEventListener("hashchange", function () { afficher(false); });

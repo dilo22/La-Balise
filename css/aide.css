@@ -30,10 +30,10 @@
 
 /* Carte. « commune » : vue serrée sur une ville, avec les lieux numérotés. */
 .plan { margin: 0 0 1.5rem; }
-.plan svg { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: 1rem; background: var(--clair); }
-.plan .terre { fill: #C3C6DC; }
-.plan .zone { fill: var(--blanc); stroke: var(--marine); stroke-linejoin: round; }
-.plan .zone.ici { fill: var(--lime); }
+.plan svg { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: 1rem; background: #D9EEF6; }
+.plan .terre { fill: #DAE6DE; }
+.plan .zone { fill: var(--blanc); stroke: #536981; stroke-linejoin: round; }
+.plan .zone.ici { fill: var(--lime); stroke: var(--vert); }
 .plan [data-commune] { cursor: pointer; }
 .plan [data-commune]:hover .zone, .plan [data-commune]:active .zone { fill: var(--lime); }
 .plan text { fill: var(--marine); font-family: "Public Sans", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; word-spacing: 0; text-anchor: middle; }
@@ -42,10 +42,44 @@
 .plan .point { fill: var(--marine); }
 .plan .rond { fill: var(--bleu); stroke: var(--blanc); }
 .plan .chiffre { fill: var(--blanc); font-weight: 800; }
-.plan figcaption { margin-top: .5rem; font-size: 1rem; }
+
 .plan.commune-seule { max-width: 34rem; margin-top: 1rem; }
 
 .lieu h3 { margin: 1rem 0 .125rem; font-size: 1.1875rem; font-weight: 800; }
 .tel { white-space: normal; overflow-wrap: anywhere; }
 .bouton.appel { margin: 1.25rem 0 .75rem; font-size: min(1.25rem, 6.5vw); background: var(--bleu); color: var(--blanc); }
 .source { margin: 1rem 0; }
+
+/* Choisir sa ville et explorer le plan */
+.commune { gap: .55rem; justify-content: space-between; box-shadow: 0 3px 8px #19264A08; }
+a.commune::after {
+  content: ""; flex: none; width: .48rem; height: .48rem;
+  border: solid var(--vert); border-width: 2px 2px 0 0; transform: rotate(45deg);
+}
+.commune[aria-current], a.commune:hover { background: var(--aide); }
+.changer { margin-bottom: .75rem; }
+.changer summary, .outils-plan button {
+  cursor: pointer; color: var(--vert); background: var(--aide);
+  border: 1px solid var(--vert); border-radius: .85rem;
+  padding: .7rem 1rem; min-height: 3rem; font: inherit; font-weight: 700;
+}
+.changer summary:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.changer .communes { margin: .75rem 0; gap: .5rem; }
+.changer .commune { min-height: 3rem; font-size: 1rem; }
+.exploration, .villes .plan, .carte.lieu {
+  background: var(--blanc); color: var(--marine); border-radius: 1.25rem;
+  box-shadow: 0 5px 18px #19264A0A; border: 1px solid var(--bord);
+}
+.exploration, .villes .plan { padding: min(.85rem, 3vw); margin-bottom: 1rem; }
+.exploration .plan { margin: 0; max-width: none; }
+.plan figcaption { font-size: .875rem; color: var(--detail); text-align: right; margin: .25rem 0; }
+.detail-plan svg { touch-action: pinch-zoom; user-select: none; cursor: grab; }
+.detail-plan svg.glisse, .detail-plan svg.glisse * { cursor: grabbing; }
+.outils-plan { display: flex; flex-wrap: wrap; gap: .5rem; }
+.outils-plan button { flex: 1 1 auto; background: var(--blanc); padding-inline: .5rem; overflow-wrap: anywhere; }
+.outils-plan button:hover, .changer summary:hover { background: var(--vert); color: var(--blanc); }
+.exploration .indication { margin: .55rem 0 0; font-size: 1rem; line-height: 1.4; color: var(--detail); }
+.carte.lieu h3 { color: var(--vert); border-top: 1px solid var(--bord); padding-top: .85rem; }
+
+.avec-plan > .cote:has(details[open]) { position: static; }
+@media (max-height: 750px) { .deux.avec-plan > .cote { position: static; } }
