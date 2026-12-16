@@ -60,7 +60,8 @@
     function ouvrir(oui) {
       panneau.hidden = !oui;
       bouton.setAttribute("aria-expanded", String(oui));
-      if (!oui) bouton.focus();
+      if (oui) document.getElementById("reglages-titre").focus();
+      else bouton.focus();
     }
 
     bouton.hidden = false;
@@ -82,8 +83,8 @@
     document.getElementById("bouton-normal").addEventListener("click", function () {
       Object.keys(NORMAL).forEach(function (nom) { changer(nom, NORMAL[nom]); });
       rafraichir();
+      ouvrir(false);
       annonce.textContent = "L'affichage est redevenu normal.";
-      bouton.focus();
     });
 
     rafraichir();

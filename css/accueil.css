@@ -20,7 +20,7 @@
 .champ .bouton { flex: 0 0 auto; gap: .5rem; }
 .champ .bouton svg { width: 1.5rem; height: 1.5rem; flex: none; }
 #resultats { max-width: 46rem; margin-top: .5rem; }
-#resultats:focus { outline: none; }
+#resultats:focus { outline: 3px solid var(--lime); outline-offset: 4px; }
 #resultats .question2 { margin-top: 1.25rem; }
 .effacer {
   min-height: 3rem;
@@ -84,13 +84,14 @@
   .onglets { flex: 0 1 auto; margin-inline: auto 0; padding: 0; }
   .ouvrir { order: 1; }
   .normal, .reglages { order: 2; }
-  .tuiles { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .tuile { min-height: 15rem; padding: 1.5rem; gap: 1rem; }
-  .tuile svg { width: 5.5rem; height: 5.5rem; }
+  .tuile svg { max-width: 100%; width: 5.5rem; height: 5.5rem; }
   .tuile strong { font-size: 1.5rem; }
   .tuile .detail { display: block; margin-top: .375rem; }
   /* Texte très agrandi ou espacé : autant de colonnes que la place le permet, trois au plus */
-  :root:is([data-taille="150"], [data-taille="200"], [data-lecture="espacee"], [data-lecture="dys"]) .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  [data-taille="150"] .tuiles, [data-taille="200"] .tuiles,
+  [data-lecture="espacee"] .tuiles, [data-lecture="dys"] .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 }
 
 /* Bouton */

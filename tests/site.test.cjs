@@ -103,3 +103,41 @@ test('Aperçu local avec sept lecteurs, miniatures, trois vitesses et téléchar
     }
   }
 });
+
+test('Navigation au clavier et liens entre les commandes et leurs cibles', () => {
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const [,id] of html.matchAll(/(?:aria-controls|aria-labelledby|for)="([^"]+)"/g)) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.match(html, /id="contenu" tabindex="-1"/);
+  assert.match(html, /id="reglages-titre" tabindex="-1"/);
+  assert.doesNotMatch(html, /tabindex="[1-9]/);
+});
+
+test('Contraste des principales paires de couleurs dans les six configurations', () => {
+  const css = read('css/style.css');
+  function palette(selector) {
+    const bloc = css.split(selector + ' {')[1].split('}')[0];
+    return Object.fromEntries([...bloc.matchAll(/--(\w+): (#[0-9A-F]{6})/gi)].map(m => [m[1],m[2]]));
+  }
+  function luminance(hex) {
+    const [r,g,b] = hex.slice(1).match(/../g).map(pair => {
+      const v = parseInt(pair,16) / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126*r + 0.7152*g + 0.0722*b;
+  }
+  for (const mode of ['normales','rouge-vert','bleu-jaune']) {
+    for (const fort of [false,true]) {
+      const p = palette(':root');
+      if (mode !== 'normales') Object.assign(p,palette(':root[data-couleurs="' + mode + '"]'));
+      p.fond = p.bleu;
+      if (fort) Object.assign(p,palette(':root[data-contraste="fort"]'));
+      for (const pair of ['blanc fond','marine blanc','marine lime','detail blanc','bleu blanc','lime fond','marine clair']) {
+        const [l,h] = pair.split(' ').map(k => luminance(p[k])).sort((a,b) => a-b);
+        assert.ok((h+0.05)/(l+0.05) >= 4.5, mode + ' ' + pair);
+      }
+    }
+  }
+});

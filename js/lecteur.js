@@ -90,7 +90,7 @@ function htmlVideo(t) {
   var f = t.video;
   if (!f) return '<p class="carte sans-video">Vous pouvez suivre les étapes écrites ci-dessous.</p>';
   var titre = t.titre.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return '<div class="lecteur-video">' +
+  return '<div class="lecteur-video" role="group" aria-label="' + titre + '">' +
     '<video class="video" controls playsinline preload="none" aria-label="Vidéo : ' + titre + '"' +
     (f.affiche ? ' poster="' + f.affiche + '"' : '') + '>' +
     '<source src="' + f.mp4 + '" type="video/mp4">' +
@@ -98,6 +98,6 @@ function htmlVideo(t) {
     '<track kind="captions" srclang="fr" label="Français" src="' + f.soustitres + '" default>' +
     '</video><button class="bouton lancer" type="button">Regarder la vidéo</button>' +
     '<div class="etat-video" role="status"></div>' + Lecteur.commandes() +
-    '<div class="telechargements"><a download href="' + f.mp4 + '">Télécharger la vidéo (MP4)</a>' +
-    '<a download href="' + f.soustitres + '">Télécharger les sous-titres (VTT)</a></div></div>';
+    '<div class="telechargements"><a download href="' + f.mp4 + '">Télécharger la vidéo (MP4)<span class="lecteur"> — ' + titre + '</span></a>' +
+    '<a download href="' + f.soustitres + '">Télécharger les sous-titres (VTT)<span class="lecteur"> — ' + titre + '</span></a></div></div>';
 }

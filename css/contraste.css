@@ -3,3 +3,21 @@
   .tuile, .bouton { border: 3px solid LinkText; }
   .tuile svg, .logo { forced-color-adjust: none; background: #fff; border-radius: .5rem; }
 }
+
+/* Le focus reste visible avec ou sans prise en charge de :focus-visible. */
+a:focus, button:focus, input:focus, video:focus {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--marine);
+}
+.entete :focus, .carte :focus {
+  outline-color: var(--marine);
+  box-shadow: 0 0 0 3px var(--blanc);
+}
+[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+.vitesse button[aria-pressed="true"] { text-decoration: underline; }
+@media (forced-colors: active) {
+  a:focus, button:focus, input:focus, video:focus, .choix:focus-within {
+    outline: 3px solid Highlight;
+  }
+}

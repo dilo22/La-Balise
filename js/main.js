@@ -71,6 +71,14 @@
     precedente = visible === accueil ? "accueil" : cle;
   }
 
+  // Déplacer le focus sans remplacer le fragment qui identifie la fiche.
+  document.querySelector(".evitement").addEventListener("click", function (e) {
+    e.preventDefault();
+    var contenu = document.getElementById("contenu");
+    contenu.focus();
+    contenu.scrollIntoView();
+  });
+
   // Carte : toucher une commune ouvre sa page. La liste des villes fait la même chose au clavier.
   page.addEventListener("click", function (e) {
     var zone = e.target.closest("[data-commune]");

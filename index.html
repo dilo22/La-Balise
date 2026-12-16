@@ -55,8 +55,8 @@
     </div>
 
     <section class="reglages" id="reglages" aria-labelledby="reglages-titre" hidden>
-      <h2 id="reglages-titre">Réglages</h2>
-      <p>Touchez un choix. La page change tout de suite.</p>
+      <h2 id="reglages-titre" tabindex="-1">Réglages</h2>
+      <p>Choisissez un réglage. La page change tout de suite.</p>
       <div class="groupes">
         <fieldset>
           <legend>Taille du texte</legend>
@@ -85,7 +85,7 @@
       <p>Vos réglages restent sur cet appareil. Rien n'est envoyé.</p>
       <button class="bouton" id="fermer-reglages" type="button">Fermer les réglages</button>
     </section>
-    <p class="lecteur" id="annonce" role="status"></p>
+    <p class="lecteur" id="annonce" role="status" aria-atomic="true"></p>
   </header>
 
   <main id="contenu" tabindex="-1">
@@ -98,14 +98,14 @@
       <form class="recherche" id="recherche" role="search" hidden>
         <label for="mots">Écrivez un mot, par exemple «&nbsp;bus&nbsp;» ou «&nbsp;CAF&nbsp;»</label>
         <div class="champ">
-          <input id="mots" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+          <input id="mots" aria-controls="resultats" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
           <button class="bouton" type="submit">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
             Chercher
           </button>
         </div>
       </form>
-      <div id="resultats" tabindex="-1" hidden></div>
+      <div id="resultats" role="region" aria-label="Résultats de recherche" tabindex="-1" hidden></div>
 
       <p class="consigne" id="consigne-tuiles">Touchez un dessin.</p>
 

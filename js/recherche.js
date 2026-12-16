@@ -178,6 +178,7 @@ var Recherche = (function () {
   function afficher(texte) {
     var mots = texte.trim();
     zone.textContent = "";
+    zone.setAttribute("aria-label", "Résultats de recherche");
     if (normaliser(mots).length < 2) {
       zone.hidden = true;
       consigne.textContent = "Touchez un dessin.";
@@ -244,7 +245,8 @@ var Recherche = (function () {
     clearTimeout(attenteAnnonce);
     var phrase = afficher(champ.value);
     if (!phrase) { champ.focus(); return; }
-    if (annonce) annonce.textContent = phrase;
+    if (annonce) annonce.textContent = "";
+    zone.setAttribute("aria-label", phrase);
     champ.blur();
     zone.focus();
     zone.scrollIntoView({ block: "start" });
