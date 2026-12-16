@@ -1,7 +1,7 @@
 // Contenu des tutoriels de La Balise. Aucun code d'affichage ici.
 //
 // Pour ajouter une vidéo tournée : remplacer « video: null » par
-//   video: { mp4: "videos/nom.mp4", soustitres: "subs/nom.vtt" }
+//   video: { mp4: "assets/videos/nom.mp4", soustitres: "assets/subtitles/nom.vtt" }
 //
 // « relu »   : date à laquelle les informations ont été relues sur le site officiel.
 // « source » : où elles ont été relues, si ce n'est pas sur le site officiel indiqué.

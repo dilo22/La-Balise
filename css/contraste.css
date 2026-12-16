@@ -1,0 +1,5 @@
+/* Contraste forcé (Windows) : on rend les bords et les dessins visibles */
+@media (forced-colors: active) {
+  .tuile, .bouton, .chercher input, .chercher button, .exemple { border: 3px solid LinkText; }
+  .tuile svg, .logo { forced-color-adjust: none; background: #fff; border-radius: .5rem; }
+}

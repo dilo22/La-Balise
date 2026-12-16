@@ -7,26 +7,28 @@ Site statique (HTML, CSS, JavaScript) publié gratuitement avec GitHub Pages.
 
 ```
 index.html        Page d'accueil
-css/style.css     Styles
-js/main.js        Affichage des pages
-js/tutos.js       Textes des tutoriels (à modifier ici)
-js/recherche.js   Recherche par mots, sur l'appareil
-js/lieux.js       Lieux d'aide par commune (à modifier ici)
-js/carte.js       Dessin de la carte (sans service extérieur)
-js/contours.js    Contours des communes (IGN, licence ouverte)
-js/reglages.js    Réglages d'affichage (taille, lecture, couleurs, contraste)
-videos/           Vidéos des tutoriels
-subs/             Sous-titres (.vtt)
-fonts/            Polices
+css/              Base, navigation, accueil, tutoriels, aide et contraste
+data/tutos.js     Contenu des tutoriels et rubriques
+data/lieux.js     Lieux d’aide et mairies des communes
+data/contours.js  Contours IGN de la carte
+js/main.js        Navigation, focus et retour aux résultats
+js/vues.js        Affichage des pages
+js/lecteur.js     Lecteur vidéo natif
+js/recherche.js   Recherche locale
+js/carte.js       Carte interactive
+js/reglages.js    Préférences d’affichage
+assets/icons/     Icône du site
+assets/fonts/     Polices locales et licences
+tests/            Contrôles sans dépendances
 .github/workflows/pages.yml   Déploiement automatique
 ```
 
 ## Tester en local
 
-Ouvre `index.html` dans ton navigateur, ou lance un petit serveur
-(nécessaire pour le service worker) :
+Depuis la racine du dépôt, lance les contrôles avec Node.js puis démarre le serveur local.
 
 ```
+node --test tests/site.test.cjs
 python3 -m http.server 8000
 ```
 
@@ -47,5 +49,8 @@ https://dilo22.github.io/La-Balise/
 
 ## Vidéos
 
-GitHub refuse les fichiers de plus de 100 Mo. Compresse les vidéos (MP4 H.264)
-avant de les ajouter, ou utilise Git LFS.
+Les fiches avec `video: null` restent lisibles sans média.
+Pour ajouter un film, placer le MP4 dans `assets/videos/` et le VTT dans
+`assets/subtitles/`, puis renseigner les deux chemins dans `data/tutos.js`.
+Créer ces dossiers lors de l’ajout des premiers fichiers. Vérifier les droits
+et les données visibles avant toute publication sur ce dépôt public.

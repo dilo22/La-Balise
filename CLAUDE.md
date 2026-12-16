@@ -76,7 +76,7 @@ l'aide sur La Balise. »
   Publié par GitHub Pages à chaque push sur `main` (`.github/workflows/pages.yml`).
 - Servi sous `/La-Balise/` : **chemins relatifs** uniquement (`css/style.css`).
 - **Vie privée** : aucun cookie, aucun traceur, aucune mesure d'audience, aucun compte,
-  aucun appel à un service extérieur (police hébergée dans `fonts/`, pas de CDN).
+  aucun appel à un service extérieur (police hébergée dans `assets/fonts/`, pas de CDN).
   Rien n'est envoyé : seuls les réglages restent sur l'appareil (`localStorage`,
   clés préfixées `balise-`).
 - **Sobriété** : environ 200 Ko à l'ouverture. Vidéos chargées seulement quand on
@@ -93,10 +93,10 @@ l'aide sur La Balise. »
 index.html        Page unique (l'application)
 css/style.css     Styles
 js/main.js        Affichage des pages
-js/recherche.js   Recherche locale (mots-clés dans js/tutos.js)
-videos/           Vidéos des tutoriels (MP4)
-subs/             Sous-titres (.vtt)
-fonts/            Polices hébergées localement
+js/recherche.js   Recherche locale (mots-clés dans data/tutos.js)
+assets/videos/           Vidéos des tutoriels (MP4)
+assets/subtitles/             Sous-titres (.vtt)
+assets/fonts/            Polices hébergées localement
 .github/workflows/pages.yml   Déploiement GitHub Pages
 ```
 

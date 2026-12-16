@@ -1,6 +1,6 @@
 // Recherche de La Balise. Tout se passe sur le téléphone : rien n'est envoyé.
 // Comprend les accents, les majuscules, les mots courants et une petite faute de frappe.
-// Les mots de chaque tuto sont dans js/tutos.js (« mots »).
+// Les mots de chaque tuto sont dans data/tutos.js (« mots »).
 var Recherche = (function () {
   "use strict";
 

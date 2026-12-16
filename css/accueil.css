@@ -1,0 +1,114 @@
+/* Accueil. Sur téléphone, tout tient sur un écran : la question, la recherche,
+   les six dessins et l'aide humaine. Tailles en rem seulement : 200 % double vraiment. */
+#accueil { margin-top: -.75rem; }
+#question { font-size: 1.75rem; }
+#accueil .consigne { margin: .125rem 0 .625rem; font-size: 1.125rem; }
+.chercher { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.chercher input, .chercher button {
+  min-height: 3rem;
+  border: 3px solid var(--blanc);
+  border-radius: .75rem;
+  font: inherit;
+  line-height: 1.2;
+}
+.chercher input { flex: 1 1 10rem; width: 0; min-width: 0; padding: .375rem .75rem; background: var(--blanc); color: var(--marine); -webkit-appearance: none; appearance: none; }
+.chercher input::placeholder { color: #565A85; opacity: 1; }
+.chercher button { flex: 0 1 auto; padding: .375rem 1rem; border-color: var(--lime); background: var(--lime); color: var(--marine); font-weight: 800; cursor: pointer; }
+#reponses { max-width: 46rem; }
+#reponses h2 { margin-top: 1rem; }
+#reponses h2:focus { outline: none; }
+#reponses > .bouton { width: 100%; margin-top: 1rem; }
+.exemples { display: flex; flex-wrap: wrap; gap: .625rem; }
+.exemple { min-height: 3rem; padding: .5rem 1.25rem; border: 0; border-radius: .75rem; background: var(--blanc); color: var(--marine); font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Deux colonnes sur téléphone, trois sur tablette et ordinateur.
+   Si le texte est très agrandi, elles passent seules sur une colonne. */
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rangee { grid-column: 1 / -1; }
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  height: 100%;
+  min-height: 6.5rem;
+  padding: .625rem .75rem;
+  border: 3px solid var(--bord);
+  border-radius: 1rem;
+  background: var(--blanc);
+  color: var(--marine);
+  text-decoration: none;
+}
+.tuile svg { width: 2.5rem; height: 2.5rem; flex: none; }
+.tuile strong { display: block; font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
+.tuile .detail { display: none; color: var(--detail); line-height: 1.35; }
+.tuile:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.tuile:active { background: var(--clair); }
+/* Lettres plus larges : il faut plus de place pour ne pas couper les mots */
+:root:is([data-lecture="espacee"], [data-lecture="dys"]) .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+/* Très petits téléphones : « Réglages » reste à côté du nom */
+@media (max-width: 22.4em) {
+  .entete { column-gap: .5rem; }
+  .logo { width: 2.25rem; height: 2.25rem; }
+  .ouvrir svg { display: none; }
+}
+/* L'aide humaine : une bande à part, en couleur */
+.tuile.aide { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .375rem .875rem; min-height: 4rem; background: var(--lime); }
+.tuile.aide .texte { flex: 1 1 10rem; }
+.tuile.aide:active { background: var(--blanc); }
+.tuile.aide .detail { display: block; color: var(--marine); }
+
+/* Dessins */
+.a { fill: var(--bleu); }
+.t { fill: var(--vert); }
+.l { fill: var(--lime); }
+.c { fill: var(--blanc); }
+.o { stroke: var(--vert); stroke-width: 1.5; stroke-linejoin: round; }
+.lt { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (min-width: 42em) {
+  .entete { padding-inline: max(1.5rem, (100% - 63rem) / 2); }
+  main { padding: 2.5rem 1.5rem 3rem; }
+  .consigne { font-size: 1.375rem; margin-bottom: 1.75rem; }
+  #accueil { margin-top: 0; }
+  #question { font-size: 3rem; }
+  #accueil .consigne { margin: .25rem 0 1rem; font-size: 1.375rem; }
+  .chercher { max-width: 40rem; margin-bottom: 1.5rem; }
+  .chercher input, .chercher button { min-height: 3.5rem; font-size: 1.25rem; }
+  .tuiles { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .tuile { min-height: 12rem; padding: 1.25rem; gap: .75rem; }
+  .tuile svg { width: 4.5rem; height: 4.5rem; }
+  .tuile strong { font-size: 1.5rem; }
+  .tuile .detail { display: block; margin-top: .25rem; }
+  .tuile.aide { min-height: 6rem; padding-block: .75rem; gap: 1.25rem; }
+  /* Texte très agrandi ou espacé : autant de colonnes que la place le permet, trois au plus */
+  :root:is([data-taille="150"], [data-taille="200"], [data-lecture="espacee"], [data-lecture="dys"]) .tuiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
+
+/* Bouton */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 3.5rem;
+  padding: .75rem min(1.5rem, 4.5vw);
+  overflow-wrap: anywhere;
+  border-radius: 1rem;
+  background: var(--lime);
+  color: var(--marine);
+  border: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.bouton.large { display: flex; justify-content: center; text-align: center; }
+.bouton.clair { background: var(--blanc); }

@@ -1,5 +1,5 @@
 // Dessine la carte des communes, sans aucun service extérieur.
-// Les contours sont dans js/contours.js, les lieux dans js/lieux.js.
+// Les contours sont dans data/contours.js, les lieux dans data/lieux.js.
 var Carte = (function () {
   "use strict";
 
