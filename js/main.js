@@ -1,7 +1,8 @@
 // Scripts de La Balise
 // Affiche la bonne page selon l'adresse :
 //   (rien) ou #accueil   l'accueil
-//   #se-deplacer         une rubrique et ses étapes
+//   #videos              l'onglet « Les vidéos » : tous les tutos filmés
+//   #se-deplacer         une rubrique : sa vidéo, puis ses étapes
 //   #appli-mistral       un tutoriel
 //   #commune-culture     « Ma ville » : le choix de la commune
 //   #ville-toulon        la mairie d'une commune
@@ -15,63 +16,23 @@
   var attente = document.getElementById("attente");
   var page = document.getElementById("page");
   var precedente = "";
-  var origine = "";   // dernière rubrique ouverte, ou « recherche »
-
-  var champ = document.getElementById("mot");
-  var reponses = document.getElementById("reponses");
-  var annonce = document.getElementById("annonce-recherche");
-  var tuiles = accueil.querySelector(".tuiles");
 
   // Espaces insécables : « », ?, :, € et dates ne se retrouvent pas seuls à la ligne.
   function typo(html) {
     return html.replace(/« /g, "«\u00a0").replace(/ ([»?!:;€])/g, "\u00a0$1").replace(/\b(\d+) (?=[a-zéû])/g, "$1\u00a0");
   }
-  // Les réponses prennent la place des tuiles. Champ vide : les tuiles reviennent.
-  // Ce que la personne écrit n'est ni affiché, ni gardé, ni envoyé.
-  function chercher() {
-    var trouves = Recherche.trouver(champ.value);
-    tuiles.hidden = !!trouves;
-    reponses.hidden = !trouves;
-    reponses.innerHTML = trouves
-      ? typo(Vues.reponses(trouves)) + '<button type="button" class="bouton large clair" id="effacer">Revenir aux dessins</button>'
-      : "";
-    annonce.textContent = trouves ? reponses.querySelector("h2").textContent : "";
-  }
-  function effacer() {
-    champ.value = "";
-    chercher();
-  }
-
-  champ.addEventListener("input", chercher);
-  document.getElementById("chercher").addEventListener("submit", function (e) {
-    e.preventDefault();
-    chercher();
-    // Le clavier du téléphone se ferme et laisse voir les réponses.
-    if (reponses.hidden) champ.focus();
-    else reponses.querySelector("h2").focus();
-  });
-  reponses.addEventListener("click", function (e) {
-    if (e.target.id === "effacer") {
-      effacer();
-      accueil.querySelector("h1").focus();
-      window.scrollTo(0, 0);
-    } else if (e.target.className === "exemple") {
-      champ.value = e.target.textContent;
-      chercher();
-      reponses.querySelector("h2").focus();
-    }
-  });
-  document.querySelector(".marque").addEventListener("click", effacer);
-
   function afficher(premierChargement) {
     var cle = location.hash.slice(1);
     // Le lien « Aller au contenu » ne change pas de page.
     if (cle === "contenu" && !premierChargement) return;
 
-    if (cle === "papiers-sante") cle = "demarches"; // ancienne adresse
-    if (Vues.existe(RUBRIQUES, cle)) origine = cle;
-    else if (!precedente || precedente === "accueil") origine = champ.value ? "recherche" : "";
-
+    if (cle === "demarches" || cle === "sante") cle = "papiers-sante";
+    var resultats = document.getElementById("resultats");
+    var recherche = precedente === "accueil" && !resultats.hidden &&
+      Array.from(resultats.querySelectorAll("a")).some(function (a) {
+        return a.hash === "#" + cle;
+      });
+    var origine = recherche ? "recherche" : precedente;
     var html = Vues.contenu(cle, origine);
     var tuile = Array.from(accueil.querySelectorAll(".tuile")).find(function (t) {
       return t.getAttribute("href") === "#" + cle;
@@ -89,18 +50,23 @@
 
     var h1 = visible.querySelector("h1");
     document.title = h1.textContent + " · La Balise";
+    document.querySelectorAll(".onglets a").forEach(function (a) {
+      var ici = a.getAttribute("href") === (visible === accueil ? "#accueil" : "#" + cle);
+      if (ici) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
 
     // Au changement de page, le focus suit, pour le clavier et les lecteurs d'écran.
     // De retour sur une page de choix, on retrouve celui qu'on avait touché.
     if (!premierChargement) {
       // Les liens proposés en bas d'un tuto n'en font pas partie.
-      var choix = Array.from(visible.querySelectorAll(".tuile, #page > .parcours .etape, #reponses .etape, .commune")).find(function (a) {
-        return a.offsetParent && a.getAttribute("href") === "#" + precedente;
+      var choix = Array.from(visible.querySelectorAll(".tuile, #resultats .etape, .questions .etape, .commune")).find(function (a) {
+        return a.getAttribute("href") === "#" + precedente;
       });
       window.scrollTo(0, 0);
       (choix || h1).focus();
     }
-    precedente = cle;
+    precedente = visible === accueil ? "accueil" : cle;
   }
 
   // Carte : toucher une commune ouvre sa page. La liste des villes fait la même chose au clavier.

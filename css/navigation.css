@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .25rem .75rem;
+  gap: .25rem 1rem;
   padding: .375rem max(min(1rem, 4vw), (100% - 63rem) / 2);
   background: var(--blanc);
   color: var(--marine);
@@ -42,8 +42,42 @@
 }
 .ouvrir svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .ouvrir[aria-expanded="true"] { background: var(--marine); color: var(--blanc); }
+
+/* Les deux onglets : sous le logo sur téléphone, à côté sur ordinateur */
+.onglets { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; padding-bottom: .25rem; }
+.onglets a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: .5rem .875rem;
+  border-radius: .75rem;
+  background: var(--clair);
+  color: var(--marine);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.onglets svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.onglets a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.onglets a[aria-current] { background: var(--bleu); color: var(--blanc); }
+
 .normal { flex-basis: 100%; padding-block: .25rem; }
 .normal button { width: 100%; background: var(--lime); }
+
+/* Texte très agrandi : l'en-tête garde une taille raisonnable (22 px au lieu de 32 px),
+   pour qu'on voie encore les tuiles sur l'écran d'un petit téléphone.
+   Le panneau des réglages et le reste de la page restent agrandis. */
+:root:is([data-taille="150"], [data-taille="200"]) .marque { gap: 10px; min-height: 48px; font-size: 26px; }
+:root:is([data-taille="150"], [data-taille="200"]) .logo { width: 44px; height: 44px; }
+:root:is([data-taille="150"], [data-taille="200"]) :is(.ouvrir, .normal button) { gap: 8px; min-height: 48px; padding: 8px 12px; font-size: 22px; }
+:root:is([data-taille="150"], [data-taille="200"]) .ouvrir svg { width: 24px; height: 24px; }
+:root:is([data-taille="150"], [data-taille="200"]) .entete { gap: 6px 12px; }
+:root:is([data-taille="150"], [data-taille="200"]) .onglets a { gap: 8px; min-height: 48px; padding: 8px 10px; font-size: 22px; }
+:root:is([data-taille="150"], [data-taille="200"]) .onglets svg { width: 24px; height: 24px; }
 
 /* Panneau des réglages */
 .reglages { flex-basis: 100%; padding: .75rem 0 1rem; }
@@ -85,6 +119,7 @@ main {
   max-width: 66rem;
   margin-inline: auto;
   padding: 1.5rem min(1rem, 4vw) 2rem;
+  container-type: inline-size;
 }
 h1 {
   margin: 0;

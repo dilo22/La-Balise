@@ -1,38 +1,31 @@
 // Contenu des tutoriels de La Balise. Aucun code d'affichage ici.
 //
 // Pour ajouter une vidéo tournée : remplacer « video: null » par
-//   video: { mp4: "assets/videos/nom.mp4", soustitres: "assets/subtitles/nom.vtt" }
+//   video: { mp4: "assets/videos/nom.mp4", soustitres: "assets/subtitles/nom.vtt", affiche: "assets/videos/nom.jpg", duree: "1 minute" }
+// (« affiche » : l'image montrée avant de lancer la vidéo)
+// La vidéo apparaît alors toute seule dans sa page, dans sa rubrique et dans l'onglet « Les vidéos ».
 //
 // « relu »   : date à laquelle les informations ont été relues sur le site officiel.
 // « source » : où elles ont été relues, si ce n'est pas sur le site officiel indiqué.
 // « voir »   : autres tutos utiles, proposés en bas de page.
+// « mots »   : autres mots que les gens peuvent écrire dans « Chercher » (ex. « Pôle emploi », « Sécu »).
 // Textes à faire valider par les organismes cités avant la mise en ligne publique.
 //
 // « parcours: true » : les tutos se suivent (étape 1, 2, 3). Sinon, ce sont des questions au choix.
 // Une rubrique avec un seul tuto ouvre directement ce tuto.
-// Un tuto peut être cité dans plusieurs rubriques : son texte n'est écrit qu'une fois.
-//
-// « mots » : les mots que les gens emploient, pour la recherche (js/recherche.js).
-// Ils ne sont pas affichés. Pas besoin des accents ni des mots déjà dans le titre.
 var RUBRIQUES = {
   "se-deplacer": {
-    titre: "Me déplacer",
+    titre: "Prendre le bus",
     parcours: true,
     intro: "Trois étapes pour prendre le bus avec Mistral. Commencez par celle que vous voulez.",
     retour: "Les 3 étapes du bus",
     tutos: ["appli-mistral", "ticket-mistral", "horaires-mistral"]
   },
-  "demarches": {
-    titre: "Faire mes démarches",
+  "papiers-sante": {
+    titre: "Papiers, CAF et santé",
     intro: "Touchez votre question.",
-    retour: "Faire mes démarches",
-    tutos: ["aides-droits", "prime-activite", "declaration-caf", "numero-neph", "scanner-document", "reduire-pdf"]
-  },
-  "sante": {
-    titre: "Ma santé",
-    intro: "Touchez votre question.",
-    retour: "Ma santé",
-    tutos: ["compte-ameli", "rdv-doctolib"]
+    retour: "Papiers, CAF et santé",
+    tutos: ["aides-droits", "prime-activite", "declaration-caf", "compte-ameli", "rdv-doctolib", "numero-neph"]
   },
   "emploi": {
     titre: "Trouver un travail",
@@ -41,7 +34,7 @@ var RUBRIQUES = {
     tutos: ["inscription-france-travail", "scanner-document", "reduire-pdf"]
   },
   "acheter-proteger": {
-    titre: "Éviter les arnaques",
+    titre: "Acheter sans arnaque",
     tutos: ["faux-sms"]
   }
 };
@@ -49,21 +42,20 @@ var RUBRIQUES = {
 var TUTOS = {
   "appli-mistral": {
     rubrique: "se-deplacer",
-    mots: "bus bateau transport application reseau trajet itineraire telecharger installer",
     court: "L'appli",
     titre: "Comment installer l'appli Mistral ?",
     resume: "Pour préparer vos trajets sur votre téléphone",
+    mots: "bus, application, appli, télécharger, installer, trajet, itinéraire, transport, réseau Mistral, bateau-bus, téléphone",
     video: null,
     preparer: [
       "Votre téléphone, avec Internet",
       "Une adresse e-mail, si vous voulez aussi acheter vos tickets"
     ],
     etapes: [
-      ["Ouvrez le magasin d'applis", "Il s'appelle « Play Store » ou « App Store » sur votre téléphone."],
-      ["Cherchez « Réseau Mistral »", "Écrivez ce nom en haut de l'écran, puis lancez la recherche."],
-      ["Installez l'appli", "Elle est gratuite. Vérifiez bien le nom « Réseau Mistral » avant d'installer."],
-      ["Cherchez un trajet", "Indiquez d'où vous partez et où vous allez. L'appli propose un chemin."],
-      ["Enregistrez vos arrêts habituels", "Vous les retrouverez sans chercher la prochaine fois."]
+      ["Ouvrez le magasin d'applis", "Il s'appelle « Play Store » sur Android, et « App Store » sur iPhone."],
+      ["Cherchez « Réseau Mistral »", "Écrivez ce nom dans la recherche."],
+      ["Vérifiez le nom, puis installez", "Touchez « Installer » ou « Obtenir ». L'appli est gratuite."],
+      ["Ouvrez l'appli", "Vous y trouvez les horaires, les trajets et les tickets. Enregistrez vos arrêts habituels pour les retrouver sans chercher."]
     ],
     attention: {
       titre: "Vous ne trouvez pas l'appli ?",
@@ -75,10 +67,10 @@ var TUTOS = {
 
   "ticket-mistral": {
     rubrique: "se-deplacer",
-    mots: "bus bateau transport billet titre payer valider acheter reseau tarif carte abonnement",
     court: "Le ticket",
     titre: "Comment acheter mon ticket de bus ?",
     resume: "Et le valider. Avec l'appli, ou sans l'appli",
+    mots: "ticket, billet, titre de transport, M-Ticket, payer, valider, QR code, amende, contrôle, abonnement, tarif",
     video: null,
     preparer: [
       "L'appli « Réseau Mistral » installée",
@@ -86,16 +78,15 @@ var TUTOS = {
       "Votre carte bancaire"
     ],
     etapes: [
-      ["Créez votre compte dans l'appli", "C'est gratuit. Ensuite, connectez-vous."],
-      ["Ouvrez le menu « M-Tickets »", "Ce sont les tickets sur téléphone. Choisissez celui qu'il vous faut."],
+      ["Ouvrez l'appli « Réseau Mistral »", "Créez votre compte, c'est gratuit. Ensuite, connectez-vous."],
+      ["Touchez « M-Tickets »", "Ce sont les tickets sur téléphone. Choisissez celui qu'il vous faut."],
       ["Touchez « Acheter », puis « Payer »", "Vous payez avec votre carte bancaire."],
-      ["En montant, ouvrez votre ticket", "Retournez dans « M-Tickets » et choisissez votre ticket."],
-      ["Validez-le tout de suite", "Avec l'appli, visez le QR code affiché dans le bus. C'est un carré rempli de petits points noirs. Si l'appareil photo ne marche pas, tapez les chiffres écrits dessous."]
+      ["Dans le bus, validez votre ticket", "Retournez dans « M-Tickets » et choisissez votre ticket. Avec l'appli, visez le QR code affiché dans le bus : c'est un carré noir et blanc. Si l'appareil photo ne marche pas, tapez les chiffres écrits dessous."]
     ],
     attention: {
       titre: "Validez dès que vous montez",
       texte: [
-        "Un ticket acheté mais pas validé ne compte pas. L'amende peut aller jusqu'à 122 €.",
+        "Un ticket acheté mais pas validé ne compte pas. L'amende peut aller jusqu'à 122 €. Validez à chaque montée.",
         "Sans Internet ou sans batterie, le ticket sur téléphone ne marche pas. Achetez alors un ticket à bord."
       ]
     },
@@ -113,65 +104,69 @@ var TUTOS = {
 
   "horaires-mistral": {
     rubrique: "se-deplacer",
-    mots: "bus bateau transport heure arret ligne passage reseau attendre",
     court: "Les horaires",
     titre: "Comment consulter les horaires ?",
     resume: "Pour savoir quand passe le prochain bus",
+    mots: "horaire, heure, prochain bus, passage, arrêt, ligne, direction, attendre, retard, bateau-bus",
     video: null,
+    filmPrevu: true,
     preparer: [
       "Votre téléphone, avec Internet",
-      "Le numéro de votre ligne de bus",
-      "Le nom de votre arrêt"
+      "Le nom de votre arrêt",
+      "Le numéro de votre bus"
     ],
     etapes: [
-      ["Ouvrez l'appli « Réseau Mistral »", "Sans l'appli, allez sur le site reseaumistral.com."],
-      ["Touchez « Horaires »", "C'est la partie qui donne l'heure des bus et des bateaux-bus."],
-      ["Choisissez votre ligne", "C'est le numéro affiché à l'avant du bus."],
-      ["Choisissez votre arrêt et la direction", "La direction, c'est le nom du bout de la ligne, du côté où vous allez."],
-      ["Lisez l'heure du prochain passage", "Regardez aussi s'il y a des travaux ou des changements."]
+      ["Touchez « Voir les prochains passages »", "Le lien est sur cette page, dans « Le site officiel ». Vous n'avez rien à installer."],
+      ["Écrivez le nom de votre arrêt", "Touchez la case « Arrêt », puis écrivez. Touchez ensuite le nom qui s'affiche."],
+      ["Touchez « Ligne »", "Puis touchez le numéro de votre bus."],
+      ["Cherchez où vous allez, et lisez l'heure", "À côté de l'heure, vous voyez le nom du bout de la ligne. Touchez « Info trafic » pour savoir s'il y a des travaux."]
     ],
     attention: {
       titre: "L'erreur fréquente : la mauvaise direction",
       texte: ["Le même arrêt existe souvent des deux côtés de la rue. Vérifiez la direction écrite à l'arrêt et à l'avant du bus."]
     },
+    autrement: {
+      titre: "Avec l'appli « Réseau Mistral »",
+      liste: ["Touchez « Horaires ».", "Choisissez votre ligne, votre arrêt et la direction."]
+    },
     officiel: { nom: "Voir les prochains passages", adresse: "reseaumistral.com", url: "https://www.reseaumistral.com/se-deplacer/prochains-passages" },
-    relu: "13 décembre 2026"
+    relu: "15 décembre 2026"
   },
 
-  // ---------- Démarches et santé ----------
+  // ---------- Papiers, CAF et santé ----------
 
   "aides-droits": {
-    rubrique: "demarches",
-    mots: "argent caf allocation rsa apl logement social simulateur simulation aide",
+    rubrique: "papiers-sante",
     titre: "Comment savoir à quelles aides j'ai droit ?",
     resume: "Un site officiel cherche pour vous",
+    mots: "aides, droits, mes droits, simulateur, simulation, allocation, APL, logement, loyer, RSA, argent",
     video: null,
+    filmPrevu: true,
     preparer: [
       "Votre dernier avis d'impôt",
       "Vos dernières fiches de paie, ou vos autres revenus",
       "Le montant de votre loyer et des aides déjà reçues"
     ],
     etapes: [
-      ["Ouvrez mesdroitssociaux.gouv.fr", "C'est le site officiel. Il est gratuit."],
-      ["Choisissez de simuler vos aides", "Simuler, c'est faire un essai pour avoir une idée. Vous n'avez pas besoin de compte."],
-      ["Répondez aux questions", "On vous demande votre âge, votre famille, votre logement, votre travail et vos revenus."],
-      ["Lisez la liste des aides", "Le site vérifie 58 aides en une fois, nationales et locales."],
-      ["Notez celles qui vous concernent", "Pour chaque aide, regardez où faire la demande."]
+      ["Touchez « Chercher mes aides »", "Le lien est sur cette page, dans « Le site officiel »."],
+      ["Touchez « Estimer plusieurs aides »", "C'est gratuit, et vous n'avez pas besoin de compte. Comptez environ 15 minutes."],
+      ["Répondez aux questions", "On vous demande votre famille, votre logement, votre travail et vos revenus."],
+      ["Lisez votre résultat", "Le site montre les aides nationales possibles. Il ne compte pas les aides de votre ville : demandez-les au CCAS."]
     ],
     attention: {
       titre: "Ce n'est pas encore une demande",
-      texte: ["Le résultat est une estimation. Pour recevoir une aide, il faut ensuite la demander. Une France Services peut vous aider à le faire."]
+      texte: ["Le résultat est une estimation. Pour recevoir une aide, touchez « Faire la demande ». Une France Services peut vous aider à le faire."]
     },
     officiel: { nom: "Chercher mes aides", adresse: "mesdroitssociaux.gouv.fr", url: "https://www.mesdroitssociaux.gouv.fr/simulateurs" },
     voir: ["prime-activite", "declaration-caf"],
-    relu: "14 décembre 2026"
+    relu: "15 décembre 2026"
   },
 
   "prime-activite": {
-    rubrique: "demarches",
-    mots: "argent caf allocation salaire simulateur aide",
+    rubrique: "papiers-sante",
     titre: "Comment faire une simulation de prime d'activité ?",
     resume: "Une aide pour les personnes qui travaillent avec un petit salaire",
+    mots: "prime, prime d'activité, salaire, travail, revenus, simulation, CAF, argent",
     video: null,
     preparer: [
       "Vos fiches de paie des derniers mois",
@@ -199,10 +194,10 @@ var TUTOS = {
   },
 
   "declaration-caf": {
-    rubrique: "demarches",
-    mots: "rsa prime revenus ressources trimestre mois declarer",
+    rubrique: "papiers-sante",
     titre: "Comment faire ma déclaration trimestrielle à la CAF ?",
     resume: "Tous les 3 mois, pour la prime d'activité ou le RSA",
+    mots: "CAF, allocations, alloc, déclaration, trimestrielle, 3 mois, RSA, prime d'activité, revenus",
     video: null,
     preparer: [
       "Votre numéro d'allocataire et votre mot de passe CAF",
@@ -230,22 +225,22 @@ var TUTOS = {
   },
 
   "compte-ameli": {
-    rubrique: "sante",
-    mots: "carte vitale secu securite sociale assurance maladie sante remboursement cpam",
+    rubrique: "papiers-sante",
     titre: "Comment créer mon compte Ameli ?",
     resume: "Pour suivre vos remboursements de santé",
+    mots: "Ameli, Sécu, sécurité sociale, assurance maladie, carte Vitale, remboursement, santé, médicaments, compte",
     video: null,
+    filmPrevu: true,
     preparer: [
       "Votre carte Vitale",
       "Votre RIB, celui que l'Assurance Maladie connaît déjà",
       "Une adresse e-mail à vous, que personne d'autre n'utilise pour Ameli"
     ],
     etapes: [
-      ["Ouvrez assure.ameli.fr", "Ou installez l'appli gratuite « Compte ameli »."],
-      ["Touchez « Créer votre compte »", "Écrivez votre nom, votre numéro de sécurité sociale, votre date de naissance et votre code postal."],
-      ["Recopiez les chiffres demandés", "Les derniers chiffres de l'IBAN sont sur votre RIB. Le numéro de série est sur la carte Vitale : à droite de la photo, ou au dos s'il n'y a pas de photo."],
-      ["Choisissez un mot de passe", "Il faut une majuscule, une minuscule, et un chiffre ou un signe comme « ! »."],
-      ["Ouvrez l'e-mail reçu", "Touchez le lien pour activer votre compte. Vous avez 7 jours pour le faire."]
+      ["Prenez votre carte Vitale et votre RIB", "Il faut aussi une adresse e-mail à vous."],
+      ["Touchez « Ouvrir le site Ameli »", "Le lien est sur cette page, dans « Le site officiel ». Puis touchez « Créez votre compte ». Écrivez votre nom, votre numéro de sécurité sociale, votre date de naissance et votre code postal."],
+      ["Recopiez les numéros demandés", "Les 7 derniers chiffres de l'IBAN sont sur votre RIB. Le numéro de série est sur la carte Vitale : à droite de la photo, ou au dos s'il n'y a pas de photo."],
+      ["Choisissez un mot de passe, puis ouvrez l'e-mail reçu", "Il faut une majuscule, une minuscule, et un chiffre ou un signe comme « ! ». Touchez ensuite le lien reçu pour activer votre compte. Vous avez 7 jours."]
     ],
     attention: {
       titre: "Ça ne marche pas ?",
@@ -254,17 +249,17 @@ var TUTOS = {
         "Le numéro de la carte Vitale est illisible ? Appelez le 36 46. On vous donnera un code."
       ]
     },
-    officiel: { nom: "Créer mon compte", adresse: "assure.ameli.fr", url: "https://assure.ameli.fr" },
+    officiel: { nom: "Ouvrir le site Ameli", adresse: "assure.ameli.fr", url: "https://assure.ameli.fr" },
     voir: ["rdv-doctolib"],
     source: "sur ameli.fr",
     relu: "14 décembre 2026"
   },
 
   "rdv-doctolib": {
-    rubrique: "sante",
-    mots: "medecin docteur dentiste sante consultation specialiste rendez vous rdv",
+    rubrique: "papiers-sante",
     titre: "Comment prendre un rendez-vous sur Doctolib ?",
     resume: "Pour voir un médecin, un dentiste ou un autre soignant",
+    mots: "Doctolib, rendez-vous, rdv, médecin, docteur, généraliste, dentiste, kiné, santé, consultation",
     video: null,
     preparer: [
       "Votre téléphone, pour recevoir un code par SMS",
@@ -296,11 +291,12 @@ var TUTOS = {
   },
 
   "numero-neph": {
-    rubrique: "demarches",
-    mots: "permis conduire code route auto ecole voiture ants",
+    rubrique: "papiers-sante",
     titre: "Comment obtenir mon numéro NEPH ?",
     resume: "Le numéro qu'il faut pour passer le permis",
+    mots: "NEPH, permis, permis de conduire, auto-école, code de la route, ANTS, examen",
     video: null,
+    filmPrevu: true,
     preparer: [
       "Votre pièce d'identité",
       "Un justificatif de domicile de moins de 6 mois",
@@ -310,11 +306,10 @@ var TUTOS = {
       "Si vous êtes étranger : votre titre de séjour"
     ],
     etapes: [
-      ["Prenez vos papiers en photo", "Les photos doivent être nettes et entières. Une photo illisible est refusée."],
-      ["Ouvrez le site de France Titres", "C'est le site officiel du permis. On l'appelle aussi « ANTS ». Créez un compte ou connectez-vous."],
-      ["Touchez « Nouvelle demande »", "Choisissez la raison : vous inscrire pour passer le permis de conduire."],
-      ["Remplissez et ajoutez vos papiers", "Avancez page par page, puis validez."],
-      ["Récupérez votre numéro", "Quand la demande est acceptée, vous recevez une attestation. Le numéro NEPH est écrit dessus."]
+      ["Préparez vos papiers", "Prenez-les en photo avec votre téléphone. Les photos doivent être nettes et entières. Une photo illisible est refusée."],
+      ["Touchez « Faire la demande »", "Le lien est sur cette page, dans « Le site officiel ». Puis ouvrez France Titres. C'est le site officiel du permis. On l'appelle aussi « ANTS ». Créez un compte ou connectez-vous."],
+      ["Touchez « Nouvelle demande »", "Puis choisissez « Permis de conduire ». La raison est : vous inscrire pour passer le permis."],
+      ["Ajoutez vos papiers, puis validez", "Avancez page par page. Quand la demande est acceptée, vous recevez une attestation. Le numéro NEPH est écrit dessus."]
     ],
     attention: {
       titre: "L'auto-école peut le faire pour vous",
@@ -333,10 +328,11 @@ var TUTOS = {
 
   "inscription-france-travail": {
     rubrique: "emploi",
-    mots: "pole emploi chomage chomeur allocation inscrire",
     titre: "Comment m'inscrire à France Travail ?",
     resume: "L'ancien Pôle emploi. C'est gratuit.",
+    mots: "France Travail, Pôle emploi, chômage, emploi, travail, job, boulot, inscription, demandeur d'emploi, CV",
     video: null,
+    filmPrevu: true,
     preparer: [
       "Votre pièce d'identité, ou votre titre de séjour",
       "Votre numéro de sécurité sociale",
@@ -346,16 +342,15 @@ var TUTOS = {
       "Vos anciens contrats ou fiches de paie, et votre CV si vous en avez un"
     ],
     etapes: [
-      ["Ouvrez francetravail.fr", "Cherchez « S'inscrire »."],
-      ["Créez votre espace personnel", "Écrivez vos informations et votre adresse e-mail. Notez bien votre mot de passe."],
-      ["Remplissez la demande d'allocation", "L'allocation, c'est l'argent du chômage. On vous demande vos emplois des 5 dernières années et votre RIB."],
-      ["Dites quel travail vous cherchez", "Le métier, le salaire, les lieux possibles, et comment vous vous déplacez."],
-      ["Vérifiez, puis validez", "Relisez tout. L'inscription compte seulement quand vous avez validé."]
+      ["Préparez votre carte Vitale et votre RIB", "Le CV et les fiches de paie peuvent attendre."],
+      ["Touchez « Ouvrir France Travail »", "Le lien est sur cette page, dans « Le site officiel ». Puis touchez « S'inscrire / Se réinscrire »."],
+      ["Répondez aux questions", "Votre identité et votre e-mail. Vos anciens emplois et votre RIB, pour l'argent du chômage. Puis le travail que vous cherchez."],
+      ["Relisez tout, puis validez", "L'inscription compte seulement quand vous avez validé. Ensuite, on vous propose un rendez-vous."]
     ],
     attention: {
-      titre: "Il vous manque un papier ?",
+      titre: "Vous touchez le RSA ?",
       texte: [
-        "Le CV et les diplômes viennent dans un deuxième temps. Commencez sans eux.",
+        "Vous êtes peut-être déjà inscrit : c'est automatique pour le RSA et la Mission Locale. En cas de doute, appelez le 39 49.",
         "L'inscription est gratuite. Un site qui demande de payer est une arnaque."
       ]
     },
@@ -365,23 +360,23 @@ var TUTOS = {
     },
     officiel: { nom: "Ouvrir France Travail", adresse: "francetravail.fr", url: "https://www.francetravail.fr" },
     voir: ["scanner-document", "reduire-pdf"],
-    source: "sur service-public.gouv.fr",
-    relu: "14 décembre 2026"
+    source: "sur francetravail.fr et service-public.gouv.fr",
+    relu: "15 décembre 2026"
   },
 
   "scanner-document": {
-    rubrique: "demarches",
-    mots: "photo papier justificatif photocopie numeriser pdf envoyer",
+    rubrique: "emploi",
     titre: "Comment scanner un document avec mon téléphone ?",
     resume: "Pour envoyer un papier sans photocopieuse",
+    mots: "scanner, scan, photocopie, photo, document, papier, envoyer, pièce justificative, PDF",
     video: null,
+    filmPrevu: true,
     preparer: ["Votre téléphone", "Le papier, posé à plat", "Un endroit bien éclairé"],
     etapes: [
-      ["Ouvrez l'appli qui scanne", "Téléphone Android : ouvrez « Google Drive ». iPhone : ouvrez « Fichiers ». Ces applis sont gratuites."],
-      ["Lancez le scan", "Android : touchez l'appareil photo, en bas à droite. iPhone : touchez le bouton « Plus », puis « Scanner des documents »."],
-      ["Placez le papier dans l'écran", "Le téléphone trouve les bords. Ne bougez plus : la photo se prend souvent toute seule."],
-      ["Vérifiez que tout se lit", "Ajustez les coins si besoin. Pour un papier de plusieurs pages, ajoutez les autres pages à la suite."],
-      ["Enregistrez", "Donnez un nom clair, comme « CV Dupont ». Si on vous demande le format, choisissez PDF : presque tous les sites l'acceptent."]
+      ["Posez le papier à plat", "Choisissez un endroit bien éclairé."],
+      ["Ouvrez l'appli qui scanne", "Téléphone Android : ouvrez « Google Drive », puis touchez l'appareil photo, en bas à droite. iPhone : ouvrez « Fichiers », touchez les trois points, puis « Scanner des documents ». Ces applis sont gratuites."],
+      ["Visez le papier", "Ne bougez plus : la photo se prend souvent toute seule. S'il y a plusieurs pages, ajoutez-les à la suite."],
+      ["Vérifiez que tout se lit, puis enregistrez", "Ajustez les coins si besoin. Donnez un nom clair, comme « CV Dupont ». Si on vous demande le format, choisissez PDF : presque tous les sites l'acceptent."]
     ],
     attention: {
       titre: "Faites attention à vos papiers d'identité",
@@ -394,14 +389,14 @@ var TUTOS = {
     },
     voir: ["reduire-pdf"],
     source: "dans l'aide de Google et d'Apple",
-    relu: "14 décembre 2026"
+    relu: "15 décembre 2026"
   },
 
   "reduire-pdf": {
-    rubrique: "demarches",
-    mots: "lourd poids compresser mo gros trop justificatif",
+    rubrique: "emploi",
     titre: "Comment réduire la taille d'un fichier PDF ?",
     resume: "Quand un site répond « fichier trop lourd »",
+    mots: "PDF, fichier, trop lourd, trop gros, taille, compresser, réduire, envoyer, pièce jointe",
     video: null,
     preparer: ["Le document à envoyer", "La taille maximale demandée par le site. Par exemple : « 2 Mo »"],
     etapes: [
@@ -429,17 +424,17 @@ var TUTOS = {
 
   "faux-sms": {
     rubrique: "acheter-proteger",
-    mots: "arnaque banque message escroc fraude piege carte vol phishing hameconnage",
     titre: "Comment reconnaître un faux SMS bancaire ?",
     resume: "Les signes à repérer et ce qu'il faut faire",
+    mots: "arnaque, escroquerie, fraude, faux SMS, message, banque, carte bancaire, colis, phishing, piratage, lien",
     video: null,
+    filmPrevu: true,
     preparer: ["Le SMS reçu. Ne l'effacez pas tout de suite.", "Votre carte bancaire : le numéro de votre banque est souvent au dos"],
     etapes: [
       ["Ne touchez à rien", "Ne touchez pas le lien. Ne répondez pas. N'appelez pas le numéro écrit dans le SMS : il peut être celui de l'escroc."],
-      ["Cherchez les signes du piège", "Il parle d'un paiement que vous n'avez pas fait. Il vous presse. Il donne un lien ou un numéro à appeler."],
-      ["Vérifiez par vous-même", "Ouvrez l'appli de votre banque, ou appelez votre banque avec le numéro que vous connaissez déjà."],
-      ["Transférez le SMS au 33700", "C'est le numéro officiel pour signaler les faux SMS."],
-      ["Effacez le SMS", "Et parlez-en autour de vous. Tout le monde peut se faire avoir."]
+      ["Cherchez les signes du piège", "Il vous presse. Il donne un lien ou un numéro à appeler. Il veut vos informations."],
+      ["Vérifiez avec votre banque", "Ouvrez l'appli de votre banque. Ou appelez le numéro écrit au dos de votre carte."],
+      ["Transférez le SMS au 33700", "C'est le numéro officiel contre les faux SMS. Puis effacez le message, et parlez-en autour de vous."]
     ],
     attention: {
       titre: "Vous avez déjà donné vos informations ?",

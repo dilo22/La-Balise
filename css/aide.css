@@ -49,11 +49,3 @@
 .tel { white-space: nowrap; }
 .bouton.appel { margin: 1.25rem 0 .75rem; font-size: min(1.25rem, 6.5vw); background: var(--bleu); color: var(--blanc); }
 .source { margin: 1rem 0; }
-
-/* Très gros texte sur petit écran : le numéro passe au-dessus pour laisser la place */
-@media (max-width: 41.99em) {
-  :root:is([data-taille="150"], [data-taille="200"]) :is(.etape, .gestes li) { flex-direction: column; align-items: flex-start; gap: .5rem; }
-}
-
-.pied { padding: 1rem; text-align: center; }
-.pied p { margin: 0; }

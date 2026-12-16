@@ -45,7 +45,7 @@ test('Recherche et retour aux résultats', () => {
   const result = site.Recherche.trouver('ameli');
   assert.equal(result[0].cle, 'compte-ameli');
   assert.match(site.Vues.contenu(result[0].cle, 'recherche'), /Ma recherche/);
-  assert.match(site.Vues.reponses([]), /Essayez/);
+  assert.equal(site.Recherche.trouver('zzzqxff').length, 0);
 });
 
 test('Les douze communes ont une page d’aide et une mairie', () => {
@@ -60,4 +60,19 @@ test('Lecteur sans préchargement et avec sous-titres', () => {
   assert.match(player, /preload="none"/);
   assert.match(player, /kind="captions"/);
   assert.doesNotMatch(site.htmlVideo({video:null}), /<video/);
+});
+
+test('Tous les liens de l’accueil et les fiches vidéo ont une destination', () => {
+  for (const [,id] of html.matchAll(/href="#([a-z-]+)"/g)) {
+    if (!['accueil','contenu'].includes(id)) assert.match(site.Vues.contenu(id), /<h1/);
+  }
+  const videos = site.Vues.contenu('videos');
+  for (const [id,t] of Object.entries(site.TUTOS)) {
+    if (t.video || t.filmPrevu) assert.ok(videos.includes('#' + id), id);
+  }
+});
+
+test('Une faute de frappe ne bloque pas la recherche et la fiche retrouve son onglet', () => {
+  assert.equal(site.Recherche.trouver('amelli')[0].cle, 'compte-ameli');
+  assert.match(site.Vues.contenu('compte-ameli', 'videos'), /href="#videos"/);
 });
