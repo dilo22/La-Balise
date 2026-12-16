@@ -116,7 +116,19 @@
   }
 
   etat.textContent = 'Préparation des fiches pour la lecture sans Internet…';
-  navigator.serviceWorker.register('./sw.js').then(reg => {
+  // Proposer la nouvelle version sans interrompre une vidéo ou une lecture.
+  const dejaControle = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!dejaControle || document.getElementById('actualiser-site')) return;
+    const bouton = document.createElement('button');
+    bouton.id = 'actualiser-site';
+    bouton.className = 'bouton';
+    bouton.type = 'button';
+    bouton.textContent = 'Afficher la nouvelle version de La Balise';
+    bouton.addEventListener('click', () => location.reload());
+    document.getElementById('contenu').prepend(bouton);
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
     const worker = reg.installing;
     if (worker) worker.addEventListener('statechange', () => {
       if (worker.state === 'redundant' && !reg.active) indisponible();

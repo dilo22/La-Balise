@@ -48,7 +48,7 @@ for (const [id, fiche] of Object.entries(data.TUTOS)) {
 }
 console.log(medias.size, 'médias à la demande');
 const version = hash.digest('hex').slice(0,16);
-const worker = sw.replace("'site-v2'", "'site-" + version + "'");
+const worker = sw.replace("'site-v3'", "'site-" + version + "'");
 if (worker === sw) throw new Error('Version du cache introuvable');
 fs.writeFileSync(path.join(out,'sw.js'),worker);
 console.log(files.length+1, 'fichiers de base,', bytes+Buffer.byteLength(worker), 'octets, version', version);

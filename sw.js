@@ -1,7 +1,7 @@
 // Le script de publication remplace la version locale par une empreinte des fichiers.
 const ROOT = self.registration.scope;
 const PREFIX = 'balise:' + ROOT;
-const SHELL = PREFIX + 'site-v2';
+const SHELL = PREFIX + 'site-v3';
 const MEDIA = PREFIX + 'films';
 const FILES = [
   'index.html', 'manifest.webmanifest',
@@ -17,8 +17,12 @@ const FILES = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(SHELL).then(cache =>
-    cache.addAll(FILES.map(path => new Request(ROOT + path, {cache:'reload'})))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    await cache.addAll(FILES.map(path => new Request(ROOT + path, {cache:'reload'})));
+    // Ne pas attendre la fermeture de tous les onglets pour activer le catalogue.
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
@@ -50,6 +54,27 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(ROOT)) return;
   const path = request.url.slice(ROOT.length).split('?')[0] || 'index.html';
   if (FILES.includes(path)) {
+    // Sur le serveur de développement, un git pull peut modifier le catalogue
+    // sans modifier ce fichier. Préférer le disque quand le serveur répond.
+    const host = new URL(ROOT).hostname;
+    if (['localhost', '127.0.0.1', '[::1]'].includes(host)) {
+      event.respondWith((async () => {
+        const cache = await caches.open(SHELL);
+        try {
+          const fresh = await fetch(request, {cache:'no-store'});
+          if (fresh.ok) {
+            await cache.put(ROOT + path, fresh.clone()).catch(() => {});
+            return fresh;
+          }
+          return (await cache.match(ROOT + path)) || fresh;
+        } catch (error) {
+          const stored = await cache.match(ROOT + path);
+          if (stored) return stored;
+          throw error;
+        }
+      })());
+      return;
+    }
     event.respondWith(caches.open(SHELL).then(async cache =>
       (await cache.match(ROOT + path)) || fetch(request)));
   } else if (/\.(mp4|webm|vtt|jpg|svg)$/i.test(path)) {

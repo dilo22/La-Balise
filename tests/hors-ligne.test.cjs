@@ -45,3 +45,49 @@ test('Le service worker ignore les liens externes et les autres sites', () => {
     handlers.fetch({request:new Request(url),respondWith:() => assert.fail(url)});
   }
 });
+
+test('Une version complète s’active sans attendre la fermeture des onglets', async () => {
+  const events = {};
+  const actions = [];
+  let refuse = true;
+  const sandbox = vm.createContext({
+    Request, URL,
+    self: {
+      registration: {scope},
+      addEventListener: (name, fn) => { events[name] = fn; },
+      skipWaiting: () => actions.push('activer')
+    },
+    caches: {open: async () => ({addAll: async items => {
+      assert.ok(items.some(r => r.url === scope + 'data/tutos.js'));
+      if (refuse) throw new Error('incomplet');
+      actions.push('prêt');
+    }})}
+  });
+  vm.runInContext(read('sw.js').toString(), sandbox);
+  const installer = () => new Promise(resolve => events.install({waitUntil:resolve}));
+  await assert.rejects(installer(), /incomplet/);
+  assert.deepEqual(actions, []);
+  refuse = false;
+  await installer();
+  assert.deepEqual(actions, ['prêt','activer']);
+});
+
+test('Le serveur local actualise le catalogue puis le conserve hors connexion', async () => {
+  const events = {};
+  let copie = 'ancienne';
+  const sandbox = vm.createContext({
+    URL, Request, Response,
+    self: {registration:{scope:'http://127.0.0.1:8000/'}, addEventListener:(name, fn) => {events[name]=fn;}},
+    caches: {open:async () => ({
+      put:async (_, rep) => {copie = await rep.text();},
+      match:async () => new Response(copie)
+    })},
+    fetch: async () => new Response('7 vidéos')
+  });
+  vm.runInContext(read('sw.js').toString(),sandbox);
+  const request = new Request('http://127.0.0.1:8000/data/tutos.js');
+  const lire = async () => (await new Promise(resolve => events.fetch({request,respondWith:resolve}))).text();
+  assert.equal(await lire(), '7 vidéos');
+  sandbox.fetch = async () => { throw new Error('hors connexion'); };
+  assert.equal(await lire(), '7 vidéos');
+});
