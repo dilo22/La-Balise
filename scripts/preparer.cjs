@@ -1,54 +1,81 @@
-// Ne publier que les fichiers déclarés du site, même si des vidéos privées sont présentes.
+// Prépare le dossier dist publié par GitHub Pages.
+// Ne publie que les fichiers déclarés : ceux de sw.js (FILES), quelques fichiers chargés à la demande
+// et les médias des fiches de data/tutos.js. Les dossiers de travail et les vidéos privées restent dehors.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const out = path.join(root, 'dist');
-const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-const files = vm.runInNewContext(sw + '\nFILES', {
-  self: {registration:{scope:'/'}, addEventListener() {}}
-});
+const out = process.env.SORTIE ? path.resolve(process.env.SORTIE) : path.join(root, 'dist'); // SORTIE : pour les tests
+const lire = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+// Exécuter sw.js comme le ferait le navigateur, pour lire sa liste FILES.
+const sw = lire('sw.js');
+const contexte = vm.createContext({ self: { registration: { scope: '/' }, addEventListener() {} } });
+contexte.importScripts = file => vm.runInContext(lire(file), contexte);
+const files = vm.runInContext(sw + '\nFILES', contexte);
+const TUTOS = vm.runInContext('TUTOS', contexte);
+
+// Chargés seulement quand on en a besoin : police pour la dyslexie, icônes d'installation.
+const A_LA_DEMANDE = [
+  'assets/fonts/opendyslexic-400.woff2', 'assets/fonts/opendyslexic-700.woff2',
+  'assets/icons/balise-180.png', 'assets/icons/balise-192.png', 'assets/icons/balise-512.png'
+];
+
 if (fs.existsSync(out) && fs.readdirSync(out).length) {
   throw new Error('Le dossier dist doit être vide avant la préparation.');
 }
+
+// L'accueil est publié avec la liste « Je veux… » déjà écrite : elle s'affiche avant les scripts,
+// sans faire sauter la page. js/main.js la réécrit à l'identique depuis data/tutos.js.
+function avecBesoins(html) {
+  const page = vm.createContext({});
+  for (const f of ['data/tutos.js', 'js/icones.js', 'js/vues.js']) vm.runInContext(lire(f), page);
+  const vide = '<ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul>';
+  if (html.split(vide).length !== 2) throw new Error('Liste « Je veux… » introuvable dans index.html');
+  return html.replace(vide, vide.replace('></ul>', '>' + vm.runInContext('Vues.besoins()', page) + '</ul>'));
+}
+
+function copier(file) {
+  const input = path.join(root, file);
+  if (fs.realpathSync(input) !== input) throw new Error('Lien symbolique refusé : ' + file);
+  const data = file === 'index.html' ? Buffer.from(avecBesoins(lire(file))) : fs.readFileSync(input);
+  const output = path.join(out, file);
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, data);
+  return data;
+}
+
 const hash = crypto.createHash('sha256').update(sw);
 let bytes = 0;
 for (const file of files) {
-  if (!/^(index\.html|manifest\.webmanifest|(css|data|js)\/[\w-]+\.(js|css)|assets\/(fonts|icons)\/[\w-]+\.(woff2|png|svg))$/.test(file)) {
+  if (!/^(index\.html|manifest\.webmanifest|favicon\.ico|(css|data|js)\/[\w-]+\.(js|css)|assets\/(fonts|icons)\/[\w-]+\.(woff2|png)|assets\/subtitles\/[\w-]+\.vtt)$/.test(file)) {
     throw new Error('Chemin non prévu pour la publication : ' + file);
   }
-  const input = path.join(root, file);
-  if (fs.realpathSync(input) !== input) throw new Error('Lien symbolique refusé');
-  const data = fs.readFileSync(input);
+  const data = copier(file);
   hash.update(file).update(data);
   bytes += data.length;
-  const output = path.join(out,file);
-  fs.mkdirSync(path.dirname(output), {recursive:true});
-  fs.writeFileSync(output, data);
 }
-// Les vidéos sont livrées séparément du cache initial de la PWA.
-const data = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'data/tutos.js'), 'utf8'), data);
-const medias = new Set();
-for (const [id, fiche] of Object.entries(data.TUTOS)) {
+A_LA_DEMANDE.forEach(copier);
+
+// Vidéos, affiches et captures : téléchargées seulement quand on les regarde ou qu'on les garde.
+let medias = 0;
+for (const [id, fiche] of Object.entries(TUTOS)) {
   if (!fiche.video) continue;
-  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identifiant de vidéo invalide');
-  for (const [key,ext] of Object.entries({mp4:'mp4', webm:'webm', affiche:'svg', soustitres:'vtt'})) {
-    const dir = key === 'soustitres' ? 'subtitles' : 'videos';
-    const file = 'assets/' + dir + '/' + id + '.' + ext;
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identifiant de vidéo invalide : ' + id);
+  for (const [key, file] of Object.entries({
+    mp4: 'assets/videos/' + id + '.mp4', webm: 'assets/videos/' + id + '.webm',
+    affiche: 'assets/videos/' + id + '.jpg', soustitres: 'assets/subtitles/' + id + '.vtt'
+  })) {
     if (fiche.video[key] !== file) throw new Error('Fichier attendu : ' + file);
-    const input = path.join(root, file);
-    if (fs.realpathSync(input) !== input) throw new Error('Lien symbolique refusé');
-    const output = path.join(out, file);
-    fs.mkdirSync(path.dirname(output), {recursive:true});
-    fs.copyFileSync(input,output);
-    medias.add(file);
+    if (key !== 'soustitres') { copier(file); medias++; }
   }
+  (fiche.captures || []).forEach((texte, n) => { copier('assets/captures/' + id + '-' + (n + 1) + '.jpg'); medias++; });
 }
-console.log(medias.size, 'médias à la demande');
-const version = hash.digest('hex').slice(0,16);
-const worker = sw.replace("'site-v4'", "'site-" + version + "'");
+console.log(medias, 'médias à la demande');
+
+const version = hash.digest('hex').slice(0, 16);
+const worker = sw.replace("'site-dev'", "'site-" + version + "'");
 if (worker === sw) throw new Error('Version du cache introuvable');
-fs.writeFileSync(path.join(out,'sw.js'),worker);
-console.log(files.length+1, 'fichiers de base,', bytes+Buffer.byteLength(worker), 'octets, version', version);
+fs.writeFileSync(path.join(out, 'sw.js'), worker);
+console.log(files.length + 1, 'fichiers de base,', bytes + Buffer.byteLength(worker), 'octets, version', version);

@@ -1,4 +1,4 @@
-// Contours des communes pour la carte de « Une personne pour m'aider ».
+// Contours des communes pour la carte de « Être aidé ».
 // Source : IGN Admin Express, licence ouverte Etalab. Fichier de données, rien à modifier ici.
 // « nom » : nom court écrit sur la carte, au point « etiquette ». « cadre » : x min, y min, x max, y max.
 var CONTOURS = {

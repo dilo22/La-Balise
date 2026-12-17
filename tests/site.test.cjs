@@ -1,3 +1,5 @@
+// Tests techniques du site, sans navigateur : contenus, recherche, liens, couleurs, vie privée.
+// Ce ne sont pas des tests avec des habitants.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,152 +8,190 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-// Canvas et Path2D sont simulés pour tester les pages sous Node sans navigateur.
+const html = read('index.html');
+
+// Les pages d'information viennent des <template> de index.html.
+const modeles = Object.fromEntries([...html.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/template>/g)].map(m => [m[1], m[2]]));
+// Canvas et Path2D sont simulés pour la carte.
 const site = vm.createContext({
   Path2D: class {},
-  document: { createElement: () => ({ getContext: () => ({
-    isPointInPath: () => true
-  }) }) }
+  document: {
+    createElement: () => ({ getContext: () => ({ isPointInPath: () => true }) }),
+    getElementById: id => (id in modeles ? { innerHTML: modeles[id] } : null)
+  }
 });
-const html = read('index.html');
-for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
-  const script = new vm.Script(read(file), {filename: file});
-  if (!['js/main.js', 'js/reglages.js', 'js/hors-ligne.js'].includes(file)) script.runInContext(site);
+// Les scripts qui ont besoin de la vraie page (événements, stockage, voix) ne sont pas lancés ici.
+const AVEC_PAGE = ['js/main.js', 'js/reglages.js', 'js/hors-ligne.js', 'js/ecouter.js'];
+for (const [, file] of html.matchAll(/<script src="([^"]+)"/g)) {
+  if (!AVEC_PAGE.includes(file)) vm.runInContext(read(file), site, { filename: file });
 }
+const { RUBRIQUES, TUTOS, COMMUNES, MAIRIES, Vues, Recherche, Lecteur } = site;
 
-test('Feuilles de style, icône et polices locales', () => {
-  for (const [,file] of html.matchAll(/<link [^>]*href="([^"]+)"/g)) {
-    if (/^https?:/.test(file)) continue;
-    assert.ok(read(file).length);
-    if (!file.endsWith('.css')) continue;
-    for (const [,font] of read(file).matchAll(/url\("([^"]+\.woff2)"\)/g)) {
-      assert.ok(fs.statSync(path.resolve(root, path.dirname(file), font)).size > 0);
+// Toutes les pages du site, rendues comme dans le navigateur.
+const PAGES = ['tutoriels', 'aide', 'a-propos', 'confidentialite', 'accessibilite', 'hors-ligne']
+  .concat(Object.keys(RUBRIQUES), Object.keys(TUTOS), Object.keys(COMMUNES));
+const rendu = Object.fromEntries(PAGES.map(cle => [cle, Vues.contenu(cle)]));
+
+test('Chaque page a un seul titre h1, et des identifiants uniques', () => {
+  for (const [cle, page] of Object.entries(rendu)) {
+    assert.equal((page.match(/<h1/g) || []).length, 1, cle);
+    const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, ids.length, cle);
+    for (const [, id] of page.matchAll(/aria-labelledby="([^"]+)"/g)) assert.ok(ids.includes(id), cle + ' : ' + id);
+  }
+  assert.match(Vues.introuvable(), /<h1/);
+  assert.equal(Vues.contenu('page-qui-n-existe-pas'), '');
+});
+
+test('Chaque tutoriel est rangé dans un seul besoin, et chaque besoin mène quelque part', () => {
+  const ranges = Object.values(RUBRIQUES).flatMap(r => r.tutos);
+  assert.equal(new Set(ranges).size, ranges.length);
+  assert.deepEqual(new Set(ranges), new Set(Object.keys(TUTOS)));
+  for (const [cle, t] of Object.entries(TUTOS)) {
+    assert.equal(RUBRIQUES[t.rubrique].tutos.includes(cle), true, cle);
+    for (const autre of t.voir || []) assert.ok(TUTOS[autre], cle + ' → ' + autre);
+    assert.ok(t.officiel && /^https:\/\//.test(t.officiel.url), cle);
+    assert.ok(t.relu && t.etapes.length >= 2, cle);
+  }
+  assert.match(Vues.besoins(), /class="besoin"/);
+});
+
+test('Tous les liens internes mènent à une page', () => {
+  const sources = [html].concat(Object.values(rendu), Vues.besoins(), Vues.introuvable());
+  for (const source of sources) {
+    for (const [, cle] of source.matchAll(/href="#([^"]+)"/g)) {
+      if (cle === 'accueil' || cle === 'contenu') continue;
+      assert.match(Vues.contenu(cle), /<h1/, cle);
     }
   }
 });
 
-test('Chaque fiche est accessible et ses renvois sont valides', () => {
-  const ids = new Set(Object.values(site.RUBRIQUES).flatMap(r => r.tutos));
-  assert.deepEqual(ids, new Set(Object.keys(site.TUTOS)));
-  for (const id of ids) {
-    const t = site.TUTOS[id];
-    assert.match(site.Vues.contenu(id, t.rubrique), /<h1/);
-    for (const other of t.voir || []) assert.ok(ids.has(other), other);
-    if (t.video) for (const file of [t.video.mp4,t.video.soustitres]) assert.ok(read(file).length);
+test('Les anciennes adresses mènent encore à une page', () => {
+  const anciennes = JSON.parse(read('js/main.js').match(/var ANCIENNES = (\{[^}]+\});/)[1]);
+  for (const cible of Object.values(anciennes)) assert.match(Vues.contenu(cible), /<h1/, cible);
+  for (const cle of Object.keys(COMMUNES)) assert.ok(MAIRIES[cle.replace('aide-', 'ville-')], cle);
+});
+
+test('Les liens vers d’autres sites sont annoncés et protégés', () => {
+  for (const [cle, page] of Object.entries(rendu)) {
+    for (const [lien] of page.matchAll(/<a [^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)) {
+      assert.match(lien, /rel="noopener noreferrer"/, cle);
+      assert.match(lien, /site externe, nouvel onglet/, cle);
+      assert.match(lien, /href="https:\/\//, cle);
+    }
   }
+  // Le lien officiel est cité dans les étapes et visible dans les vidéos : le titre ne change pas.
+  for (const cle of Object.keys(TUTOS)) assert.match(rendu[cle], /Le site officiel|id="titre-officiel"/, cle);
 });
 
-test('Recherche et retour aux résultats', () => {
-  const result = site.Recherche.trouver('ameli');
-  assert.equal(result[0].cle, 'compte-ameli');
-  assert.match(site.Vues.contenu(result[0].cle, 'recherche'), /Ma recherche/);
-  assert.equal(site.Recherche.trouver('zzzqxff').length, 0);
-});
-
-test('Les douze communes ont une page d’aide et une mairie', () => {
-  assert.equal(Object.keys(site.COMMUNES).length, 12);
-  for (const id of Object.keys(site.COMMUNES)) {
-    for (const key of [id,id.replace('aide-', 'ville-')]) assert.match(site.Vues.contenu(key), /<h1/);
-  }
-});
-
-test('Lecteur sans préchargement et avec sous-titres', () => {
-  const player = site.htmlVideo({titre: 'Test', video: {mp4: 'test.mp4', soustitres: 'test.vtt'}});
-  assert.match(player, /preload="none"/);
-  assert.match(player, /kind="captions"/);
-  assert.doesNotMatch(site.htmlVideo({video:null}), /<video/);
-});
-
-test('Tous les liens de l’accueil et les fiches vidéo ont une destination', () => {
-  for (const [,id] of html.matchAll(/href="#([a-z-]+)"/g)) {
-    if (!['accueil','contenu'].includes(id)) assert.match(site.Vues.contenu(id), /<h1/);
-  }
-  const videos = site.Vues.contenu('videos');
-  for (const [id,t] of Object.entries(site.TUTOS)) {
-    if (t.video || t.filmPrevu) assert.ok(videos.includes('#' + id), id);
-  }
-});
-
-test('Une faute de frappe ne bloque pas la recherche et la fiche retrouve son onglet', () => {
-  assert.equal(site.Recherche.trouver('amelli')[0].cle, 'compte-ameli');
-  assert.match(site.Vues.contenu('compte-ameli', 'videos'), /href="#videos"/);
-});
-
-test('Aucun média privé sur un domaine public, même avec le paramètre local', () => {
-  const tutos = { exemple: {filmPrevu: true} };
-  site.activerApercu(tutos, {hostname: 'dilo22.github.io', search: '?apercu=local'});
-  assert.equal(tutos.exemple.video, undefined);
-  site.activerApercu(tutos, {hostname: 'localhost', search: ''});
-  assert.equal(tutos.exemple.video, undefined);
-});
-
-test('Version publique avec sept lecteurs, miniatures, trois vitesses et téléchargements', () => {
-  const tutos = JSON.parse(JSON.stringify(site.TUTOS));
-
-  const films = Object.values(tutos).filter(t => t.video);
+test('Les sept vidéos : fichiers présents, poids exact, sous-titres, captures', () => {
+  const films = Object.entries(TUTOS).filter(([, t]) => t.video);
   assert.equal(films.length, 7);
-  for (const t of films) {
-    const rendu = site.htmlVideo(t);
-    assert.match(rendu, /poster="[^"]+\.svg"/);
-    assert.match(rendu, /type="video\/webm"/);
-    assert.match(rendu, /download href="[^"]+\.mp4"/);
-    assert.match(rendu, /download href="[^"]+\.vtt"/);
-    assert.equal(rendu.match(/data-vitesse=/g).length, 3);
-    for (const file of Object.values(t.video)) assert.match(file, /^assets\/(videos|subtitles)\//);
-    {
-      for (const f of Object.values(t.video)) assert.ok(fs.statSync(path.join(root, f)).size);
-      assert.match(read(t.video.soustitres), /^WEBVTT/);
-    }
+  for (const [cle, t] of films) {
+    const v = t.video;
+    assert.equal(fs.statSync(path.join(root, v.mp4)).size, v.octets, cle);
+    for (const f of [v.webm, v.affiche]) assert.ok(fs.statSync(path.join(root, f)).size > 0, f);
+    assert.match(v.affiche, /\.jpg$/);
+    assert.match(read(v.soustitres), /^WEBVTT/);
+    assert.ok(v.duree > 30 && v.duree < 120, cle);
+    assert.ok(t.captures.length <= t.etapes.length, cle);
+    t.captures.forEach((texte, n) => {
+      assert.ok(texte.length > 10, cle + ' : texte de la capture ' + (n + 1));
+      assert.ok(fs.statSync(path.join(root, 'assets/captures/' + cle + '-' + (n + 1) + '.jpg')).size > 0);
+    });
+    const fiche = rendu[cle];
+    assert.match(fiche, /preload="none"/);
+    assert.doesNotMatch(fiche, /autoplay/);
+    assert.match(fiche, /kind="captions"[^>]*default/);
+    assert.equal(fiche.match(/data-vitesse=/g).length, 3);
+    assert.match(fiche, /Télécharger le fichier vidéo \(\d+,\d\u00a0Mo\)/);
+    assert.match(fiche, /Encore bloqué/);
   }
+  // Pas de fiche avec un lecteur sans vidéo.
+  for (const [cle, t] of Object.entries(TUTOS)) if (!t.video) assert.doesNotMatch(rendu[cle], /<video/, cle);
 });
 
-test('Navigation au clavier et liens entre les commandes et leurs cibles', () => {
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+test('Le texte de la vidéo est découpé en étapes', () => {
+  const texte = Lecteur.texte(read(TUTOS['faux-sms'].video.soustitres));
+  assert.ok(texte.length >= 4);
+  assert.ok(texte.some(p => /^Étape 1\./.test(p)));
+  assert.ok(texte.some(p => /Encore bloqué/.test(p)));
+});
+
+test('Durées et poids écrits comme on les dit', () => {
+  assert.equal(Vues.duree(67), '1 minute et 7 secondes');
+  assert.equal(Vues.duree(60), '1 minute');
+  assert.equal(Vues.poids(4442385), '4,4\u00a0Mo'); // espace insécable : « Mo » ne part pas seul à la ligne
+});
+
+test('La recherche comprend les fautes, les accents et les mots de tous les jours', () => {
+  const premier = mots => (Recherche.trouver(mots)[0] || {}).cle;
+  for (const [mots, cle] of [
+    ['ameli', 'compte-ameli'], ['amelli', 'compte-ameli'], ['doctolibe', 'rdv-doctolib'], ['toubib', 'rdv-doctolib'],
+    ['sms bizarre', 'faux-sms'], ['CHOMAGE', 'inscription-france-travail'], ['papier caf', 'declaration-caf'],
+    ['envoyer photo', 'scanner-document'], ['permis', 'numero-neph'],
+    // Sans tutoriel : vers une personne qui peut aider, ou vers sa commune.
+    ['impots', 'aide'], ['impôts', 'aide'], ['carte grise', 'aide'], ['toulon', 'aide-toulon'], ['mairie hyères', 'aide-hyeres']
+  ]) assert.equal(premier(mots), cle, mots);
+  assert.equal(Recherche.trouver('zzzqxff').length, 0);
+  assert.match(Vues.contenu('compte-ameli', 'recherche'), /Ma recherche/);
+  // Le texte tapé n'est jamais interprété comme du code.
+  assert.doesNotMatch(read('js/recherche.js'), /innerHTML\s*=\s*[^"';]*mots/);
+});
+
+test('Accueil : ids uniques, références valides, pas d’ordre de tabulation forcé', () => {
+  const sansModeles = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  const ids = [...sansModeles.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length);
-  for (const [,id] of html.matchAll(/(?:aria-controls|aria-labelledby|for)="([^"]+)"/g)) {
+  for (const [, id] of sansModeles.matchAll(/(?:aria-controls|aria-labelledby|aria-describedby|for)="([^"]+)"/g)) {
     assert.ok(ids.includes(id), id);
   }
+  assert.match(html, /<html lang="fr"/);
   assert.match(html, /id="contenu" tabindex="-1"/);
-  assert.match(html, /id="reglages-titre" tabindex="-1"/);
   assert.doesNotMatch(html, /tabindex="[1-9]/);
+  assert.match(html, /Accessibilité&nbsp;: non conforme/);
 });
 
-test('Contraste des principales paires de couleurs dans les six configurations', () => {
-  const css = read('css/style.css');
-  function palette(selector) {
-    const bloc = css.split(selector + ' {')[1].split('}')[0];
-    return Object.fromEntries([...bloc.matchAll(/--(\w+): (#[0-9A-F]{6})/gi)].map(m => [m[1],m[2]]));
-  }
-  function luminance(hex) {
-    const [r,g,b] = hex.slice(1).match(/../g).map(pair => {
-      const v = parseInt(pair,16) / 255;
+test('Contraste des couleurs de la charte, en normal et en contraste renforcé', () => {
+  const css = read('css/site.css');
+  const bloc = selecteur => Object.fromEntries([...css.split(selecteur + ' {')[1].split('}')[0]
+    .matchAll(/--([\w-]+): (#[0-9A-F]{3,6})\b/gi)].map(m => [m[1], m[2].length === 4 ? '#' + m[2].slice(1).replace(/./g, c => c + c) : m[2]]));
+  const luminance = hex => {
+    const [r, g, b] = hex.slice(1).match(/../g).map(p => {
+      const v = parseInt(p, 16) / 255;
       return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
     });
-    return 0.2126*r + 0.7152*g + 0.0722*b;
-  }
-  for (const mode of ['normales','rouge-vert','bleu-jaune']) {
-    for (const fort of [false,true]) {
-      const p = palette(':root');
-      if (mode !== 'normales') Object.assign(p,palette(':root[data-couleurs="' + mode + '"]'));
-      if (fort) Object.assign(p,palette(':root[data-contraste="fort"]'));
-      for (const pair of ['encre fond','marine blanc','marine lime','detail blanc','bleu blanc','marine aide','marine clair']) {
-        const [l,h] = pair.split(' ').map(k => luminance(p[k])).sort((a,b) => a-b);
-        assert.ok((h+0.05)/(l+0.05) >= 4.5, mode + ' ' + pair);
-      }
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const [l, h] = [luminance(a), luminance(b)].sort((x, y) => x - y); return (h + 0.05) / (l + 0.05); };
+  const normal = bloc(':root');
+  assert.equal(normal.nuit, '#14145E');
+  assert.equal(normal.bleu, '#1E22AA');
+  assert.equal(normal.vert, '#005C52');
+  assert.equal(normal.menthe, '#D3EAE6');
+  assert.equal(normal.lavande, '#DADBF5');
+  for (const p of [normal, Object.assign({}, normal, bloc('html[data-contraste="fort"]'))]) {
+    // Texte : 4,5:1 au moins.
+    for (const [texte, fond] of [['nuit', 'blanc'], ['bleu', 'blanc'], ['vert', 'blanc'], ['gris', 'blanc'],
+      ['nuit', 'menthe'], ['nuit', 'lavande'], ['gris', 'menthe'], ['gris', 'lavande'], ['bleu', 'lavande'],
+      ['vert', 'menthe'], ['blanc', 'nuit'], ['blanc', 'bleu'], ['blanc', 'vert'], ['menthe', 'nuit']]) {
+      assert.ok(ratio(p[texte], p[fond]) >= 4.5, texte + ' sur ' + fond);
     }
+    // Contour des éléments à toucher : 3:1 au moins.
+    assert.ok(ratio(p.trait, p.blanc) >= 3, 'trait');
   }
+  assert.doesNotMatch(css, /#DEF772/i, 'le lime reste dans le logo');
 });
 
-test('Les 24 fiches donnent accès à toutes les autres villes de la même rubrique', () => {
-  for (const prefix of ['aide-', 'ville-']) {
-    const ids = Object.keys(site.COMMUNES).map(id => id.replace('aide-', prefix));
-    for (const current of ids) {
-      const page = site.Vues.contenu(current);
-      const menu = page.match(/<details class="changer">([\s\S]*?)<\/details>/)[1];
-      assert.deepEqual([...menu.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids.filter(id => id !== current));
-      assert.match(menu, /aria-current="page"/);
-      const overview = page.split('<div class="ensemble" hidden>')[1].split('</figure>')[0];
-      assert.equal(new Set([...overview.matchAll(/data-commune="([^"]+)"/g)].map(m => m[1])).size, 12);
-    }
+test('Vie privée : aucun service extérieur, aucun cookie, stockage limité aux réglages', () => {
+  assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'self'/);
+  assert.match(html, /name="referrer" content="no-referrer"/);
+  const code = ['index.html', 'css/site.css', 'sw.js'].concat(fs.readdirSync(path.join(root, 'js')).map(f => 'js/' + f))
+    .map(f => [f, read(f)]);
+  for (const [f, texte] of code) {
+    // Les liens vers d'autres sites sont permis ; les fichiers chargés depuis un autre site, non.
+    assert.doesNotMatch(texte, /\ssrc="https?:|<link[^>]+href="https?:|url\(["']?https?:|@import|fetch\(["']https?:/, f);
+    assert.doesNotMatch(texte, /document\.cookie|sendBeacon|gtag\(|googletagmanager|google-analytics|SpeechRecognition/i, f);
+    for (const [, cle] of texte.matchAll(/localStorage\.(?:getItem|setItem)\("([^"]+)"/g)) assert.match(cle, /^balise-/, f);
   }
 });

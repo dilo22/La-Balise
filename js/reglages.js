@@ -1,22 +1,28 @@
-// Réglages d'affichage de La Balise
+// Réglages d'affichage de La Balise.
 // Chargé dans <head> : les réglages s'appliquent avant l'affichage de la page.
-// Ils restent sur l'appareil (localStorage, clés « balise-... »). Rien n'est envoyé.
-(function () {
+// Ils restent sur l'appareil (localStorage, clés « balise-taille », « balise-espacement »,
+// « balise-police », « balise-contraste »). Rien n'est envoyé.
+// Le site est accessible sans ces réglages : ils ajoutent du confort, ils ne remplacent rien.
+var Reglages = (function () {
   "use strict";
 
   var racine = document.documentElement;
   var CHOIX = {
     taille: ["100", "125", "150", "200"],
-    lecture: ["normale", "espacee", "dys"],
-    couleurs: ["normales", "rouge-vert", "bleu-jaune"],
+    espacement: ["normal", "large"],
+    police: ["normale", "dys"],
     contraste: ["normal", "fort"]
   };
-  // La première valeur est l'affichage normal, sauf si le téléphone
-  // demande déjà un contraste renforcé.
-  var NORMAL = { taille: "100", lecture: "normale", couleurs: "normales", contraste: "normal" };
-  if (window.matchMedia("(prefers-contrast: more)").matches) NORMAL.contraste = "fort";
+  // La première valeur est l'affichage normal, sauf si le téléphone demande déjà plus de contraste.
+  var NORMAL = { taille: "100", espacement: "normal", police: "normale", contraste: "normal" };
+  if (window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches) NORMAL.contraste = "fort";
 
   var reglages = {};
+  try {
+    // Réglages de l'ancienne version du site, qui n'existent plus.
+    localStorage.removeItem("balise-lecture");
+    localStorage.removeItem("balise-couleurs");
+  } catch (e) { /* stockage bloqué */ }
   Object.keys(CHOIX).forEach(function (nom) {
     var valeur = null;
     try { valeur = localStorage.getItem("balise-" + nom); } catch (e) { /* stockage bloqué */ }
@@ -24,11 +30,8 @@
   });
 
   function appliquer() {
-    Object.keys(reglages).forEach(function (nom) {
-      racine.setAttribute("data-" + nom, reglages[nom]);
-    });
+    Object.keys(reglages).forEach(function (nom) { racine.setAttribute("data-" + nom, reglages[nom]); });
   }
-
   function changer(nom, valeur) {
     reglages[nom] = valeur;
     try {
@@ -36,6 +39,7 @@
       else localStorage.setItem("balise-" + nom, valeur);
     } catch (e) { /* le réglage vaut alors pour cette visite seulement */ }
   }
+  var rafraichir = appliquer;
 
   appliquer();
 
@@ -45,7 +49,7 @@
     var retour = document.getElementById("affichage-normal");
     var annonce = document.getElementById("annonce");
 
-    function rafraichir() {
+    rafraichir = function () {
       appliquer();
       var modifie = false;
       Object.keys(reglages).forEach(function (nom) {
@@ -55,7 +59,7 @@
         });
       });
       retour.hidden = !modifie;
-    }
+    };
 
     function ouvrir(oui) {
       panneau.hidden = !oui;
@@ -71,9 +75,8 @@
 
     panneau.addEventListener("change", function (e) {
       var champ = e.target;
-      var valeur = champ.type === "checkbox" && !champ.checked ? "normal" : champ.value;
       var avant = champ.getBoundingClientRect().top;
-      changer(champ.name, valeur);
+      changer(champ.name, champ.value);
       annonce.textContent = "";
       rafraichir();
       // Le choix touché reste au même endroit de l'écran, même si le texte grandit.
@@ -81,12 +84,18 @@
     });
 
     document.getElementById("bouton-normal").addEventListener("click", function () {
-      Object.keys(NORMAL).forEach(function (nom) { changer(nom, NORMAL[nom]); });
-      rafraichir();
-      ouvrir(false);
+      reinitialiser();
+      if (!panneau.hidden) ouvrir(false);
       annonce.textContent = "L'affichage est redevenu normal.";
     });
 
     rafraichir();
   });
+
+  function reinitialiser() {
+    Object.keys(NORMAL).forEach(function (nom) { changer(nom, NORMAL[nom]); });
+    rafraichir();
+  }
+
+  return { reinitialiser: reinitialiser };
 })();

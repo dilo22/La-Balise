@@ -73,34 +73,25 @@ var Recherche = (function () {
     });
   });
 
+  // Les démarches sans tutoriel (impôts, retraite…) mènent vers une personne qui peut aider.
   FICHES.push({
-    cle: "aide", titre: "Une personne pour m'aider", detail: "Près de chez vous, gratuit",
-    poids: [[3, decouper("aide aider personne bloqué accompagnement conseiller numérique France Services CCAS " +
-      "social assistante sociale Escale atelier")]]
+    cle: "aide", titre: "Trouver de l'aide près de chez moi", detail: "France Services, CCAS, mairie : gratuit, même pour les impôts ou la retraite",
+    poids: [[3, decouper("aide aider personne quelqu'un bloqué accompagnement conseiller médiateur numérique France Services CCAS " +
+      "social assistante sociale Escale atelier mairie ville commune impôts impots retraite carte grise logement papiers démarche")]]
   });
   FICHES.push({
-    cle: "videos", titre: "Les vidéos", detail: "Tous les tutos filmés",
-    poids: [[3, decouper("vidéo vidéos film regarder tuto tutos tutoriel tutoriels")]]
-  });
-  FICHES.push({
-    cle: "commune-culture", titre: "Ma ville : trouver ma mairie", detail: "L'adresse, les horaires et le téléphone",
-    poids: [[3, decouper("mairie ville commune état civil acte de naissance carte d'identité passeport école élections")]]
+    cle: "tutoriels", titre: "Tous les tutoriels", detail: "Les tutoriels, rangés par besoin",
+    poids: [[3, decouper("vidéo vidéos film regarder tuto tutos tutoriel tutoriels liste tout")]]
   });
 
+  // Une fiche par commune : il faut taper le nom de la ville (« toulon », « mairie hyères »).
   Object.keys(COMMUNES).forEach(function (cle) {
     var nom = COMMUNES[cle].nom;
     var noms = decouper(nom).filter(function (m) { return m.length >= 4; });
-    var ville = cle.replace("aide-", "ville-");
     FICHES.push({
-      cle: cle, titre: "Être aidé " + ("à " + nom).replace("à Le ", "au "), detail: "France Services et CCAS : adresses et téléphones",
-      nom: noms, poids: [[3, noms], [1, decouper("aide aider personne France Services CCAS bloqué")]]
+      cle: cle, titre: "Être aidé " + ("à " + nom).replace("à Le ", "au "), detail: "Mairie, France Services, CCAS : adresses et téléphones",
+      nom: noms, poids: [[3, noms], [1, decouper("aide aider personne mairie ville commune France Services CCAS bloqué")]]
     });
-    if (MAIRIES[ville]) {
-      FICHES.push({
-        cle: ville, titre: MAIRIES[ville].nom, detail: "L'adresse, les horaires et le téléphone",
-        nom: noms, poids: [[3, noms], [1, decouper("mairie ville commune")]]
-      });
-    }
   });
 
   FICHES.forEach(function (f) {
@@ -152,7 +143,6 @@ var Recherche = (function () {
   var formulaire = document.getElementById("recherche");
   var champ = document.getElementById("mots");
   var zone = document.getElementById("resultats");
-  var consigne = document.getElementById("consigne-tuiles");
   var annonce = document.getElementById("annonce");
   if (!formulaire || !champ || !zone) return;
   // ---------- Afficher ----------
@@ -170,60 +160,57 @@ var Recherche = (function () {
     champ.value = "";
     zone.hidden = true;
     zone.textContent = "";
-    consigne.textContent = "Choisissez un thème.";
     champ.focus();
   }
 
-  // Renvoie la phrase à annoncer aux lecteurs d'écran
+  // Renvoie la phrase à annoncer aux lecteurs d'écran.
+  // Le texte tapé n'est affiché qu'avec textContent : il ne peut pas devenir du code.
   function afficher(texte) {
     var mots = texte.trim();
     zone.textContent = "";
-    zone.setAttribute("aria-label", "Résultats de recherche");
+    zone.setAttribute("aria-label", "Résultats de la recherche");
     if (normaliser(mots).length < 2) {
       zone.hidden = true;
-      consigne.textContent = "Choisissez un thème.";
       return "";
     }
     var fiches = chercher(mots);
-    var titre = element("h2", "question2");
     var phrase;
 
     if (fiches.length) {
       phrase = fiches.length === 1 ? "Une réponse" : fiches.length + " réponses";
-      titre.textContent = phrase;
-      zone.appendChild(titre);
-      var liste = element("ul", "parcours resultats");
-      liste.setAttribute("role", "list");
+      zone.appendChild(element("h2", "titre-groupe", phrase));
+      var liste = element("ul", "questions");
       fiches.forEach(function (f) {
         var li = document.createElement("li");
-        var a = element("a", "etape");
+        var a = element("a", "question");
         a.href = "#" + f.cle;
         var bloc = element("span", "texte");
         bloc.appendChild(element("strong", "", f.titre));
         bloc.appendChild(element("span", "detail", f.detail));
         a.appendChild(bloc);
+        a.insertAdjacentHTML("beforeend", Icone("droite"));
         li.appendChild(a);
         liste.appendChild(li);
       });
       zone.appendChild(liste);
     } else {
-      phrase = "Rien trouvé pour « " + mots + " »";
-      var carte = element("div", "carte");
+      phrase = "Nous n'avons pas trouvé de tutoriel pour « " + mots + " »";
+      var carte = element("div", "carte aucun");
       carte.appendChild(element("h2", "", phrase + "."));
-      carte.appendChild(element("p", "", "Essayez un autre mot, par exemple « bus », « CAF » ou « médecin ». " +
-        "Ou demandez à une personne de vous aider."));
-      var aide = element("a", "bouton large", "Trouver une personne pour m'aider");
+      carte.appendChild(element("p", "", "Essayez avec un autre mot, par exemple « bus », « CAF » ou « médecin »."));
+      carte.appendChild(element("p", "", "Une personne peut aussi vous aider, gratuitement. " +
+        "Dans une France Services, on vous aide pour toutes vos démarches."));
+      var aide = element("a", "bouton", "Trouver une personne pour m'aider");
       aide.href = "#aide";
       carte.appendChild(aide);
       zone.appendChild(carte);
     }
-    var bouton = element("button", "effacer", "Effacer la recherche");
+    var bouton = element("button", "bouton secondaire effacer", "Effacer la recherche");
     bouton.type = "button";
     bouton.addEventListener("click", effacer);
     zone.appendChild(bouton);
 
     zone.hidden = false;
-    consigne.textContent = "Ou choisissez un thème.";
     return phrase + ".";
   }
 

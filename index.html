@@ -3,52 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rien ne vient d'un autre site : ni script, ni police, ni image. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Les sites officiels ouverts depuis La Balise ne savent pas d'où vient la personne. -->
+  <meta name="referrer" content="no-referrer">
   <title>Que voulez-vous faire ? · La Balise</title>
-  <meta name="description" content="La Balise aide à réaliser vos démarches en ligne avec 13 fiches gratuites, 7 vidéos sous-titrées et une carte des lieux d’aide de la métropole toulonnaise.">
-  <meta name="theme-color" content="#F3F6F8">
-  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="description" content="La Balise vous montre comment faire vos démarches sur Internet, étape par étape : vidéos sous-titrées, fiches et lieux d'aide gratuits dans la métropole Toulon Provence Méditerranée.">
+  <meta name="theme-color" content="#14145E">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icons/balise-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/navigation.css">
-  <link rel="stylesheet" href="css/accueil.css">
-  <link rel="stylesheet" href="css/tutoriels.css">
-  <link rel="stylesheet" href="css/aide.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/contraste.css">
+  <link rel="stylesheet" href="css/site.css">
   <script src="js/reglages.js"></script>
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
 
   <header class="entete">
-    <a class="marque" href="#accueil" aria-label="La Balise, accueil">
-      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path d="M24 10 0 2v16ZM24 10 48 2v16Z" fill="#DEF772"/>
-        <path d="M19 19h10l3 23H16z" fill="#1E22AA"/>
-        <path d="M18 26.5h12l1 8H17z" fill="#005C52"/>
-        <circle cx="24" cy="10" r="8.5" fill="#DEF772" stroke="#fff" stroke-width="2"/>
-        <path d="M24 6.2v3.6M21.2 7.9a3.8 3.8 0 1 0 5.6 0" fill="none" stroke="#1E22AA" stroke-width="2" stroke-linecap="round"/>
-        <path d="M2 45q3.7-2.6 7.4 0t7.4 0 7.4 0 7.4 0 7.4 0 7.4 0" fill="none" stroke="#005C52" stroke-width="2.8" stroke-linecap="round"/>
-      </svg>
-      <span>La Balise</span>
-    </a>
-    <button class="ouvrir" id="ouvrir-reglages" type="button" aria-expanded="false" aria-controls="reglages" hidden>
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 9h14M25 9h2M5 16h4M15 16h12M5 23h10M21 23h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="22" cy="9" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="18" cy="23" r="3"/></g></svg>
-      Réglages
-    </button>
+    <div class="barre">
+      <a class="marque" href="#accueil">
+        <img src="assets/icons/logo-96.png" width="48" height="48" alt="">
+        <span class="nom">La Balise<span class="lecteur">, accueil</span></span>
+      </a>
+      <button class="bouton-affichage" id="ouvrir-reglages" type="button" aria-expanded="false" aria-controls="reglages" hidden>
+        <span class="aa" aria-hidden="true">Aa</span> Affichage
+      </button>
+    </div>
 
-    <!-- Les deux onglets, visibles sur toutes les pages -->
-    <nav class="onglets" aria-label="Menu">
-      <a href="#accueil">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 22 11h-3v10h-5v-6h-4v6H5V11H2z" fill="currentColor"/></svg>
-        Accueil
-      </a>
-      <a href="#videos">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5.500 4.500v9L17 12Z" fill="currentColor" fill-rule="evenodd"/></svg>
-        Les vidéos
-      </a>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="#accueil" data-icone="accueil">Accueil</a></li>
+        <li><a href="#tutoriels" data-icone="liste">Tutoriels</a></li>
+        <li><a href="#aide" data-icone="aide">Être aidé</a></li>
+      </ul>
     </nav>
 
     <!-- Visible dès qu'un réglage est actif, même quand le panneau est fermé -->
@@ -57,8 +45,8 @@
     </div>
 
     <section class="reglages" id="reglages" aria-labelledby="reglages-titre" hidden>
-      <h2 id="reglages-titre" tabindex="-1">Réglages</h2>
-      <p>Choisissez un réglage. La page change tout de suite.</p>
+      <h2 id="reglages-titre" tabindex="-1">Réglages d'affichage</h2>
+      <p>Touchez un choix. La page change tout de suite.</p>
       <div class="groupes">
         <fieldset>
           <legend>Taille du texte</legend>
@@ -68,172 +56,246 @@
           <label class="choix"><input type="radio" name="taille" value="200"><span>La plus grande</span></label>
         </fieldset>
         <fieldset>
-          <legend>Lecture</legend>
-          <label class="choix"><input type="radio" name="lecture" value="normale"><span>Normale</span></label>
-          <label class="choix"><input type="radio" name="lecture" value="espacee"><span>Texte espacé</span></label>
-          <label class="choix"><input type="radio" name="lecture" value="dys"><span>Lettres adaptées à la dyslexie</span></label>
+          <legend>Espace entre les lettres et les lignes</legend>
+          <label class="choix"><input type="radio" name="espacement" value="normal"><span>Normal</span></label>
+          <label class="choix"><input type="radio" name="espacement" value="large"><span>Plus d'espace</span></label>
         </fieldset>
         <fieldset>
-          <legend>Couleurs</legend>
-          <label class="choix"><input type="radio" name="couleurs" value="normales"><span>Normales</span></label>
-          <label class="choix"><input type="radio" name="couleurs" value="rouge-vert"><span>Je confonds le rouge et le vert</span></label>
-          <label class="choix"><input type="radio" name="couleurs" value="bleu-jaune"><span>Je confonds le bleu et le jaune</span></label>
+          <legend>Forme des lettres</legend>
+          <label class="choix"><input type="radio" name="police" value="normale"><span>Habituelle</span></label>
+          <label class="choix"><input type="radio" name="police" value="dys"><span>Adaptée à la dyslexie</span></label>
         </fieldset>
         <fieldset>
           <legend>Contraste</legend>
-          <label class="choix"><input type="checkbox" name="contraste" value="fort"><span>Couleurs plus fortes</span></label>
+          <label class="choix"><input type="radio" name="contraste" value="normal"><span>Normal</span></label>
+          <label class="choix"><input type="radio" name="contraste" value="fort"><span>Renforcé : noir sur blanc</span></label>
         </fieldset>
       </div>
-      <p>Vos réglages restent sur cet appareil. Rien n'est envoyé.</p>
-      <button class="bouton" id="fermer-reglages" type="button">Fermer les réglages</button>
+      <p>Vos choix restent sur cet appareil. Ils ne sont envoyés nulle part.</p>
+      <button class="bouton secondaire" id="fermer-reglages" type="button">Fermer les réglages</button>
     </section>
-    <p class="lecteur" id="annonce" role="status" aria-atomic="true"></p>
   </header>
+
+  <p class="lecteur" id="annonce" role="status" aria-atomic="true"></p>
 
   <main id="contenu" tabindex="-1">
 
-    <!-- Accueil : une question, six tuiles -->
+    <!-- Accueil : une question, une recherche, les besoins, l'aide humaine -->
     <section id="accueil" aria-labelledby="question">
-      <h1 id="question" tabindex="-1">Que voulez-vous faire&nbsp;?</h1>
+      <div class="bande">
+        <h1 id="question" tabindex="-1">Que voulez-vous faire&nbsp;?</h1>
+        <p class="chapeau">La Balise vous montre comment faire vos démarches sur Internet, étape par étape. C'est gratuit et sans inscription.</p>
 
-      <!-- Recherche : tout se passe sur le téléphone, rien n'est envoyé (js/recherche.js) -->
-      <form class="recherche" id="recherche" role="search" hidden>
-        <label for="mots">Rechercher un sujet</label>
-        <div class="champ">
-          <input id="mots" placeholder="Ex. bus, CAF, Ameli" aria-controls="resultats" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-          <button class="bouton" type="submit">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            Chercher
-          </button>
-        </div>
-      </form>
-      <div id="resultats" role="region" aria-label="Résultats de recherche" tabindex="-1" hidden></div>
+        <!-- Recherche : tout se passe sur l'appareil, rien n'est envoyé (js/recherche.js) -->
+        <form class="recherche" id="recherche" role="search">
+          <label for="mots">Cherchez avec vos mots</label>
+          <div class="champ">
+            <input id="mots" type="search" placeholder="Exemple : bus, CAF, médecin" aria-describedby="aide-recherche" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+            <button class="bouton" type="submit" data-icone="chercher">Chercher</button>
+          </div>
+          <p class="aide-champ" id="aide-recherche">Les fautes ne sont pas un problème.</p>
+        </form>
+      </div>
 
-      <p class="consigne" id="consigne-tuiles">Choisissez un thème.</p>
+      <section id="resultats" class="resultats" aria-label="Résultats de la recherche" tabindex="-1" hidden></section>
 
-      <ul class="tuiles" role="list">
-        <li>
-          <a class="tuile" href="#se-deplacer">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="t" d="M12 50h9v7a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3zM43 50h9v7a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3zM3 22h5v13H6a3 3 0 0 1-3-3zM56 22h5v10a3 3 0 0 1-3 3h-2z"/>
-              <rect class="a" x="8" y="5" width="48" height="48" rx="8"/>
-              <path class="c" d="M14 19h36v17H14z"/>
-              <path class="l" d="M20 9.5h24v5H20z"/>
-              <circle class="l" cx="17" cy="45" r="3.5"/><circle class="l" cx="47" cy="45" r="3.5"/>
-              <path class="c" d="M26 43h12v4H26z"/>
-            </svg>
-            <span class="texte"><strong>Prendre le bus</strong>
-            <span class="detail">L'appli Mistral, le ticket, les horaires</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="tuile" href="#papiers-sante">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <rect class="a" x="3" y="11" width="58" height="42" rx="6"/>
-              <rect class="c" x="9" y="18" width="20" height="28" rx="3"/>
-              <circle class="t" cx="19" cy="27" r="5"/>
-              <path class="t" d="M10.5 44c.5-6.5 4-9.5 8.5-9.5s8 3 8.5 9.5z"/>
-              <path class="l" d="M35 19h20v5H35z"/>
-              <path class="c" d="M35 29h20v4H35zM35 38h13v4H35z"/>
-            </svg>
-            <span class="texte"><strong>Papiers, CAF et santé</strong>
-            <span class="detail">Mes aides, la CAF, Ameli, un médecin, le permis</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="tuile" href="#emploi">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="t" d="M21 18v-5a7 7 0 0 1 7-7h8a7 7 0 0 1 7 7v5h-6v-5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v5z"/>
-              <rect class="a" x="4" y="16" width="56" height="41" rx="6"/>
-              <path class="c" d="M4 33h56v4H4z"/>
-              <rect class="l" x="26" y="29" width="12" height="13" rx="2.5"/>
-            </svg>
-            <span class="texte"><strong>Trouver un travail</strong>
-            <span class="detail">France Travail, scanner et envoyer un document</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="tuile" href="#acheter-proteger">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="a" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z"/>
-              <path class="t" d="M32 3v58C18 56 8 45 8 30V12z"/>
-              <path class="lt" d="m20 32 9 9 16-18"/>
-            </svg>
-            <span class="texte"><strong>Acheter sans arnaque</strong>
-            <span class="detail">Reconnaître un faux SMS de la banque</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="tuile" href="#commune-culture">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="t" d="M30.5 2h3v15h-3z"/><path class="l o" d="M33.5 3h13l-3.5 4 3.5 4h-13z"/>
-              <path class="a" d="M32 14 59 28v5H5v-5z"/>
-              <path class="t" d="M9 33h46v22H9z"/>
-              <path class="c" d="M14 37h6v14h-6zM44 37h6v14h-6z"/>
-              <path class="l" d="M26 55V43a6 6 0 0 1 12 0v12z"/>
-              <path class="a" d="M4 54h56v6H4z"/>
-            </svg>
-            <span class="texte"><strong>Ma ville</strong>
-            <span class="detail">Ma mairie : adresse, horaires, téléphone</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="tuile aide" href="#aide">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <circle class="t" cx="45" cy="25" r="9"/>
-              <path class="t" d="M28 59c0-14 7-21 17-21s17 7 17 21z"/>
-              <circle class="a" cx="22" cy="17" r="11"/>
-              <path class="a" d="M2 59c0-17 8-26 20-26s20 9 20 26z"/>
-            </svg>
-            <span class="texte"><strong>Une personne pour m'aider</strong>
-            <span class="detail">Près de chez moi, gratuit</span></span>
-          </a>
-        </li>
-      </ul>
+      <h2 class="je-veux" id="je-veux">Je veux…</h2>
+      <ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul><!-- Rempli à la publication (scripts/preparer.cjs), puis par js/main.js -->
+
+      <section class="aide-humaine" aria-labelledby="aide-titre">
+        <h2 id="aide-titre">Vous préférez qu'une personne vous aide&nbsp;?</h2>
+        <p>Près de chez vous, des lieux vous accueillent gratuitement pour vos démarches.</p>
+        <a class="bouton blanc" href="#aide" data-icone="lieu">Trouver de l'aide près de chez moi</a>
+      </section>
+
+      <section class="comment" aria-labelledby="comment-titre">
+        <h2 id="comment-titre">Comment ça marche&nbsp;?</h2>
+        <ol>
+          <li>Choisissez ce que vous voulez faire.</li>
+          <li>Regardez la vidéo ou lisez les étapes, à votre rythme.</li>
+          <li>Faites-le vous-même. Si vous bloquez, une personne peut vous aider.</li>
+        </ol>
+        <p>Pas de compte, pas de cookie, pas de publicité.</p>
+      </section>
     </section>
 
-    <!-- Rubriques et tutoriels, remplis par js/main.js -->
+    <!-- Toutes les autres pages, construites par js/vues.js -->
     <div id="page" hidden></div>
 
-    <!-- Page d'attente, tant que les rubriques ne sont pas construites -->
-    <section id="attente" aria-labelledby="attente-titre" hidden>
-      <h1 id="attente-titre" tabindex="-1"></h1>
-      <p class="consigne">Cette page n'est pas encore prête. Elle arrive bientôt.</p>
-      <a class="bouton" href="#accueil">Revenir à l'accueil</a>
-    </section>
-
+    <noscript>
+      <p class="carte">Pour afficher les tutoriels, La Balise a besoin de JavaScript. Activez-le dans les réglages de votre navigateur, ou demandez de l'aide dans une France Services.</p>
+    </noscript>
   </main>
 
   <footer class="pied">
-    <p role="status" id="reseau"></p>
-    <button type="button" class="bouton" id="installer" hidden>Installer La Balise</button>
-    <details class="installation">
-      <summary>Comment utiliser La Balise sans Internet ?</summary>
-      <p>Ouvrez le site avec Internet et attendez la confirmation ci-dessus. Les fiches et les adresses restent sur cet appareil. Les sites externes nécessitent une connexion.</p>
-      <p>Pour garder une vidéo avec ses sous-titres, choisissez « Garder hors connexion ». Utilisez le Wi-Fi pour économiser votre forfait.</p>
-      <p>Sur iPhone, ouvrez le site dans Safari, puis choisissez Partager et Sur l’écran d’accueil. Sur Android, cherchez Installer ou Ajouter à l’écran d’accueil dans le menu du navigateur.</p>
-      <p>Ouvrez ensuite l’application avec Internet une première fois et enregistrez vos vidéos dans celle-ci. Le navigateur peut effacer les données si l’espace manque.</p>
-    </details>
-    <details class="installation">
-      <summary>Qui sommes-nous et quelles données restent sur votre appareil ?</summary>
-      <p>Éditeur du site — Elen Poudoulec Communication.</p>
-      <p>La Balise est un projet pédagogique de Com’Osé, réalisé dans le cadre du projet ON. Ce guide indépendant ne remplace pas les services officiels.</p>
-      <p>La recherche se fait sur votre appareil. Ne saisissez ni mot de passe ni numéro personnel dans ce guide.</p>
-      <p>Le navigateur conserve vos réglages, les fiches et les vidéos que vous choisissez de garder. Pour les effacer, supprimez les données de ce site dans les paramètres du navigateur. Les fichiers téléchargés séparément restent dans vos téléchargements.</p>
-      <p>Sur la version hébergée par GitHub Pages, GitHub enregistre les adresses IP pour la sécurité du service. Les sites externes ont leurs propres règles de confidentialité.</p>
-      <p>Carte des communes réalisée à partir des données IGN ADMIN EXPRESS sous Licence Ouverte Etalab. Les coordonnées des services proviennent de l’annuaire de l’administration. Appelez avant de vous déplacer.</p>
-    </details>
-    <p>Gratuit et sans compte.</p>
+    <p class="reseau" id="reseau" role="status"></p>
+    <nav aria-label="Informations sur le site">
+      <ul>
+        <li><a href="#hors-ligne">Utiliser La Balise sans Internet</a></li>
+        <li><a href="#a-propos">Qui sommes-nous&nbsp;?</a></li>
+        <li><a href="#confidentialite">Vos données</a></li>
+        <li><a href="#accessibilite">Accessibilité&nbsp;: non conforme</a></li>
+      </ul>
+    </nav>
+    <p>La Balise est le volet «&nbsp;ON avance&nbsp;» du projet ON, imaginé par l'agence Com'Osé pour la métropole Toulon Provence Méditerranée.</p>
+    <p>Gratuit, sans inscription, sans publicité. Ce n'est pas un site de l'administration.</p>
   </footer>
+
+  <!-- Pages d'information. Pour changer un texte, modifiez-le ici (voir docs/guide-contenus.md). -->
+  <template id="modele-a-propos">
+    <h1 tabindex="-1">Qui sommes-nous&nbsp;?</h1>
+    <section class="carte">
+      <h2>La Balise, c'est quoi&nbsp;?</h2>
+      <p>Un site gratuit qui montre, étape par étape, comment faire les démarches du quotidien sur Internet&nbsp;: prendre le bus, se soigner, demander une aide, chercher un travail.</p>
+      <p>Chaque tutoriel renvoie vers le site officiel, et vers des personnes qui peuvent vous aider près de chez vous.</p>
+    </section>
+    <section class="carte">
+      <h2>Qui la porte&nbsp;?</h2>
+      <p>La Balise est le troisième volet du projet ON, «&nbsp;ON avance&nbsp;». Les deux autres volets sont «&nbsp;ON partage&nbsp;», le don d'appareils, et «&nbsp;ON apprend&nbsp;», les ateliers des Escales.</p>
+      <p>Le projet ON est imaginé par Com'Osé, une agence de communication étudiante. Il est proposé au Conseil de développement de la métropole Toulon Provence Méditerranée.</p>
+      <p><strong>La Balise n'est pas un site officiel.</strong> Elle ne remplace ni l'administration, ni la Métropole, ni les organismes cités.</p>
+    </section>
+    <section class="carte">
+      <h2>Nos engagements</h2>
+      <ul class="coches">
+        <li><strong>Gratuit.</strong> Tout est gratuit, et le restera.</li>
+        <li><strong>Sans inscription.</strong> Vous n'avez ni compte à créer, ni mot de passe à retenir.</li>
+        <li><strong>Sans suivi.</strong> Pas de cookie, pas de publicité, pas de mesure d'audience.</li>
+        <li><strong>Toujours une solution.</strong> Si un tutoriel ne suffit pas, nous vous disons où trouver une personne pour vous aider.</li>
+      </ul>
+    </section>
+    <section class="carte">
+      <h2>Qui vérifie les informations&nbsp;?</h2>
+      <p>L'équipe relit chaque tutoriel sur le site officiel concerné. La date de vérification est écrite sur chaque fiche.</p>
+      <p>Les organismes cités (CAF, Assurance Maladie, France Travail, Mistral…) n'ont pas encore validé ces fiches. En cas de doute, le site officiel fait foi.</p>
+      <p>Les adresses des lieux d'aide viennent de l'annuaire officiel du service public. Appelez avant de vous déplacer.</p>
+    </section>
+    <section class="carte">
+      <h2>Informations légales</h2>
+      <p>Éditeur du site&nbsp;: Elen Poudoulec Communication, pour l'agence Com'Osé.</p>
+      <p>Hébergement&nbsp;: GitHub Pages, un service de GitHub, Inc., San Francisco, États-Unis.</p>
+      <p>Carte des communes réalisée à partir des données IGN ADMIN EXPRESS, sous Licence Ouverte Etalab.</p>
+      <p>Polices Public Sans et OpenDyslexic, sous licence SIL Open Font License.</p>
+    </section>
+  </template>
+
+  <template id="modele-confidentialite">
+    <h1 tabindex="-1">Vos données</h1>
+    <p class="consigne">En bref&nbsp;: La Balise ne vous demande rien et ne vous suit pas.</p>
+    <section class="carte">
+      <h2>Ce que La Balise ne fait pas</h2>
+      <ul class="coches">
+        <li>Pas de compte, pas d'inscription, aucun formulaire à remplir.</li>
+        <li>Pas de cookie déposé par La Balise.</li>
+        <li>Pas de publicité, pas de mesure d'audience, pas d'outil de suivi.</li>
+        <li>Pas de police, de script ou d'image venant d'un autre site.</li>
+        <li>Ce que vous écrivez dans «&nbsp;Chercher&nbsp;» reste sur votre appareil. Rien n'est envoyé.</li>
+      </ul>
+      <p>Ne saisissez jamais de mot de passe, de code ou de numéro de carte bancaire dans La Balise&nbsp;: elle ne vous les demandera jamais.</p>
+    </section>
+    <section class="carte">
+      <h2>Ce qui reste sur votre appareil</h2>
+      <p>Votre navigateur garde, sur votre appareil seulement&nbsp;:</p>
+      <ul>
+        <li>vos réglages d'affichage et la vitesse des vidéos, si vous les changez&nbsp;;</li>
+        <li>les pages de La Balise, pour les lire sans Internet&nbsp;;</li>
+        <li>les vidéos que vous choisissez de garder.</li>
+      </ul>
+      <p>Personne d'autre n'y a accès, ni l'équipe de La Balise.</p>
+      <button class="bouton secondaire" type="button" id="effacer-donnees" data-icone="stop">Effacer ce que La Balise a gardé sur cet appareil</button>
+      <p class="etat" id="etat-effacer" role="status"></p>
+      <p>Les fichiers que vous avez téléchargés vous-même restent dans vos téléchargements.</p>
+    </section>
+    <section class="carte">
+      <h2>L'hébergeur du site</h2>
+      <p>La Balise est hébergée par GitHub Pages. Selon GitHub, quand une personne visite un site GitHub Pages, son adresse IP est enregistrée et conservée pour la sécurité du service. L'équipe de La Balise n'a pas accès à ces informations.</p>
+    </section>
+    <section class="carte">
+      <h2>Quand vous quittez La Balise</h2>
+      <p>Les sites officiels (CAF, Ameli, Mistral…) et le plan OpenStreetMap ont leurs propres règles de confidentialité. La Balise vous prévient toujours avant de vous y envoyer.</p>
+      <p>Votre navigateur ne leur dit pas que vous venez de La Balise.</p>
+    </section>
+  </template>
+
+  <template id="modele-accessibilite">
+    <h1 tabindex="-1">Accessibilité</h1>
+    <p class="consigne">Nous voulons que La Balise soit utilisable par tout le monde, y compris avec un handicap.</p>
+    <section class="carte">
+      <h2>État de conformité</h2>
+      <p><strong>La Balise est non conforme</strong> au Référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1.2.</p>
+      <p>Ce statut veut dire qu'aucun audit complet n'a encore été réalisé. Il changera après un audit fait par une personne qualifiée.</p>
+    </section>
+    <section class="carte">
+      <h2>Ce qui a été vérifié</h2>
+      <p>En décembre 2026, l'équipe a fait des contrôles automatiques (axe-core, Lighthouse, validation du code) et des vérifications à la main&nbsp;: clavier, zoom à 200&nbsp;%, petits écrans, contrastes. Ces contrôles ne remplacent pas un audit.</p>
+    </section>
+    <section class="carte">
+      <h2>Ce qui est prévu pour vous aider</h2>
+      <ul>
+        <li>Des réglages d'affichage&nbsp;: texte plus grand, plus d'espace, lettres adaptées à la dyslexie, contraste renforcé.</li>
+        <li>Des vidéos sous-titrées, avec le texte de la vidéo à lire.</li>
+        <li>Toutes les étapes écrites, une consigne à la fois.</li>
+        <li>Tout se fait aussi au clavier.</li>
+        <li>Les lieux d'aide sont toujours donnés en liste&nbsp;: la carte n'est jamais obligatoire.</li>
+      </ul>
+    </section>
+    <section class="carte">
+      <h2>Limites connues</h2>
+      <ul>
+        <li>Les vidéos n'ont pas d'audiodescription. Les étapes écrites et le texte de la vidéo donnent les mêmes informations.</li>
+        <li>La carte se manipule au doigt ou à la souris. Au clavier, utilisez la liste des communes, qui donne les mêmes informations.</li>
+        <li>Les sites officiels vers lesquels nous renvoyons ont leur propre niveau d'accessibilité.</li>
+      </ul>
+    </section>
+    <section class="carte">
+      <h2>Vous avez un problème&nbsp;?</h2>
+      <p>Si vous ne pouvez pas utiliser une partie de La Balise, demandez de l'aide dans une France Services&nbsp;: la liste est dans «&nbsp;Être aidé&nbsp;».</p>
+      <p>Un moyen de contacter l'équipe sera indiqué ici avant la mise en service publique.</p>
+      <p>Si vous n'obtenez pas de réponse, vous pouvez saisir le Défenseur des droits&nbsp;: <a href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener noreferrer">defenseurdesdroits.fr<span class="lecteur"> (site externe, nouvel onglet)</span></a>, ou par courrier gratuit, sans timbre&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
+    </section>
+  </template>
+
+  <template id="modele-hors-ligne">
+    <h1 tabindex="-1">Utiliser La Balise sans Internet</h1>
+    <p class="consigne">Pas de connexion, ou peu de données mobiles&nbsp;? La Balise peut vous suivre.</p>
+    <section class="carte">
+      <h2>Les fiches écrites</h2>
+      <p>Après une première visite avec Internet, les fiches et les adresses restent sur votre appareil. Vous pouvez les relire sans connexion, à la même adresse.</p>
+      <p class="etat" data-etat-hors-ligne></p>
+    </section>
+    <section class="carte">
+      <h2>Les vidéos</h2>
+      <p>Les vidéos ne se chargent que si vous touchez «&nbsp;Lire la vidéo&nbsp;». Chacune pèse environ 4&nbsp;Mo.</p>
+      <p>Pour regarder une vidéo sans Internet, ouvrez son tutoriel quand vous êtes en Wi-Fi, puis touchez «&nbsp;Garder la vidéo sur cet appareil&nbsp;».</p>
+      <p>Le Wi-Fi gratuit d'une médiathèque ou d'une France Services permet d'économiser votre forfait.</p>
+    </section>
+    <section class="carte">
+      <h2>Sur papier</h2>
+      <p>Dans chaque tutoriel, «&nbsp;Imprimer la fiche&nbsp;» donne une version papier des étapes.</p>
+    </section>
+    <section class="carte">
+      <h2>Mettre La Balise sur l'écran d'accueil (facultatif)</h2>
+      <p>Vous pouvez ajouter La Balise sur l'écran de votre téléphone, comme une appli. Ce n'est pas obligatoire.</p>
+      <button class="bouton" type="button" id="installer" hidden>Ajouter La Balise à l'écran d'accueil</button>
+      <p>Sur iPhone, dans Safari&nbsp;: touchez «&nbsp;Partager&nbsp;», puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p>
+      <p>Sur Android, dans Chrome&nbsp;: touchez les trois points, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+    </section>
+    <section class="carte">
+      <h2>Bon à savoir</h2>
+      <p>Les sites officiels, les appels et les plans ont besoin d'Internet. Si votre téléphone manque de place, il peut effacer les vidéos gardées&nbsp;: il suffira de les garder à nouveau.</p>
+    </section>
+  </template>
 
   <script src="data/tutos.js"></script>
   <script src="data/lieux.js"></script>
   <script src="data/contours.js"></script>
+  <script src="js/icones.js"></script>
   <script src="js/carte.js"></script>
   <script src="js/recherche.js"></script>
   <script src="js/lecteur.js"></script>
   <script src="js/vues.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/ecouter.js"></script>
   <script src="js/hors-ligne.js"></script>
 </body>
 </html>
