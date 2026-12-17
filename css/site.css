@@ -652,3 +652,41 @@ a.commune:hover { border-color: var(--accent); background: var(--survol); }
   a.externe::after, a.lien-externe::after { content: " : " attr(href); font-weight: 400; overflow-wrap: anywhere; }
   .bouton { border: 1px solid #000; background: none; color: #000; }
 }
+
+
+/* Pied de page : la rade, adaptée de la version Méditerranée. */
+.pied {
+  background: var(--surface);
+  color: var(--secondaire);
+  border-top: 0;
+  padding-block: 0 2.5rem;
+}
+.pied .rade {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(5.25rem, 9.17vw, 14rem);
+  background: linear-gradient(var(--fond) 76%, var(--surface) 76%);
+  color: var(--accent);
+}
+.rade .relief { fill: var(--contour); opacity: .12; }
+.rade .cote { fill: var(--contour); opacity: .18; }
+.rade g { opacity: .55; }
+.pied .bas-de-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+  gap: 1rem 2rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 1px solid var(--bordure);
+}
+.pied .marque { color: var(--texte); font-size: 1.65rem; }
+.pied ul { column-gap: clamp(1rem, 2.4vw, 2.5rem); }
+.pied li a { color: var(--texte); }
+.pied p { margin-bottom: .3rem; }
+@media (max-width: 36rem) {
+  .pied ul { flex-direction: column; align-items: flex-start; }
+}
+html[data-contraste="fort"] .rade { display: none; }
