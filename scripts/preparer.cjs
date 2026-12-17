@@ -18,7 +18,7 @@ const TUTOS = vm.runInContext('TUTOS', contexte);
 
 // Photos, police adaptée et icônes d'installation chargées à la demande.
 const A_LA_DEMANDE = [
-  'assets/photos/phare.webp', 'assets/photos/phare-mobile.webp', 'assets/photos/entraide.webp',
+  'assets/photos/phare.webp', 'assets/photos/phare-mobile.webp',
   'assets/fonts/opendyslexic-400.woff2', 'assets/fonts/opendyslexic-700.woff2',
   'assets/icons/balise-180.png', 'assets/icons/balise-192.png', 'assets/icons/balise-512.png'
 ];

@@ -5,9 +5,7 @@ Site statique (HTML, CSS, JavaScript, sans framework ni étape de construction),
 
 Sans compte, sans cookie, sans mesure d'audience, sans service extérieur.
 
-## Interface « Phare de nuit — Méditerranée »
-
-L’accueil présente trois tutoriels vidéo, avec leur durée et le nombre d’étapes, puis les sept démarches et l’aide en personne. La carte et la liste des communes se répondent au survol et au clavier. Les images des étapes restent à côté du texte sur grand écran et passent dessous sur téléphone.
+## Interface « Phare de nuit »
 
 Le bouton **Accessibilité** permet de passer du thème nuit au thème clair, de modifier la taille et l’espacement du texte, de choisir OpenDyslexic, de renforcer le contraste, de souligner les liens et de limiter les animations. **Réinitialiser** rétablit les préférences par défaut. Le contraste renforcé donne la priorité à la lisibilité en noir et blanc.
 

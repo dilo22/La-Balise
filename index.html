@@ -32,11 +32,11 @@
         <ul>
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#tutoriels">Les tutoriels</a></li>
-          <li><a href="#aide" data-icone="lieu">Aide près de moi</a></li>
+          <li><a href="#aide">Aide près de moi</a></li>
         </ul>
       </nav>
       <button class="bouton-affichage" id="ouvrir-reglages" type="button" aria-expanded="false" aria-controls="reglages" hidden>
-        <span class="acces-icone" data-icone="accessibilite"></span>Accessibilité
+        <span class="aa" aria-hidden="true">Aa</span> Accessibilité
       </button>
     </div>
   </header>
@@ -84,26 +84,17 @@
     <!-- Accueil : une question, une recherche, les besoins, l'aide humaine -->
     <section id="accueil" aria-labelledby="question">
       <div class="bande">
-        <div class="cadre">
-          <h1 id="question" tabindex="-1">Comment <span>faire&#8239;?<svg viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M2 16Q91 -9 237 5Q252 7 235 10Q111 4 7 19Q-2 20 2 16Z"/>
-            <path d="M145 13Q223 5 278 12Q283 15 272 15Q224 11 145 15Z"/>
-          </svg></span></h1>
-          <p class="chapeau">Des tutoriels gratuits pour vos démarches en ligne.<br>Pas à pas, sans inscription.</p>
-          <form class="recherche" id="recherche" role="search">
-            <label class="lecteur" for="mots">Rechercher un tutoriel ou un lieu d’aide</label>
-            <div class="champ">
-              <div class="saisie" data-icone="chercher">
-                <input id="mots" type="search" placeholder="Bus, CAF, médecin…" autocomplete="off" maxlength="120" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-              </div>
-              <button class="bouton chercher" type="submit" data-icone="fleche">Chercher</button>
+        <h1 id="question" tabindex="-1">Comment faire<span>&nbsp;?</span></h1>
+        <p class="chapeau">Des tutoriels gratuits, à votre rythme et sans inscription.</p>
+        <form class="recherche" id="recherche" role="search">
+          <label class="lecteur" for="mots">Rechercher un tutoriel</label>
+          <div class="champ">
+            <div class="saisie" data-icone="chercher">
+              <input id="mots" type="search" placeholder="Rechercher un tutoriel" autocomplete="off" maxlength="120" autocapitalize="none" spellcheck="false" enterkeyhint="search">
             </div>
-          </form>
-        </div>
-        <svg class="houle" viewBox="0 0 1440 55" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M0 22C320 85 985 -25 1440 19V56H0Z"/>
-          <path fill="none" d="M0 14C400 80 1060 -25 1440 17"/>
-        </svg>
+            <button class="bouton chercher" type="submit" data-icone="fleche">Chercher</button>
+          </div>
+        </form>
       </div>
 
       <div class="cadre">
@@ -116,27 +107,23 @@
           <ul class="selection" id="selection"></ul>
         </section>
 
-        <div class="orientation">
+        <h2 id="je-veux">Je veux…</h2>
+        <ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul>
+
+        <section class="aide-humaine" aria-labelledby="aide-titre">
           <div>
-            <h2 id="je-veux">Je veux…</h2>
-            <ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul>
+            <h2 id="aide-titre">Besoin d’aide en personne&nbsp;?</h2>
+            <p>Trouvez un lieu d’accueil gratuit dans les 12 communes de Toulon Provence Méditerranée.</p>
           </div>
-          <section class="aide-humaine" aria-labelledby="aide-titre">
-            <img src="assets/photos/entraide.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
-            <div>
-              <h2 id="aide-titre">Besoin d’un coup de main&thinsp;?</h2>
-              <p>Une personne peut vous aider gratuitement dans l’une des 12 communes de Toulon Provence Méditerranée.</p>
-              <a class="bouton" href="#aide" data-icone="lieu">Aide près de moi</a>
-            </div>
-          </section>
-        </div>
+          <a class="bouton blanc" href="#aide" data-icone="lieu">Aide près de moi</a>
+        </section>
 
         <section class="comment" aria-labelledby="comment-titre">
           <h2 id="comment-titre">Comment ça marche&nbsp;?</h2>
           <ol>
-            <li>Choisissez la démarche qui vous intéresse.</li>
+            <li>Choisissez ce que vous voulez faire.</li>
             <li>Regardez la vidéo ou lisez les étapes, à votre rythme.</li>
-            <li>Essayez à votre tour. Si vous bloquez, une personne peut vous aider.</li>
+            <li>Faites-le vous-même. Si vous bloquez, une personne peut vous aider.</li>
           </ol>
         </section>
       </div>
@@ -297,7 +284,7 @@
       <h2>Vous avez un problème&nbsp;?</h2>
       <p>Si vous ne pouvez pas utiliser une partie de La Balise, demandez de l'aide dans une France Services&nbsp;: la liste est dans «&nbsp;Aide près de moi&nbsp;».</p>
       <p>Un moyen de contacter l'équipe sera indiqué ici avant la mise en service publique.</p>
-      <p>Si vous n'obtenez pas de réponse, vous pouvez saisir le Défenseur des droits&nbsp;: <a class="lien-externe" href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener noreferrer">defenseurdesdroits.fr<span class="lecteur"> (site externe, nouvel onglet)</span></a>, ou par courrier gratuit, sans timbre&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
+      <p>Si vous n'obtenez pas de réponse, vous pouvez saisir le Défenseur des droits&nbsp;: <a href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener noreferrer">defenseurdesdroits.fr<span class="lecteur"> (site externe, nouvel onglet)</span></a>, ou par courrier gratuit, sans timbre&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
     </section>
   </template>
 

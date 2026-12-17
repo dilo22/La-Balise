@@ -125,32 +125,7 @@ var Carte = (function () {
       '<p class="indication">Faites glisser la carte pour la déplacer.</p></div>';
   }
 
-  // La carte et la liste suivent le même choix, au pointeur comme au clavier.
-  function lierCommunes(territoire) {
-    var liens = territoire.querySelectorAll("a.commune");
-    var zones = territoire.querySelectorAll("[data-commune]");
-    function reperer(cle) {
-      liens.forEach(function (a) { a.classList.toggle("reperee", a.hash === "#" + cle); });
-      zones.forEach(function (zone) { zone.classList.toggle("reperee", zone.getAttribute("data-commune") === cle); });
-    }
-    function retablir() {
-      var actif = document.activeElement;
-      reperer(territoire.contains(actif) && actif.hash ? actif.hash.slice(1) : "");
-    }
-    liens.forEach(function (a) {
-      a.onfocus = a.onmouseenter = function () { reperer(a.hash.slice(1)); };
-      a.onmouseleave = retablir;
-      a.onblur = function () { reperer(""); };
-    });
-    zones.forEach(function (zone) {
-      zone.onmouseenter = function () { reperer(zone.getAttribute("data-commune")); };
-      zone.onmouseleave = retablir;
-    });
-  }
-
   function activer(page) {
-    var territoire = page.querySelector(".territoire");
-    if (territoire) lierCommunes(territoire);
     var bloc = page.querySelector(".exploration");
     if (!bloc) return;
     var detail = bloc.querySelector(".detail-plan");
