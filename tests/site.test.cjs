@@ -79,6 +79,24 @@ test('La sélection renvoie à des vidéos, le catalogue comprend toutes les fic
   assert.equal(couvertures.size, ordre.length, 'Chaque tutoriel a sa propre couverture');
 });
 
+test('La sélection donne les étapes et une durée lisible à voix haute pour chaque vidéo', () => {
+  for (const [, id, description] of Vues.selection().matchAll(/href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const fiche = TUTOS[id];
+    const voix = '<span class="lecteur">' + Vues.duree(fiche.video.duree) + '</span>';
+    assert.ok(description.includes(voix), id);
+    assert.ok(description.includes(fiche.etapes.length + '\u00a0étapes'), id);
+    assert.ok(Vues.question(id).includes(voix), id);
+  }
+});
+
+test('La carte et les liens des communes ont les mêmes destinations', () => {
+  const liste = [...rendu.aide.matchAll(/class="commune" href="#([^"]+)"/g)].map(m => m[1]);
+  const carte = [...rendu.aide.matchAll(/data-commune="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(liste.length, Object.keys(COMMUNES).length);
+  assert.deepEqual(new Set(liste), new Set(Object.keys(COMMUNES)));
+  assert.deepEqual(new Set(carte), new Set(liste));
+});
+
 test('Les filtres du catalogue limitent la recherche aux fiches', () => {
   for (const mot of ['bus', 'CAF', 'doctolibe', 'toulon', 'aide']) {
     const resultats = Recherche.trouver(mot, true);

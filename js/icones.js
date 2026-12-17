@@ -4,6 +4,8 @@
 var Icone = (function () {
   "use strict";
   var D = {
+    accessibilite: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.55" class="plein"/><path d="M6.5 9.5Q12 11 17.5 9.5M12 10.5v3l-3 4.6M12 13.5l3 4.6"/>',
+    horloge: '<circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.7 2.2"/>',
     fleche: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
     fermer: '<path d="m5 5 14 14M5 19 19 5"/>',
     lune: '<path d="M20 14a8.5 8.5 0 0 1-10-10A8.6 8.6 0 1 0 20 14Z"/>',

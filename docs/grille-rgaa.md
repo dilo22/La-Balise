@@ -4,6 +4,10 @@
 
 Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5 est en cours de rédaction). Les intitulés ci-dessous sont abrégés : seul le texte officiel sur accessibilite.numerique.gouv.fr fait foi.
 
+## Contrôles de la version « Méditerranée »
+
+Dans Chrome, axe-core a contrôlé 37 pages à 390 et 1 440 px de large et cinq pages supplémentaires dans chacun des modes clair et contraste renforcé. Aucun défaut signalé sur ces 84 affichages. Les parcours simulés couvrent aussi la recherche, les filtres, le retour du focus et la mise en évidence de la commune depuis la liste. Le déplacement de la carte au clavier reste à traiter. Ces essais ne constituent pas un audit RGAA.
+
 ## Contrôles de l’interface « Phare de nuit »
 
 Dans Chrome, axe-core a contrôlé 24 affichages à 360 et 1 280 px, dont la fenêtre Accessibilité, la recherche et le thème clair. Aucun défaut signalé sur cet échantillon. Des simulations ont aussi couvert le retour au clavier, les filtres, la lecture et le rechargement hors connexion. Il reste à examiner le site avec des lecteurs d’écran et sur de vrais téléphones avec les publics concernés.
@@ -57,7 +61,7 @@ Dans Chrome, axe-core a contrôlé 24 affichages à 360 et 1 280 px, dont la fen
 
 | Critère | Intitulé abrégé | Statut | Remarque |
 | --- | --- | --- | --- |
-| 3.1 | Information pas donnée que par la couleur | Validé (contrôle interne) | Liens soulignés ; page en cours du menu signalée par `aria-current` et un fond plein ; vitesse choisie : coche et `aria-pressed`. |
+| 3.1 | Information pas donnée que par la couleur | Validé (contrôle interne) | Liens soulignés ; page en cours du menu signalée par `aria-current` et un trait sous le lien ; vitesse choisie : coche et `aria-pressed`. |
 | 3.2 | Contraste du texte suffisant | Validé (contrôle interne) | Toutes les paires de couleurs de la charte testées (4,5:1 au moins), en affichage normal et en contraste renforcé (`tests/site.test.cjs`). axe : aucun défaut. Le texte incrusté dans les vidéos existantes n'a pas été mesuré. |
 | 3.3 | Contraste des composants d'interface | Validé (contrôle interne) | Contours des éléments à toucher à 3:1 au moins ; focus en Nuit sur blanc, blanc sur fond foncé. |
 
@@ -149,7 +153,7 @@ Dans Chrome, axe-core a contrôlé 24 affichages à 360 et 1 280 px, dont la fen
 
 | Critère | Intitulé abrégé | Statut | Remarque |
 | --- | --- | --- | --- |
-| 11.1 | Champ avec étiquette | Validé (contrôle interne) | Les recherches portent le libellé « Rechercher un tutoriel ». Les réglages comportent des libellés associés aux boutons radio et aux cases à cocher. |
+| 11.1 | Champ avec étiquette | Validé (contrôle interne) | Les recherches portent les libellés « Rechercher un tutoriel ou un lieu d’aide » et « Rechercher un tutoriel ». Les réglages comportent des libellés associés aux boutons radio et aux cases à cocher. |
 | 11.2 | Étiquette pertinente | Validé (contrôle interne) | |
 | 11.3 | Étiquettes cohérentes | Validé (contrôle interne) | Le libellé est identique sur l’accueil et dans le catalogue. |
 | 11.4 | Étiquette accolée au champ | Validé (contrôle interne) | |
@@ -187,10 +191,10 @@ Dans Chrome, axe-core a contrôlé 24 affichages à 360 et 1 280 px, dont la fen
 | 13.2 | Pas de nouvelle fenêtre sans action | Validé (contrôle interne) | Un nouvel onglet ne s'ouvre qu'au clic sur un lien vers un autre site, annoncé avant. |
 | 13.3 | Document bureautique accessible | NA | Aucun document bureautique (la vidéo téléchargeable n'en est pas un). |
 | 13.4 | Version accessible équivalente | NA | Idem. |
-| 13.5 | Contenu cryptique avec alternative | Validé (contrôle interne) | « Aa » est caché aux lecteurs d'écran et suivi du mot « Accessibilité ». Aucun émoji. |
+| 13.5 | Contenu cryptique avec alternative | Validé (contrôle interne) | L’icône du bouton « Accessibilité » est décorative et masquée aux lecteurs d’écran. Aucun émoji. |
 | 13.6 | Alternative pertinente | Validé (contrôle interne) | Idem. |
 | 13.7 | Pas de flash | À vérifier | Aucun dans l'interface ; les vidéos n'ont pas été analysées image par image. |
-| 13.8 | Contenu en mouvement contrôlable | Validé (contrôle interne) | Aucune animation ni carrousel ; les vidéos ne démarrent qu'à la demande. |
+| 13.8 | Contenu en mouvement contrôlable | Validé (contrôle interne) | Le faisceau s’éclaire brièvement à la prise de focus. Le réglage « Réduire les animations » et la préférence système désactivent cet effet. Les vidéos démarrent à la demande. |
 | 13.9 | Consultable dans les deux orientations | À vérifier | Aucun blocage d'orientation dans le code ; mode paysage non testé sur téléphone. |
 | 13.10 | Geste complexe avec alternative simple | Validé (contrôle interne) | Glisser ou pincer la carte : boutons « Recentrer », « Voir les 12 communes » et liste des communes. |
 | 13.11 | Action au pointeur annulable | Validé (contrôle interne) | Les actions se font au relâchement (clic), y compris sur la carte. |

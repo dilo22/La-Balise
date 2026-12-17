@@ -22,9 +22,10 @@ Il n'y a pas d'outil d'administration : on modifie des fichiers texte, puis on v
 
 ## Couvertures et sélection de l’accueil
 
-- Les trois liens « À découvrir » et leurs intitulés courts se trouvent dans `selection()` de `js/vues.js`. Utilisez les identifiants de fiches qui ont une vidéo.
+- Les trois liens « À découvrir » et leurs intitulés courts se trouvent dans `selection()` de `js/vues.js`. Le premier lien occupe la grande vignette. Utilisez les identifiants de fiches qui ont une vidéo. Le site calcule la durée affichée et le nombre d’étapes à partir des fiches.
 - Les photos du phare et les couvertures ont été créées avec ImageGen. Chaque tutoriel a une photo différente dans `assets/photos/` au format WebP 704 × 396 px.
 - Pour ajouter une couverture, indiquez son nom sans extension dans le champ `photo` de la fiche dans `data/tutos.js`. Sans ce champ, le site utilise le nom de la rubrique. Le script de publication copie les fichiers référencés.
+- La scène d’entraide de l’accueil est une illustration générée avec ImageGen, enregistrée dans `assets/photos/entraide.webp` (900 × 600 px). Elle ne représente aucun lieu d’accueil identifié. Sa copie pour la publication est déclarée dans `scripts/preparer.cjs`.
 - Le bouton de lecture dépend de la présence d’une vidéo. Les autres cartes portent la mention « Fiche écrite ».
 - Les affiches vidéo d’origine en JPEG restent disponibles pour les copies hors connexion. Conservez-les avec les captures, les films et les sous-titres.
 
