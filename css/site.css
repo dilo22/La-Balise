@@ -690,3 +690,11 @@ a.commune:hover { border-color: var(--accent); background: var(--survol); }
   .pied ul { flex-direction: column; align-items: flex-start; }
 }
 html[data-contraste="fort"] .rade { display: none; }
+
+/* Le nouveau phare reste visible sur les thèmes clair et sombre. */
+.marque img {
+  background: #fff;
+  border-radius: 50%;
+  object-fit: contain;
+  flex: none;
+}
