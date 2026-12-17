@@ -30,12 +30,6 @@ var Vues = (function () {
     if (r) mots.push(r + (r > 1 ? " secondes" : " seconde"));
     return mots.join(" et ");
   }
-  // Format court pour les listes, avec la durée en toutes lettres à la lecture vocale.
-  function temps(s) {
-    var m = Math.floor(s / 60), r = s % 60;
-    var court = (m ? m + " min" : "") + (m && r ? " " : "") + (r ? r + " s" : "");
-    return '<span aria-hidden="true">' + court + '</span><span class="lecteur">' + duree(s) + '</span>';
-  }
   // Poids en mégaoctets, comme le téléphone l'affiche : « 4,7 Mo »
   function poids(octets) { return (octets / 1e6).toFixed(1).replace(".", ",") + " Mo"; }
   function a(nom) { return ("à " + nom).replace("à Le ", "au "); } // « à Toulon », « au Pradet »
@@ -89,18 +83,15 @@ var Vues = (function () {
       "faux-sms": "Reconnaître un faux SMS"
     };
     return Object.keys(titres).map(function (cle) {
-      var t = TUTOS[cle];
-      return '<li><a class="vedette" href="#' + cle + '">' + miniature(t, true) +
-        '<span class="legende"><strong>' + titres[cle] + '</strong>' +
-        '<span class="metadonnees">' + Icone("horloge") + 'Vidéo · ' + temps(t.video.duree) +
-        ' · ' + t.etapes.length + ' étapes</span></span>' + Icone("droite") + "</a></li>";
+      return '<li><a class="vedette" href="#' + cle + '">' + miniature(TUTOS[cle], true) +
+        '<strong>' + titres[cle] + '</strong>' + Icone("droite") + '</a></li>';
     }).join("");
   }
 
   // Même carte sur les pages de thème, dans la recherche et dans le catalogue.
   function question(cle) {
     var t = TUTOS[cle];
-    var format = t.video ? Icone("lire") + 'Vidéo · ' + temps(t.video.duree) : Icone("document") + 'Fiche écrite';
+    var format = t.video ? Icone("lire") + 'Vidéo · ' + duree(t.video.duree) : Icone("document") + 'Fiche écrite';
     return '<li><a class="question" href="#' + cle + '">' + miniature(t, false) +
       '<span class="texte"><strong>' + esc(t.titre) + "</strong>" +
       '<span class="detail">' + esc(t.resume) + '</span><span class="reperes"><span>' + format +
@@ -232,7 +223,7 @@ var Vues = (function () {
     return '<ul class="communes">' + Object.keys(COMMUNES).map(function (cle) {
       var nom = COMMUNES[cle].nom;
       return "<li>" + (cle === active ? '<span class="commune" aria-current="page">' + nom + "</span>"
-        : '<a class="commune" href="#' + cle + '">' + nom + Icone("droite") + "</a>") + "</li>";
+        : '<a class="commune" href="#' + cle + '">' + nom + "</a>") + "</li>";
     }).join("") + "</ul>";
   }
 

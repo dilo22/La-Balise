@@ -124,7 +124,7 @@
   }
 
   // Le menu ouvre le début de la page. Seul un retour retrouve le choix précédent.
-  function ouvrirDepuisMenu(e) {
+  document.querySelector(".entete").addEventListener("click", function (e) {
     var lien = e.target.closest("a");
     if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     depuisMenu = true;
@@ -133,9 +133,7 @@
       e.preventDefault();
       afficher(false);
     }
-  }
-  document.querySelector(".entete").addEventListener("click", ouvrirDepuisMenu);
-  document.querySelector(".pied .marque").addEventListener("click", ouvrirDepuisMenu);
+  });
 
   // « Ça a marché ? » : un mot d'encouragement ou une solution. Rien n'est gardé ni envoyé.
   var REPONSES = {
