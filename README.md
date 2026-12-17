@@ -5,6 +5,14 @@ Site statique (HTML, CSS, JavaScript, sans framework ni étape de construction),
 
 Sans compte, sans cookie, sans mesure d'audience, sans service extérieur.
 
+## Interface « Phare de nuit »
+
+Le bouton **Accessibilité** permet de passer du thème nuit au thème clair, de modifier la taille et l’espacement du texte, de choisir OpenDyslexic, de renforcer le contraste, de souligner les liens et de limiter les animations. **Réinitialiser** rétablit les préférences par défaut. Le contraste renforcé donne la priorité à la lisibilité en noir et blanc.
+
+La recherche de l’accueil couvre les tutoriels et les lieux. Celle du catalogue se limite aux tutoriels et peut se combiner avec les filtres de sujet et de vidéo. Les filtres restent en mémoire pendant la navigation. Le rechargement de la page les efface.
+
+Les photos d’illustration sont servies localement au format WebP. Les films, leurs sous-titres et les captures pédagogiques d’origine restent distincts.
+
 ## Structure
 
 ```
@@ -18,7 +26,7 @@ js/vues.js            Construction de chaque page à partir des données
 js/recherche.js       Recherche sur l'appareil (fautes, accents, synonymes)
 js/lecteur.js         Commandes de la vidéo et texte de la vidéo
 js/ecouter.js         « Écouter les étapes » (voix de l'appareil seulement)
-js/reglages.js        Réglages d'affichage
+js/reglages.js        Réglages d’accessibilité
 js/carte.js           Carte des communes (toujours doublée par une liste)
 js/icones.js          Pictos
 js/hors-ligne.js      Lecture sans Internet, vidéos gardées, installation
@@ -55,7 +63,7 @@ Un nouveau fichier JavaScript ou CSS doit être ajouté à `FILES` dans `sw.js`.
 
 ## Publier
 
-GitHub Actions (`.github/workflows/pages.yml`) lance les tests sur `develop` et `main`, puis, sur `main` seulement, `node scripts/preparer.cjs` et la publication. Le script ne publie que les fichiers déclarés, écrit la liste « Je veux… » directement dans la page publiée et donne au cache une version calculée à partir des fichiers.
+GitHub Actions (`.github/workflows/pages.yml`) lance les tests sur `develop` et `main`, puis, sur `main` seulement, `node scripts/preparer.cjs` et la publication. Le script ne publie que les fichiers déclarés, écrit les listes « À découvrir » et « Je veux… » directement dans la page publiée et donne au cache une version calculée à partir des fichiers.
 
 Avant la mise en service publique : voir les points à valider dans [docs/rapport-refonte.md](docs/rapport-refonte.md).
 

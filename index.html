@@ -7,13 +7,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <!-- Les sites officiels ouverts depuis La Balise ne savent pas d'où vient la personne. -->
   <meta name="referrer" content="no-referrer">
-  <title>Que voulez-vous faire ? · La Balise</title>
+  <title>Comment faire ? · La Balise</title>
   <meta name="description" content="La Balise vous montre comment faire vos démarches sur Internet, étape par étape : vidéos sous-titrées, fiches et lieux d'aide gratuits dans la métropole Toulon Provence Méditerranée.">
   <meta name="theme-color" content="#14145E">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icons/balise-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/photos/phare-mobile.webp" as="image" media="(max-width: 767px)">
+  <link rel="preload" href="assets/photos/phare.webp" as="image" media="(min-width: 768px)">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/reglages.js"></script>
 </head>
@@ -23,58 +25,57 @@
   <header class="entete">
     <div class="barre">
       <a class="marque" href="#accueil">
-        <img src="assets/icons/logo-96.png" width="48" height="48" alt="">
-        <span class="nom">La Balise<span class="lecteur">, accueil</span></span>
+        <img src="assets/icons/logo-96.png" width="56" height="56" alt="">
+        <span>La Balise<span class="lecteur">, accueil</span></span>
       </a>
+      <nav class="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#tutoriels">Les tutoriels</a></li>
+          <li><a href="#aide">Aide près de moi</a></li>
+        </ul>
+      </nav>
       <button class="bouton-affichage" id="ouvrir-reglages" type="button" aria-expanded="false" aria-controls="reglages" hidden>
-        <span class="aa" aria-hidden="true">Aa</span> Affichage
+        <span class="aa" aria-hidden="true">Aa</span> Accessibilité
       </button>
     </div>
-
-    <nav class="menu" aria-label="Menu principal">
-      <ul>
-        <li><a href="#accueil" data-icone="accueil">Accueil</a></li>
-        <li><a href="#tutoriels" data-icone="liste">Tutoriels</a></li>
-        <li><a href="#aide" data-icone="aide">Être aidé</a></li>
-      </ul>
-    </nav>
-
-    <!-- Visible dès qu'un réglage est actif, même quand le panneau est fermé -->
-    <div class="normal" id="affichage-normal" hidden>
-      <button id="bouton-normal" type="button">Revenir à l'affichage normal</button>
-    </div>
-
-    <section class="reglages" id="reglages" aria-labelledby="reglages-titre" hidden>
-      <h2 id="reglages-titre" tabindex="-1">Réglages d'affichage</h2>
-      <p>Touchez un choix. La page change tout de suite.</p>
-      <div class="groupes">
-        <fieldset>
-          <legend>Taille du texte</legend>
-          <label class="choix"><input type="radio" name="taille" value="100"><span>Normale</span></label>
-          <label class="choix"><input type="radio" name="taille" value="125"><span>Grande</span></label>
-          <label class="choix"><input type="radio" name="taille" value="150"><span>Très grande</span></label>
-          <label class="choix"><input type="radio" name="taille" value="200"><span>La plus grande</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Espace entre les lettres et les lignes</legend>
-          <label class="choix"><input type="radio" name="espacement" value="normal"><span>Normal</span></label>
-          <label class="choix"><input type="radio" name="espacement" value="large"><span>Plus d'espace</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Forme des lettres</legend>
-          <label class="choix"><input type="radio" name="police" value="normale"><span>Habituelle</span></label>
-          <label class="choix"><input type="radio" name="police" value="dys"><span>Adaptée à la dyslexie</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Contraste</legend>
-          <label class="choix"><input type="radio" name="contraste" value="normal"><span>Normal</span></label>
-          <label class="choix"><input type="radio" name="contraste" value="fort"><span>Renforcé : noir sur blanc</span></label>
-        </fieldset>
-      </div>
-      <p>Vos choix restent sur cet appareil. Ils ne sont envoyés nulle part.</p>
-      <button class="bouton secondaire" id="fermer-reglages" type="button">Fermer les réglages</button>
-    </section>
   </header>
+
+  <dialog class="reglages" id="reglages" aria-labelledby="reglages-titre" hidden>
+    <div class="ligne">
+      <h2 id="reglages-titre" tabindex="-1">Accessibilité</h2>
+      <button type="button" id="fermer-reglages" class="fermeture" data-icone="fermer" aria-label="Fermer les réglages"></button>
+    </div>
+    <p class="petit">Les réglages s’appliquent immédiatement et restent sur cet appareil.</p>
+    <fieldset>
+      <legend>Apparence</legend>
+      <div class="options">
+        <label><input type="radio" name="theme" value="nuit"><span data-icone="lune">Sombre</span></label>
+        <label><input type="radio" name="theme" value="clair"><span data-icone="soleil">Clair</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Taille du texte</legend>
+      <div class="options">
+        <label><input type="radio" name="taille" value="100"><span>100 %</span></label>
+        <label><input type="radio" name="taille" value="125"><span>125 %</span></label>
+        <label><input type="radio" name="taille" value="150"><span>150 %</span></label>
+        <label><input type="radio" name="taille" value="200"><span>200 %</span></label>
+      </div>
+    </fieldset>
+    <div class="interrupteurs">
+      <label>Renforcer le contraste<input type="checkbox" name="contraste" value="fort"></label>
+      <label>Espacer les lettres et les lignes<input type="checkbox" name="espacement" value="large"></label>
+      <label>Police adaptée à la dyslexie<input type="checkbox" name="police" value="dys"></label>
+      <label>Souligner les liens<input type="checkbox" name="liens" value="soulignes"></label>
+      <label>Réduire les animations<input type="checkbox" name="mouvement" value="reduit"></label>
+    </div>
+    <div class="actions">
+      <button id="bouton-normal" class="bouton secondaire" type="button">Réinitialiser</button>
+      <button id="terminer-reglages" class="bouton" type="button" data-icone="coche">Terminé</button>
+    </div>
+    <p id="etat-reglages" class="lecteur" role="status"></p>
+  </dialog>
 
   <p class="lecteur" id="annonce" role="status" aria-atomic="true"></p>
 
@@ -83,40 +84,49 @@
     <!-- Accueil : une question, une recherche, les besoins, l'aide humaine -->
     <section id="accueil" aria-labelledby="question">
       <div class="bande">
-        <h1 id="question" tabindex="-1">Que voulez-vous faire&nbsp;?</h1>
-        <p class="chapeau">La Balise vous montre comment faire vos démarches sur Internet, étape par étape. C'est gratuit et sans inscription.</p>
-
-        <!-- Recherche : tout se passe sur l'appareil, rien n'est envoyé (js/recherche.js) -->
+        <h1 id="question" tabindex="-1">Comment faire<span>&nbsp;?</span></h1>
+        <p class="chapeau">Des tutoriels gratuits, à votre rythme et sans inscription.</p>
         <form class="recherche" id="recherche" role="search">
-          <label for="mots">Cherchez avec vos mots</label>
+          <label class="lecteur" for="mots">Rechercher un tutoriel</label>
           <div class="champ">
-            <input id="mots" type="search" placeholder="Exemple : bus, CAF, médecin" aria-describedby="aide-recherche" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-            <button class="bouton" type="submit" data-icone="chercher">Chercher</button>
+            <div class="saisie" data-icone="chercher">
+              <input id="mots" type="search" placeholder="Rechercher un tutoriel" autocomplete="off" maxlength="120" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+            </div>
+            <button class="bouton chercher" type="submit" data-icone="fleche">Chercher</button>
           </div>
-          <p class="aide-champ" id="aide-recherche">Les fautes ne sont pas un problème.</p>
         </form>
       </div>
 
-      <section id="resultats" class="resultats" aria-label="Résultats de la recherche" tabindex="-1" hidden></section>
+      <div class="cadre">
+        <section id="resultats" class="resultats" aria-label="Résultats de la recherche" tabindex="-1" hidden></section>
+        <section class="decouvrir" aria-labelledby="titre-decouvrir">
+          <div class="ligne">
+            <h2 id="titre-decouvrir">À découvrir</h2>
+            <a class="tous" href="#tutoriels" data-icone="fleche">Tous les tutoriels</a>
+          </div>
+          <ul class="selection" id="selection"></ul>
+        </section>
 
-      <h2 class="je-veux" id="je-veux">Je veux…</h2>
-      <ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul><!-- Rempli à la publication (scripts/preparer.cjs), puis par js/main.js -->
+        <h2 id="je-veux">Je veux…</h2>
+        <ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul>
 
-      <section class="aide-humaine" aria-labelledby="aide-titre">
-        <h2 id="aide-titre">Vous préférez qu'une personne vous aide&nbsp;?</h2>
-        <p>Près de chez vous, des lieux vous accueillent gratuitement pour vos démarches.</p>
-        <a class="bouton blanc" href="#aide" data-icone="lieu">Trouver de l'aide près de chez moi</a>
-      </section>
+        <section class="aide-humaine" aria-labelledby="aide-titre">
+          <div>
+            <h2 id="aide-titre">Besoin d’aide en personne&nbsp;?</h2>
+            <p>Trouvez un lieu d’accueil gratuit dans les 12 communes de Toulon Provence Méditerranée.</p>
+          </div>
+          <a class="bouton blanc" href="#aide" data-icone="lieu">Aide près de moi</a>
+        </section>
 
-      <section class="comment" aria-labelledby="comment-titre">
-        <h2 id="comment-titre">Comment ça marche&nbsp;?</h2>
-        <ol>
-          <li>Choisissez ce que vous voulez faire.</li>
-          <li>Regardez la vidéo ou lisez les étapes, à votre rythme.</li>
-          <li>Faites-le vous-même. Si vous bloquez, une personne peut vous aider.</li>
-        </ol>
-        <p>Pas de compte, pas de cookie, pas de publicité.</p>
-      </section>
+        <section class="comment" aria-labelledby="comment-titre">
+          <h2 id="comment-titre">Comment ça marche&nbsp;?</h2>
+          <ol>
+            <li>Choisissez ce que vous voulez faire.</li>
+            <li>Regardez la vidéo ou lisez les étapes, à votre rythme.</li>
+            <li>Faites-le vous-même. Si vous bloquez, une personne peut vous aider.</li>
+          </ol>
+        </section>
+      </div>
     </section>
 
     <!-- Toutes les autres pages, construites par js/vues.js -->
@@ -232,7 +242,7 @@
     <section class="carte">
       <h2>Ce qui est prévu pour vous aider</h2>
       <ul>
-        <li>Des réglages d'affichage&nbsp;: texte plus grand, plus d'espace, lettres adaptées à la dyslexie, contraste renforcé.</li>
+        <li>Le bouton «&nbsp;Accessibilité&nbsp;» permet de changer la taille du texte, la police, le contraste et le thème de la page.</li>
         <li>Des vidéos sous-titrées, avec le texte de la vidéo à lire.</li>
         <li>Toutes les étapes écrites, une consigne à la fois.</li>
         <li>Tout se fait aussi au clavier.</li>
@@ -249,7 +259,7 @@
     </section>
     <section class="carte">
       <h2>Vous avez un problème&nbsp;?</h2>
-      <p>Si vous ne pouvez pas utiliser une partie de La Balise, demandez de l'aide dans une France Services&nbsp;: la liste est dans «&nbsp;Être aidé&nbsp;».</p>
+      <p>Si vous ne pouvez pas utiliser une partie de La Balise, demandez de l'aide dans une France Services&nbsp;: la liste est dans «&nbsp;Aide près de moi&nbsp;».</p>
       <p>Un moyen de contacter l'équipe sera indiqué ici avant la mise en service publique.</p>
       <p>Si vous n'obtenez pas de réponse, vous pouvez saisir le Défenseur des droits&nbsp;: <a href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener noreferrer">defenseurdesdroits.fr<span class="lecteur"> (site externe, nouvel onglet)</span></a>, ou par courrier gratuit, sans timbre&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
     </section>

@@ -7,7 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFFFF",
+  "background_color": "#14145E",
   "theme_color": "#14145E",
   "icons": [
     {"src":"assets/icons/balise-192.png","sizes":"192x192","type":"image/png"},

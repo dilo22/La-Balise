@@ -56,6 +56,7 @@ test('Le dossier publié contient tout ce que les pages demandent, et rien d’a
     for (const [, f] of read('css/site.css').toString().matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(publie(f), f);
     for (const f of FILES) assert.ok(publie(f), f);
     for (const [cle, t] of Object.entries(TUTOS)) {
+      assert.ok(publie('assets/photos/' + (t.photo || t.rubrique) + '.webp'), cle);
       if (!t.video) continue;
       for (const f of [t.video.mp4, t.video.webm, t.video.affiche]) assert.ok(publie(f), f);
       t.captures.forEach((_, n) => assert.ok(publie('assets/captures/' + cle + '-' + (n + 1) + '.jpg')));
@@ -63,6 +64,7 @@ test('Le dossier publié contient tout ce que les pages demandent, et rien d’a
     for (const prive of ['tests', 'scripts', 'docs', 'README.md', 'CLAUDE.md', '.github']) assert.ok(!publie(prive), prive);
     // La liste « Je veux… » est déjà dans la page publiée : rien ne saute à l'affichage.
     const accueil = fs.readFileSync(path.join(sortie, 'index.html'), 'utf8');
+    assert.equal((accueil.match(/class="vedette"/g) || []).length, 3);
     assert.equal((accueil.match(/class="besoin"/g) || []).length, Object.keys(vm.runInContext('RUBRIQUES', worker)).length);
     const sw = fs.readFileSync(path.join(sortie, 'sw.js'), 'utf8');
     assert.doesNotMatch(sw, /'site-dev'/);
@@ -107,6 +109,21 @@ test('Une version complète s’active ; une version incomplète ne remplace rie
   refuse = false;
   await installer();
   assert.deepEqual(actions, ['prêt', 'activer']);
+});
+
+test('Hors connexion, la recharge directe d’une fiche sert la page en cache', async () => {
+  const events = {};
+  lancer({
+    URL,
+    self: { registration: { scope }, addEventListener(name, fn) { events[name] = fn; } },
+    caches: { open: async () => ({ match: async url => url === scope + 'index.html' && 'page' }) },
+    fetch: async () => { throw new Error('hors connexion'); }
+  });
+  for (const cible of ['#horaires-mistral', 'index.html#aide-toulon', '?v=1#tutoriels']) {
+    let reponse;
+    events.fetch({ request: new Request(scope + cible), respondWith(p) { reponse = p; } });
+    assert.equal(await reponse, 'page', cible);
+  }
 });
 
 test('La police pour la dyslexie est gardée après son premier chargement', async () => {

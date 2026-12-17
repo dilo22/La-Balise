@@ -56,8 +56,39 @@ test('Chaque tutoriel est rangé dans un seul besoin, et chaque besoin mène que
   assert.match(Vues.besoins(), /class="besoin"/);
 });
 
+test('La sélection renvoie à des vidéos, le catalogue comprend toutes les fiches une seule fois', () => {
+  const selection = [...Vues.selection().matchAll(/href="#([^"]+)"/g)];
+  assert.equal(selection.length, 3);
+  for (const [, id] of selection) assert.ok(TUTOS[id].video, id);
+  const ordre = Vues.ordreCatalogue();
+  assert.equal(ordre.length, Object.keys(TUTOS).length);
+  assert.deepEqual(new Set(ordre), new Set(Object.keys(TUTOS)));
+  const couvertures = new Set();
+  for (const id of ordre) {
+    const carte = Vues.question(id);
+    assert.equal(carte.includes('class="lecture"'), Boolean(TUTOS[id].video));
+    assert.equal(carte.includes('Fiche écrite'), !TUTOS[id].video);
+    assert.doesNotMatch(carte, /undefined/);
+    const images = [...carte.matchAll(/<img src="(assets\/photos\/[\w-]+\.webp)"/g)];
+    assert.equal(images.length, 1, id);
+    const fichier = images[0][1];
+    assert.ok(fs.statSync(path.join(root, fichier)).size, fichier);
+    couvertures.add(fichier);
+    for (const [, cible] of rendu[id].matchAll(/data-cible="([^"]+)"/g)) assert.ok(rendu[id].includes('id="' + cible + '"'));
+  }
+  assert.equal(couvertures.size, ordre.length, 'Chaque tutoriel a sa propre couverture');
+});
+
+test('Les filtres du catalogue limitent la recherche aux fiches', () => {
+  for (const mot of ['bus', 'CAF', 'doctolibe', 'toulon', 'aide']) {
+    const resultats = Recherche.trouver(mot, true);
+    for (const fiche of resultats) assert.ok(TUTOS[fiche.cle], fiche.cle);
+  }
+  assert.equal(Recherche.trouver('doctolibe', true)[0].cle, 'rdv-doctolib');
+});
+
 test('Tous les liens internes mènent à une page', () => {
-  const sources = [html].concat(Object.values(rendu), Vues.besoins(), Vues.introuvable());
+  const sources = [html].concat(Object.values(rendu), Vues.selection(), Vues.besoins(), Vues.introuvable());
   for (const source of sources) {
     for (const [, cle] of source.matchAll(/href="#([^"]+)"/g)) {
       if (cle === 'accueil' || cle === 'contenu') continue;

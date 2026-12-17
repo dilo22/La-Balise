@@ -99,11 +99,12 @@ var Recherche = (function () {
   });
 
   // ---------- Chercher ----------
-  function chercher(texte) {
+  function chercher(texte, catalogue) {
     var tapes = sansDoublons(decouper(texte));
     if (!tapes.length) return [];
     var trouves = [];
     FICHES.forEach(function (f) {
+      if (catalogue && !TUTOS[f.cle]) return;
       var score = 0, touches = 0, villeTrouvee = !f.nom;
       tapes.forEach(function (tape) {
         var meilleur = 0;
@@ -128,7 +129,7 @@ var Recherche = (function () {
     var meilleur = Math.max.apply(null, trouves.map(function (t) { return t.score; }).concat(0));
     if (meilleur >= 3) trouves = trouves.filter(function (t) { return t.score >= 1.5; });
     trouves.sort(function (a, b) { return b.touches - a.touches || b.score - a.score; });
-    return trouves.slice(0, 8).map(function (t) { return t.fiche; });
+    return trouves.slice(0, catalogue ? trouves.length : 8).map(function (t) { return t.fiche; });
   }
 
   return { trouver: chercher, normaliser: normaliser, typo: typo };
@@ -181,6 +182,10 @@ var Recherche = (function () {
       zone.appendChild(element("h2", "titre-groupe", phrase));
       var liste = element("ul", "questions");
       fiches.forEach(function (f) {
+        if (TUTOS[f.cle]) {
+          liste.insertAdjacentHTML("beforeend", Vues.question(f.cle));
+          return;
+        }
         var li = document.createElement("li");
         var a = element("a", "question");
         a.href = "#" + f.cle;
@@ -231,7 +236,16 @@ var Recherche = (function () {
     clearTimeout(attente);
     clearTimeout(attenteAnnonce);
     var phrase = afficher(champ.value);
-    if (!phrase) { champ.focus(); return; }
+    if (!phrase) {
+      annonce.textContent = "Écrivez au moins deux lettres.";
+      champ.focus();
+      if (champ.reportValidity) {
+        champ.setCustomValidity(annonce.textContent);
+        champ.reportValidity();
+        champ.setCustomValidity("");
+      }
+      return;
+    }
     if (annonce) annonce.textContent = "";
     zone.setAttribute("aria-label", phrase);
     champ.blur();

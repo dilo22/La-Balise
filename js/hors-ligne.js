@@ -55,7 +55,11 @@
     const webm = sources.find(s => s.type === 'video/webm' && video.canPlayType(s.type));
     const source = !mp4 && webm ? webm : sources[0];
     const images = Array.from(page.querySelectorAll('.capture img')).map(img => img.src);
-    return [source.src, video.querySelector('track').src, video.poster].concat(images).filter(Boolean);
+    // Garder l'affiche d'origine avec le film, y compris pour les copies déjà présentes.
+    // La couverture de la fiche est une photo d’interface, gérée séparément par sw.js.
+    const cle = page.querySelector('[data-garder]').getAttribute('data-garder');
+    const affiche = new URL(TUTOS[cle].video.affiche, document.baseURI).href;
+    return [source.src, video.querySelector('track').src, affiche].concat(images).filter(Boolean);
   }
 
   // Un fichier complet est indispensable pour regarder sans Internet : tout ou rien.
@@ -84,6 +88,7 @@
       const presents = new Set((await cache.keys()).map(req => req.url));
       const garde = urls.every(url => presents.has(url));
       const video = page.querySelector('.lecteur-video video');
+      if (garde && !navigator.onLine) video.poster = urls[2];
       // Lire la copie enregistrée, sans essayer Internet d'abord.
       if (garde && !video.currentSrc && !video.hasAttribute('src')) video.src = urls[0];
       let bouton = zone.querySelector('button');

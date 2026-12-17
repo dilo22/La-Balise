@@ -4,6 +4,10 @@
 var Icone = (function () {
   "use strict";
   var D = {
+    fleche: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+    fermer: '<path d="m5 5 14 14M5 19 19 5"/>',
+    lune: '<path d="M20 14a8.5 8.5 0 0 1-10-10A8.6 8.6 0 1 0 20 14Z"/>',
+    soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
     accueil: '<path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/>',
     liste: '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/>',
     aide: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 13.5c2.6.3 4.5 2.8 4.5 6.5"/>',

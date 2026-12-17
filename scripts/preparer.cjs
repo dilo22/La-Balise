@@ -16,11 +16,18 @@ contexte.importScripts = file => vm.runInContext(lire(file), contexte);
 const files = vm.runInContext(sw + '\nFILES', contexte);
 const TUTOS = vm.runInContext('TUTOS', contexte);
 
-// Chargés seulement quand on en a besoin : police pour la dyslexie, icônes d'installation.
+// Photos, police adaptée et icônes d'installation chargées à la demande.
 const A_LA_DEMANDE = [
+  'assets/photos/phare.webp', 'assets/photos/phare-mobile.webp',
   'assets/fonts/opendyslexic-400.woff2', 'assets/fonts/opendyslexic-700.woff2',
   'assets/icons/balise-180.png', 'assets/icons/balise-192.png', 'assets/icons/balise-512.png'
 ];
+
+const couvertures = new Set(Object.values(TUTOS).map(t => t.photo || t.rubrique));
+for (const nom of couvertures) {
+  if (!/^[a-z0-9-]+$/.test(nom)) throw new Error('Nom de couverture invalide');
+  A_LA_DEMANDE.push('assets/photos/' + nom + '.webp');
+}
 
 if (fs.existsSync(out) && fs.readdirSync(out).length) {
   throw new Error('Le dossier dist doit être vide avant la préparation.');
@@ -33,6 +40,9 @@ function avecBesoins(html) {
   for (const f of ['data/tutos.js', 'js/icones.js', 'js/vues.js']) vm.runInContext(lire(f), page);
   const vide = '<ul class="besoins" id="besoins" aria-labelledby="je-veux"></ul>';
   if (html.split(vide).length !== 2) throw new Error('Liste « Je veux… » introuvable dans index.html');
+  const selection = '<ul class="selection" id="selection"></ul>';
+  if (!html.includes(selection)) throw new Error('Section À découvrir introuvable');
+  html = html.replace(selection, selection.replace('></ul>', '>' + vm.runInContext('Vues.selection()', page) + '</ul>'));
   return html.replace(vide, vide.replace('></ul>', '>' + vm.runInContext('Vues.besoins()', page) + '</ul>'));
 }
 
@@ -56,7 +66,7 @@ for (const file of files) {
   hash.update(file).update(data);
   bytes += data.length;
 }
-A_LA_DEMANDE.forEach(copier);
+for (const file of A_LA_DEMANDE) hash.update(file).update(copier(file));
 
 // Vidéos, affiches et captures : téléchargées seulement quand on les regarde ou qu'on les garde.
 let medias = 0;

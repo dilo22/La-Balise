@@ -70,12 +70,32 @@ var Vues = (function () {
     }).join("");
   }
 
+  function miniature(t, vedette) {
+    return '<span class="miniature"><img src="assets/photos/' + esc(t.photo || t.rubrique) + '.webp" alt="" ' +
+      'width="704" height="396" decoding="async"' + (vedette ? "" : ' loading="lazy"') + '>' +
+      (t.video ? '<span class="lecture">' + Icone("lire") + '</span>' : '') + '</span>';
+  }
+
+  function selection() {
+    var titres = {
+      "horaires-mistral": "Voir les horaires de bus",
+      "scanner-document": "Scanner un document",
+      "faux-sms": "Reconnaître un faux SMS"
+    };
+    return Object.keys(titres).map(function (cle) {
+      return '<li><a class="vedette" href="#' + cle + '">' + miniature(TUTOS[cle], true) +
+        '<strong>' + titres[cle] + '</strong>' + Icone("droite") + '</a></li>';
+    }).join("");
+  }
+
+  // Même carte sur les pages de thème, dans la recherche et dans le catalogue.
   function question(cle) {
     var t = TUTOS[cle];
-    var reperes = (t.video ? "<span>" + Icone("lire") + "Avec vidéo</span>" : "") + "<span>" + t.etapes.length + " étapes</span>";
-    return '<li><a class="question" href="#' + cle + '"><span class="texte"><strong>' + esc(t.titre) + "</strong>" +
-      '<span class="detail">' + esc(t.resume) + '</span><span class="reperes">' + reperes + "</span></span>" +
-      Icone("droite") + "</a></li>";
+    var format = t.video ? Icone("lire") + 'Vidéo · ' + duree(t.video.duree) : Icone("document") + 'Fiche écrite';
+    return '<li><a class="question" href="#' + cle + '">' + miniature(t, false) +
+      '<span class="texte"><strong>' + esc(t.titre) + "</strong>" +
+      '<span class="detail">' + esc(t.resume) + '</span><span class="reperes"><span>' + format +
+      '</span><span>' + t.etapes.length + ' étapes</span></span></span>' + Icone("droite") + "</a></li>";
   }
 
   function htmlRubrique(cle) {
@@ -87,17 +107,37 @@ var Vues = (function () {
       bloque() + bas([["accueil", "Revenir à l'accueil", "accueil"]]);
   }
 
+  function catalogue(cles) {
+    return '<ul class="questions catalogue">' + cles.map(question).join("") + '</ul>';
+  }
+
+  // Une fiche de chaque sujet avant de revenir au deuxième guide d'un même sujet.
+  function ordreCatalogue() {
+    var premier = [], suite = [];
+    Object.keys(RUBRIQUES).forEach(function (cle) {
+      var ids = RUBRIQUES[cle].tutos;
+      premier.push(ids[0]);
+      suite = suite.concat(ids.slice(1));
+    });
+    return premier.concat(suite);
+  }
+
   function htmlTutoriels() {
-    var cles = Object.keys(TUTOS);
-    var filmes = cles.filter(function (c) { return TUTOS[c].video; }).length;
+    var cles = ordreCatalogue();
     return retour("accueil", "Accueil") + '<h1 tabindex="-1">Tous les tutoriels</h1>' +
-      '<p class="consigne">' + cles.length + " tutoriels, rangés par besoin. " + filmes + " ont une vidéo.</p>" +
+      '<p class="consigne">Choisissez un sujet ou écrivez ce que vous voulez faire.</p>' +
+      '<form id="filtres" class="filtres" role="search">' +
+      '<label class="lecteur" for="filtre-mots">Rechercher un tutoriel</label>' +
+      '<div class="saisie" data-icone="chercher"><input type="search" id="filtre-mots" placeholder="Rechercher un tutoriel" maxlength="120" autocomplete="off" spellcheck="false"></div>' +
+      '<label class="lecteur" for="filtre-theme">Sujet</label>' +
+      '<select id="filtre-theme"><option value="">Tous les sujets</option>' +
       Object.keys(RUBRIQUES).map(function (cle) {
-        var r = RUBRIQUES[cle];
-        return '<section class="groupe" aria-labelledby="g-' + cle + '"><h2 id="g-' + cle + '" class="titre-groupe">' +
-          '<span class="bulle">' + Icone(r.icone) + "</span>" + esc(r.titre) + "</h2>" +
-          '<ul class="questions">' + r.tutos.map(question).join("") + "</ul></section>";
-      }).join("") + bloque();
+        return '<option value="' + cle + '">' + esc(RUBRIQUES[cle].titre) + '</option>';
+      }).join("") + '</select>' +
+      '<label class="avec-video"><input type="checkbox" id="filtre-video">Avec vidéo</label>' +
+      '<button type="reset" class="simple">Tout effacer</button></form>' +
+      '<p id="compteur" role="status">' + cles.length + ' tutoriels</p>' +
+      '<div id="liste-tutos" tabindex="-1">' + catalogue(cles) + '</div>' + bloque();
   }
 
   // ---------- Un tutoriel ----------
@@ -119,16 +159,19 @@ var Vues = (function () {
     var seul = r.tutos.length === 1;
     var haut = origine === "recherche" ? retour("accueil", "Ma recherche")
       : origine === "tutoriels" ? retour("tutoriels", "Tous les tutoriels")
-      : seul ? retour("accueil", "Accueil") : retour(t.rubrique, esc(r.titre));
+      : seul || origine === "accueil" ? retour("accueil", "Accueil") : retour(t.rubrique, esc(r.titre));
     var reperes = (t.video ? "<li>" + Icone("lire") + "Vidéo de " + duree(t.video.duree) + "</li>" : "") +
-      "<li>" + Icone("liste") + t.etapes.length + " étapes</li>" +
-      "<li>" + Icone("valide") + "Vérifié le " + esc(t.relu) + "</li>";
+      "<li>" + Icone("liste") + t.etapes.length + " étapes</li>";
     var o = t.officiel;
 
     return haut + '<p class="surtitre">' + esc(r.titre) + "</p>" +
       '<h1 tabindex="-1">' + esc(t.titre) + "</h1>" +
       '<p class="objectif">' + esc(t.resume) + "</p>" +
-      '<ul class="reperes-fiche">' + reperes + "</ul>" +
+      '<div class="entree-fiche"><ul class="reperes-fiche">' + reperes + "</ul>" +
+      '<div class="raccourcis">' +
+      '<button type="button" class="simple" data-cible="titre-etapes">' + Icone("liste") + 'Lire les étapes</button>' +
+      '<button type="button" class="simple" data-cible="titre-officiel">' + Icone("externe") + esc(o.titre || "Le site officiel") + '</button>' +
+      '<a href="#aide">' + Icone("aide") + 'J’ai besoin d’aide</a></div></div>' +
 
       // Sur téléphone, tout se suit. Sur grand écran : vidéo, site officiel et étapes à gauche, le reste à droite.
       '<div class="colonnes"><div class="principal">' +
@@ -139,11 +182,11 @@ var Vues = (function () {
 
       // Juste avant les étapes : l'étape 1 y renvoie (« dans « Le site officiel » »).
       // Ce titre est cité dans les étapes et montré dans les vidéos : ne pas le changer.
-      '<section class="carte officiel" aria-labelledby="titre-officiel"><h2 id="titre-officiel">' + esc(o.titre || "Le site officiel") + "</h2>" +
+      '<section class="carte officiel" aria-labelledby="titre-officiel"><h2 id="titre-officiel" tabindex="-1">' + esc(o.titre || "Le site officiel") + "</h2>" +
       boutonExterne(o) + (o.autre ? boutonExterne(o.autre) : "") + sortie() +
       '<p class="relu">Informations relues ' + esc(t.source || "sur ce site") + " le " + esc(t.relu) + ".</p></section>" +
 
-      '<section class="carte etapes" aria-labelledby="titre-etapes"><h2 id="titre-etapes">Les étapes</h2>' +
+      '<section class="carte etapes" aria-labelledby="titre-etapes"><h2 id="titre-etapes" tabindex="-1">Les étapes</h2>' +
       '<div class="ecouter" hidden></div>' + etapes(cle, t) + "</section>" +
       '</div><div class="cote">' +
 
@@ -188,15 +231,14 @@ var Vues = (function () {
     return retour("accueil", "Accueil") +
       '<h1 tabindex="-1">Trouver de l\'aide près de chez moi</h1>' +
       '<p class="consigne">Être bloqué, ça arrive à tout le monde. Près de chez vous, des personnes vous aident gratuitement.</p>' +
-      '<section aria-labelledby="titre-communes"><h2 id="titre-communes">Choisissez votre commune</h2>' + communes() + "</section>" +
+      '<div class="colonnes territoire"><section aria-labelledby="titre-communes"><h2 id="titre-communes">Choisissez votre commune</h2>' + communes() + "</section>" +
+      '<section aria-labelledby="titre-carte"><h2 id="titre-carte">Sur la carte</h2>' + Carte.metropole() + "</section></div>" +
       '<section aria-labelledby="titre-qui"><h2 id="titre-qui">Qui peut vous aider&nbsp;?</h2><ul class="types">' +
       ["france-services", "ccas", "mairie"].map(function (type) {
         return '<li class="carte"><h3>' + esc(TYPES_LIEUX[type].nom) + "</h3><p>" + esc(TYPES_LIEUX[type].texte) + "</p></li>";
       }).join("") + "</ul></section>" +
       '<section class="carte" aria-labelledby="titre-escales"><h2 id="titre-escales">Les Escales, des ateliers gratuits</h2>' +
       "<p>Les Escales sont des ateliers en petit groupe pour apprendre à utiliser son téléphone ou son ordinateur, sans jugement. Les dates et les lieux seront annoncés ici.</p></section>" +
-      '<section aria-labelledby="titre-carte"><h2 id="titre-carte">Ou touchez votre commune sur la carte</h2>' +
-      '<p class="petit">La carte donne les mêmes informations que la liste ci-dessus.</p>' + Carte.metropole() + "</section>" +
       '<section class="carte" aria-labelledby="titre-ailleurs"><h2 id="titre-ailleurs">Vous habitez hors de la métropole&nbsp;?</h2>' +
       "<p>Il existe des France Services partout en France.</p>" +
       lienExterne("Chercher une France Services", "france-services.gouv.fr", "https://www.france-services.gouv.fr") + sortie() + "</section>" +
@@ -215,8 +257,8 @@ var Vues = (function () {
       "<dt>Horaires</dt><dd>" + (l.horaires ? liste(l.horaires) : "Appelez pour les connaître.") + "</dd></dl>" +
       '<a class="bouton appel" href="tel:' + l.tel.replace(/ /g, "") + '">' + Icone("telephone") +
       '<span>Appeler le <span class="tel">' + tel + '</span><span class="lecteur">, ' + esc(l.nom) + "</span></span></a>" +
-      '<p class="liens-lieu">' + lienExterne("Voir l'adresse sur un plan" + '<span class="lecteur"> : ' + esc(l.nom) + "</span>", "openstreetmap.org",
-        "https://www.openstreetmap.org/?mlat=" + l.position[0] + "&mlon=" + l.position[1] + "#map=17/" + l.position[0] + "/" + l.position[1]) +
+      '<p class="liens-lieu">' + lienExterne("Voir l’itinéraire" + '<span class="lecteur"> : ' + esc(l.nom) + "</span>", "openstreetmap.org",
+        "https://www.openstreetmap.org/directions?to=" + l.position[0] + "%2C" + l.position[1]) +
       (l.site ? lienExterne("Ouvrir le site de la ville", l.site.replace(/^https:..(www\.)?/, ""), l.site) : "") + "</p>" +
       "</article>";
   }
@@ -279,5 +321,6 @@ var Vues = (function () {
     return "";
   }
 
-  return { contenu: contenu, besoins: besoins, introuvable: introuvable, duree: duree, poids: poids };
+  return { selection: selection, question: question, ordreCatalogue: ordreCatalogue, catalogue: catalogue,
+    contenu: contenu, besoins: besoins, introuvable: introuvable, duree: duree, poids: poids };
 })();

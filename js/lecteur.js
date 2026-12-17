@@ -12,8 +12,8 @@ var Lecteur = (function () {
   } catch (e) { /* navigation sans stockage : vitesse normale */ }
 
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-  function bouton(action, icone, texte, classe) {
-    return '<button type="button" class="commande' + (classe ? " " + classe : "") + '" data-action="' + action + '">' +
+  function bouton(action, icone, texte) {
+    return '<button type="button" class="commande" data-action="' + action + '">' +
       Icone(icone) + "<span>" + texte + "</span></button>";
   }
 
@@ -21,13 +21,13 @@ var Lecteur = (function () {
     var f = t.video;
     return '<section class="carte video" aria-labelledby="titre-video"><h2 id="titre-video">La vidéo</h2>' +
       '<div class="lecteur-video">' +
-      '<video class="video" controls playsinline preload="none" poster="' + esc(f.affiche) + '" aria-label="Vidéo : ' + esc(t.titre) + '">' +
+      '<div class="ecran"><video class="video" playsinline preload="none" poster="assets/photos/' + esc(t.photo || t.rubrique) + '.webp" aria-label="Vidéo : ' + esc(t.titre) + '">' +
       '<source src="' + esc(f.mp4) + '" type="video/mp4">' +
       (f.webm ? '<source src="' + esc(f.webm) + '" type="video/webm">' : "") +
       '<track kind="captions" srclang="fr" label="Français" src="' + esc(f.soustitres) + '" default>' +
       "<p>Votre navigateur ne peut pas lire cette vidéo. Les étapes écrites, plus bas, disent la même chose.</p></video>" +
+      '<button type="button" data-action="lire" class="demarrer"><span>' + Icone("lire") + "Lire la vidéo</span></button></div>" +
       '<div class="commandes" role="group" aria-label="Commandes de la vidéo">' +
-      bouton("lire", "lire", "Lire la vidéo", "principale") +
       bouton("reculer", "reculer", "Reculer de 10 secondes") +
       bouton("sous-titres", "soustitres", "Masquer les sous-titres") +
       bouton("son", "son", "Couper le son") +
@@ -67,6 +67,14 @@ var Lecteur = (function () {
       var action = b.getAttribute("data-action");
       if (action === "lire") {
         if (!video.paused && !video.ended) { video.pause(); return; }
+        // Le même bouton passe sous le film pour ne pas masquer les sous-titres.
+        if (!video.controls) {
+          video.controls = true;
+          b.className = "commande principale";
+          var commandes = zone.querySelector(".commandes");
+          commandes.insertBefore(b, commandes.firstChild);
+          b.focus({ preventScroll: true });
+        }
         regler(video);
         var lecture = video.play();
         if (lecture && lecture.catch) lecture.catch(function (ex) { if (ex.name !== "AbortError") erreur(zone); });

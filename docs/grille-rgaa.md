@@ -4,6 +4,10 @@
 
 Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5 est en cours de rédaction). Les intitulés ci-dessous sont abrégés : seul le texte officiel sur accessibilite.numerique.gouv.fr fait foi.
 
+## Contrôles de l’interface « Phare de nuit »
+
+Dans Chrome, axe-core a contrôlé 24 affichages à 360 et 1 280 px, dont la fenêtre Accessibilité, la recherche et le thème clair. Aucun défaut signalé sur cet échantillon. Des simulations ont aussi couvert le retour au clavier, les filtres, la lecture et le rechargement hors connexion. Il reste à examiner le site avec des lecteurs d’écran et sur de vrais téléphones avec les publics concernés.
+
 ## Ce qui a été contrôlé
 
 - Échantillon : accueil, une rubrique (« Prendre le bus »), deux fiches avec vidéo (« Comment consulter les horaires ? », « Comment reconnaître un faux SMS bancaire ? »), une fiche rubrique santé, la liste des tutoriels, « Être aidé », une commune (Toulon), les quatre pages d'information, la page introuvable. Les autres fiches sont construites avec le même code et testées automatiquement.
@@ -24,8 +28,8 @@ Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5
 | --- | --- |
 | Validé (contrôle interne) | 59 |
 | Non conforme | 2 |
-| NA | 31 |
-| À vérifier | 14 |
+| NA | 29 |
+| À vérifier | 16 |
 | **Total** | **106** |
 
 ## 1. Images
@@ -95,7 +99,7 @@ Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5
 | 7.1 | Script compatible avec les technologies d'assistance | À vérifier | `aria-expanded`, `aria-pressed`, `aria-current` en place ; restitution réelle non testée. |
 | 7.2 | Alternative au script pertinente | NA | Le site a besoin de JavaScript ; sans lui, un message explique quoi faire. Pas d'alternative proposée. |
 | 7.3 | Script contrôlable au clavier et au pointeur | Validé (contrôle interne) | Tous les boutons sont natifs. Seul le déplacement de la carte est au pointeur (voir 4.12). |
-| 7.4 | Changement de contexte annoncé | Validé (contrôle interne) | Les réglages d'affichage s'appliquent tout de suite, ce qui est écrit au-dessus (« La page change tout de suite »). Les liens vers d'autres sites annoncent le nouvel onglet avant le clic. |
+| 7.4 | Changement de contexte annoncé | Validé (contrôle interne) | Les réglages d'affichage s'appliquent tout de suite, ce qui est écrit au-dessus (« Les réglages s’appliquent immédiatement »). Les liens vers d'autres sites annoncent le nouvel onglet avant le clic. |
 | 7.5 | Messages de statut restitués | À vérifier | Zones `role="status"` (résultats de recherche, état de la vidéo, réseau, effacement). Restitution non testée avec un lecteur d'écran. |
 
 ## 8. Éléments obligatoires
@@ -145,17 +149,17 @@ Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5
 
 | Critère | Intitulé abrégé | Statut | Remarque |
 | --- | --- | --- | --- |
-| 11.1 | Champ avec étiquette | Validé (contrôle interne) | Recherche : « Cherchez avec vos mots ». Réglages : boutons radio avec texte. |
+| 11.1 | Champ avec étiquette | Validé (contrôle interne) | Les recherches portent le libellé « Rechercher un tutoriel ». Les réglages comportent des libellés associés aux boutons radio et aux cases à cocher. |
 | 11.2 | Étiquette pertinente | Validé (contrôle interne) | |
-| 11.3 | Étiquettes cohérentes | Validé (contrôle interne) | Un seul champ de recherche. |
+| 11.3 | Étiquettes cohérentes | Validé (contrôle interne) | Le libellé est identique sur l’accueil et dans le catalogue. |
 | 11.4 | Étiquette accolée au champ | Validé (contrôle interne) | |
 | 11.5 | Champs de même nature regroupés | Validé (contrôle interne) | Réglages en `fieldset`. |
 | 11.6 | Regroupement avec légende | Validé (contrôle interne) | `legend` pour chaque réglage. |
-| 11.7 | Légende pertinente | Validé (contrôle interne) | « Taille du texte », « Contraste »… |
-| 11.8 | Listes de choix regroupées | NA | Aucune liste déroulante. |
+| 11.7 | Légende pertinente | Validé (contrôle interne) | « Taille du texte » et « Apparence ». |
+| 11.8 | Listes de choix regroupées | NA | Un seul groupe homogène de sujets dans le filtre du catalogue. |
 | 11.9 | Intitulé de bouton pertinent | Validé (contrôle interne) | « Chercher », « Fermer les réglages ». |
-| 11.10 | Contrôle de saisie | NA | Aucun champ obligatoire, aucun format imposé. |
-| 11.11 | Aide à la correction des erreurs | NA | Pas de contrôle de saisie. En l'absence de résultat, la recherche propose d'autres mots et une aide humaine. |
+| 11.10 | Contrôle de saisie | À vérifier | Le bouton Chercher de l’accueil demande au moins deux lettres. |
+| 11.11 | Aide à la correction des erreurs | À vérifier | Une recherche trop courte est signalée. Si aucun résultat ne correspond, des exemples et une aide humaine sont proposés. |
 | 11.12 | Données modifiables ou récupérables | NA | Aucun formulaire n'envoie de données. |
 | 11.13 | Finalité du champ (remplissage automatique) | NA | Aucun champ sur la personne. |
 
@@ -170,8 +174,8 @@ Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5
 | 12.5 | Moteur de recherche atteignable de la même façon | À vérifier | La recherche est sur l'accueil, atteint par « Accueil » dans le menu de chaque page. À qualifier par l'auditeur. |
 | 12.6 | Zones de regroupement atteignables ou évitables | Validé (contrôle interne) | Repères `header`, `nav`, `main`, `footer` et lien d'évitement. |
 | 12.7 | Lien d'évitement | Validé (contrôle interne) | « Aller au contenu », premier arrêt au clavier (testé). |
-| 12.8 | Ordre de tabulation cohérent | Validé (contrôle interne) | Aucun `tabindex` positif ; ordre du code = ordre visuel. |
-| 12.9 | Pas de piège au clavier | Validé (contrôle interne) | Le panneau d'affichage se ferme avec Échap et rend le focus au bouton (testé). |
+| 12.8 | Ordre de tabulation cohérent | Validé (contrôle interne) | Aucun `tabindex` positif. Sur mobile, la navigation précède le bouton Accessibilité au clavier, à vérifier en situation réelle. |
+| 12.9 | Pas de piège au clavier | Validé (contrôle interne) | Le panneau Accessibilité se ferme avec Échap et rend le focus au bouton (testé). |
 | 12.10 | Raccourcis à une touche contrôlables | NA | Aucun raccourci clavier. |
 | 12.11 | Contenus additionnels atteignables au clavier | Validé (contrôle interne) | Réglages, « Lire le texte de la vidéo », « Changer de commune » : boutons et `details` natifs. |
 
@@ -183,7 +187,7 @@ Version de référence : RGAA 4.1.2, la version officielle en vigueur (le RGAA 5
 | 13.2 | Pas de nouvelle fenêtre sans action | Validé (contrôle interne) | Un nouvel onglet ne s'ouvre qu'au clic sur un lien vers un autre site, annoncé avant. |
 | 13.3 | Document bureautique accessible | NA | Aucun document bureautique (la vidéo téléchargeable n'en est pas un). |
 | 13.4 | Version accessible équivalente | NA | Idem. |
-| 13.5 | Contenu cryptique avec alternative | Validé (contrôle interne) | « Aa » est caché aux lecteurs d'écran et suivi du mot « Affichage ». Aucun émoji. |
+| 13.5 | Contenu cryptique avec alternative | Validé (contrôle interne) | « Aa » est caché aux lecteurs d'écran et suivi du mot « Accessibilité ». Aucun émoji. |
 | 13.6 | Alternative pertinente | Validé (contrôle interne) | Idem. |
 | 13.7 | Pas de flash | À vérifier | Aucun dans l'interface ; les vidéos n'ont pas été analysées image par image. |
 | 13.8 | Contenu en mouvement contrôlable | Validé (contrôle interne) | Aucune animation ni carrousel ; les vidéos ne démarrent qu'à la demande. |

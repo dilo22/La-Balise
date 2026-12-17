@@ -1,8 +1,5 @@
-// Réglages d'affichage de La Balise.
-// Chargé dans <head> : les réglages s'appliquent avant l'affichage de la page.
-// Ils restent sur l'appareil (localStorage, clés « balise-taille », « balise-espacement »,
-// « balise-police », « balise-contraste »). Rien n'est envoyé.
-// Le site est accessible sans ces réglages : ils ajoutent du confort, ils ne remplacent rien.
+// Chargé avant le premier rendu pour éviter un changement de thème au démarrage.
+// Seules les préférences connues sont conservées dans le navigateur.
 var Reglages = (function () {
   "use strict";
 
@@ -11,10 +8,14 @@ var Reglages = (function () {
     taille: ["100", "125", "150", "200"],
     espacement: ["normal", "large"],
     police: ["normale", "dys"],
-    contraste: ["normal", "fort"]
+    contraste: ["normal", "fort"],
+    theme: ["nuit", "clair"],
+    liens: ["normal", "soulignes"],
+    mouvement: ["normal", "reduit"]
   };
   // La première valeur est l'affichage normal, sauf si le téléphone demande déjà plus de contraste.
-  var NORMAL = { taille: "100", espacement: "normal", police: "normale", contraste: "normal" };
+  var NORMAL = {};
+  Object.keys(CHOIX).forEach(function (nom) { NORMAL[nom] = CHOIX[nom][0]; });
   if (window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches) NORMAL.contraste = "fort";
 
   var reglages = {};
@@ -46,49 +47,58 @@ var Reglages = (function () {
   document.addEventListener("DOMContentLoaded", function () {
     var bouton = document.getElementById("ouvrir-reglages");
     var panneau = document.getElementById("reglages");
-    var retour = document.getElementById("affichage-normal");
-    var annonce = document.getElementById("annonce");
+    var annonce = document.getElementById("etat-reglages");
+    var modal = typeof panneau.showModal === "function";
 
     rafraichir = function () {
       appliquer();
-      var modifie = false;
-      Object.keys(reglages).forEach(function (nom) {
-        if (reglages[nom] !== NORMAL[nom]) modifie = true;
-        panneau.querySelectorAll('[name="' + nom + '"]').forEach(function (champ) {
-          champ.checked = champ.value === reglages[nom];
-        });
+      panneau.querySelectorAll("input").forEach(function (champ) {
+        champ.checked = champ.value === reglages[champ.name];
       });
-      retour.hidden = !modifie;
     };
 
-    function ouvrir(oui) {
-      panneau.hidden = !oui;
-      bouton.setAttribute("aria-expanded", String(oui));
-      if (oui) document.getElementById("reglages-titre").focus();
-      else bouton.focus();
+    function fermer() {
+      if (modal && panneau.open) panneau.close();
+      panneau.hidden = true;
+      bouton.setAttribute("aria-expanded", "false");
+      bouton.focus();
     }
 
     bouton.hidden = false;
-    bouton.addEventListener("click", function () { ouvrir(panneau.hidden); });
-    document.getElementById("fermer-reglages").addEventListener("click", function () { ouvrir(false); });
-    panneau.addEventListener("keydown", function (e) { if (e.key === "Escape") ouvrir(false); });
-
+    bouton.addEventListener("click", function () {
+      if (!panneau.hidden) { fermer(); return; }
+      panneau.hidden = false;
+      panneau.scrollTop = 0;
+      if (modal) panneau.showModal();
+      else panneau.setAttribute("role", "region");
+      bouton.setAttribute("aria-expanded", "true");
+      document.getElementById("reglages-titre").focus();
+    });
+    document.getElementById("fermer-reglages").addEventListener("click", fermer);
+    document.getElementById("terminer-reglages").addEventListener("click", fermer);
+    panneau.addEventListener("cancel", function (e) { e.preventDefault(); fermer(); });
+    panneau.addEventListener("keydown", function (e) {
+      if (!modal && e.key === "Escape") fermer();
+    });
+    panneau.addEventListener("click", function (e) {
+      if (e.target !== panneau) return;
+      var r = panneau.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) fermer();
+    });
+    window.addEventListener("hashchange", function () { if (!panneau.hidden) fermer(); });
     panneau.addEventListener("change", function (e) {
       var champ = e.target;
+      if (!CHOIX[champ.name]) return;
       var avant = champ.getBoundingClientRect().top;
-      changer(champ.name, champ.value);
+      changer(champ.name, champ.checked ? champ.value : CHOIX[champ.name][0]);
       annonce.textContent = "";
       rafraichir();
-      // Le choix touché reste au même endroit de l'écran, même si le texte grandit.
-      window.scrollBy(0, champ.getBoundingClientRect().top - avant);
+      panneau.scrollTop += champ.getBoundingClientRect().top - avant;
     });
-
     document.getElementById("bouton-normal").addEventListener("click", function () {
       reinitialiser();
-      if (!panneau.hidden) ouvrir(false);
-      annonce.textContent = "L'affichage est redevenu normal.";
+      annonce.textContent = "Réglages réinitialisés.";
     });
-
     rafraichir();
   });
 

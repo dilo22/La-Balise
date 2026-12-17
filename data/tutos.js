@@ -9,6 +9,7 @@
 //
 // TUTOS : une fiche par question.
 //   titre, resume  : la question et une phrase qui dit à quoi elle sert
+//   photo          : nom de couverture dans assets/photos, sans .webp (par défaut, celui de la rubrique)
 //   mots           : autres mots que les gens peuvent écrire dans « Chercher » (« Sécu », « Pôle emploi »)
 //   video          : null, ou les fichiers de la vidéo déjà tournée :
 //                    { mp4, webm, affiche, soustitres, duree (en secondes), octets (poids réel du MP4) }
@@ -72,6 +73,7 @@ var TUTOS = {
   // ---------- Prendre le bus ----------
 
   "appli-mistral": {
+    photo: "appli-mistral",
     rubrique: "se-deplacer",
     titre: "Comment installer l'appli Mistral ?",
     resume: "Pour préparer vos trajets sur votre téléphone",
@@ -96,6 +98,7 @@ var TUTOS = {
   },
 
   "ticket-mistral": {
+    photo: "ticket-mistral",
     rubrique: "se-deplacer",
     titre: "Comment acheter mon ticket de bus ?",
     resume: "Et le valider. Avec l'appli, ou sans l'appli",
@@ -221,6 +224,7 @@ var TUTOS = {
   },
 
   "rdv-doctolib": {
+    photo: "rdv-doctolib",
     rubrique: "sante",
     titre: "Comment prendre un rendez-vous sur Doctolib ?",
     resume: "Pour voir un médecin, un dentiste ou un autre soignant",
@@ -297,6 +301,7 @@ var TUTOS = {
   },
 
   "prime-activite": {
+    photo: "prime-activite",
     rubrique: "aides",
     titre: "Comment faire une simulation de prime d'activité ?",
     resume: "Une aide pour les personnes qui travaillent avec un petit salaire",
@@ -328,6 +333,7 @@ var TUTOS = {
   },
 
   "declaration-caf": {
+    photo: "declaration-caf",
     rubrique: "aides",
     titre: "Comment faire ma déclaration trimestrielle à la CAF ?",
     resume: "Tous les 3 mois, pour la prime d'activité ou le RSA",
@@ -453,6 +459,7 @@ var TUTOS = {
   },
 
   "reduire-pdf": {
+    photo: "reduire-pdf",
     rubrique: "documents",
     titre: "Comment réduire la taille d'un fichier PDF ?",
     resume: "Quand un site répond « fichier trop lourd »",

@@ -54,7 +54,8 @@ async function extrait(response, range) {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(ROOT)) return;
-  const path = request.url.slice(ROOT.length).split('?')[0] || 'index.html';
+  // Une recharge de /#horaires-mistral doit retrouver la même page que /.
+  const path = request.url.slice(ROOT.length).split(/[?#]/)[0] || 'index.html';
   if (FILES.includes(path)) {
     // Sur le serveur de développement, un git pull peut modifier le catalogue
     // sans modifier ce fichier. Préférer le disque quand le serveur répond.
@@ -79,8 +80,8 @@ self.addEventListener('fetch', event => {
     }
     event.respondWith(caches.open(SHELL).then(async cache =>
       (await cache.match(ROOT + path)) || fetch(request)));
-  } else if (path.startsWith('assets/fonts/')) {
-    // Police choisie dans les réglages : gardée après le premier chargement.
+  } else if (path.startsWith('assets/photos/') || path.startsWith('assets/fonts/')) {
+    // Polices facultatives et photos uniquement lorsqu'elles ont été consultées.
     event.respondWith(caches.open(SHELL).then(async cache => {
       const stored = await cache.match(request.url);
       if (stored) return stored;
