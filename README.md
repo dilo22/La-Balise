@@ -1,71 +1,74 @@
 # La Balise
 
-Plateforme simple et accessible pour accompagner les habitants dans le numérique.
-Site statique (HTML, CSS, JavaScript) publié gratuitement avec GitHub Pages.
+Le volet « ON avance » du projet ON : des tutoriels gratuits, étape par étape, pour faire ses démarches sur Internet, et des lieux d'aide dans la métropole Toulon Provence Méditerranée.
+Site statique (HTML, CSS, JavaScript, sans framework ni étape de construction), publié par GitHub Pages sur https://labalise.info.
+
+Sans compte, sans cookie, sans mesure d'audience, sans service extérieur.
+
+## Interface « Phare de nuit — Méditerranée »
+
+L’accueil présente trois tutoriels vidéo, avec leur durée et le nombre d’étapes, puis les sept démarches et l’aide en personne. La carte et la liste des communes se répondent au survol et au clavier. Les images des étapes restent à côté du texte sur grand écran et passent dessous sur téléphone.
+
+Le bouton **Accessibilité** permet de passer du thème nuit au thème clair, de modifier la taille et l’espacement du texte, de choisir OpenDyslexic, de renforcer le contraste, de souligner les liens et de limiter les animations. **Réinitialiser** rétablit les préférences par défaut. Le contraste renforcé donne la priorité à la lisibilité en noir et blanc.
+
+La recherche de l’accueil couvre les tutoriels et les lieux. Celle du catalogue se limite aux tutoriels et peut se combiner avec les filtres de sujet et de vidéo. Les filtres restent en mémoire pendant la navigation. Le rechargement de la page les efface.
+
+Les photos d’illustration sont servies localement au format WebP. Les films, leurs sous-titres et les captures pédagogiques d’origine restent distincts.
 
 ## Structure
 
 ```
-index.html        Page d'accueil
-css/              Base, navigation, accueil, tutoriels, aide et contraste
-data/tutos.js     Contenu des tutoriels et rubriques
-data/lieux.js     Lieux d’aide et mairies des communes
-data/contours.js  Contours IGN de la carte
-js/main.js        Navigation, focus et retour aux résultats
-js/vues.js        Affichage des pages
-js/lecteur.js     Lecteur vidéo natif
-js/recherche.js   Recherche locale
-js/carte.js       Carte interactive
-js/reglages.js    Préférences d’affichage
-assets/icons/     Icône du site
-assets/fonts/     Polices locales et licences
-tests/            Contrôles sans dépendances
-.github/workflows/pages.yml   Déploiement automatique
+index.html            La page unique : en-tête, accueil, pied de page, pages d'information (<template>)
+css/site.css          Toute la mise en page, aux couleurs de la charte ON
+data/tutos.js         Besoins de l'accueil (RUBRIQUES) et tutoriels (TUTOS)
+data/lieux.js         Lieux d'aide, mairies et communes
+data/contours.js      Contours IGN de la carte
+js/main.js            Navigation entre les pages, focus, « Effacer »
+js/vues.js            Construction de chaque page à partir des données
+js/recherche.js       Recherche sur l'appareil (fautes, accents, synonymes)
+js/lecteur.js         Commandes de la vidéo et texte de la vidéo
+js/ecouter.js         « Écouter les étapes » (voix de l'appareil seulement)
+js/reglages.js        Réglages d’accessibilité
+js/carte.js           Carte des communes (toujours doublée par une liste)
+js/icones.js          Pictos
+js/hors-ligne.js      Lecture sans Internet, vidéos gardées, installation
+sw.js                 Service worker
+assets/               Logo et icônes officiels, polices, vidéos, sous-titres, captures des étapes
+scripts/preparer.cjs  Prépare le dossier publié (dist)
+scripts/medias.sh     Fabrique les images tirées des vidéos (ffmpeg)
+tests/                Tests Node.js, sans dépendance
+docs/                 Rapport de refonte, grille RGAA, guide pour modifier les contenus
 ```
 
-## Tester en local
-
-Depuis la racine du dépôt, lance les contrôles avec Node.js puis démarre le serveur local.
+## Travailler en local
 
 ```
-node --test tests/site.test.cjs
+node --test tests/*.test.cjs
 python3 -m http.server 8000
 ```
 
-puis va sur http://localhost:8000.
+puis ouvrir http://127.0.0.1:8000. Node.js 20 ou plus récent.
 
-## Déployer avec GitHub Pages (une seule fois)
+Utiliser des chemins relatifs (`css/site.css`, pas `/css/site.css`).
 
-1. Sur GitHub, ouvre le dépôt, puis **Settings** > **Pages**.
-2. Dans **Build and deployment** > **Source**, choisis **GitHub Actions**.
-3. C'est tout : à chaque `push` sur la branche `main`, le site est mis en ligne
-   automatiquement. Tu peux suivre le déploiement dans l'onglet **Actions**.
+## Modifier les contenus
 
-Le site sera disponible à l'adresse :
-https://dilo22.github.io/La-Balise/
+Voir [docs/guide-contenus.md](docs/guide-contenus.md) : tutoriels, vidéos, lieux d'aide, pages d'information.
 
-> Astuce : comme le site est servi depuis `/La-Balise/`, utilise des chemins
-> relatifs (`css/style.css`, pas `/css/style.css`).
+## Lecture sans Internet
 
-## Vidéos
+Le service worker garde les fichiers du site et le texte des vidéos dès la première visite. Les vidéos ne sont gardées que si la personne touche « Garder la vidéo sur cet appareil ». Il fonctionne en HTTPS et en local sur 127.0.0.1 ou localhost.
 
-Sept tutoriels ont une version MP4 et WebM, une vignette créée avec le logo de La Balise et des sous-titres VTT. Les chemins sont déclarés dans `data/tutos.js`. Les fiches sans vidéo restent disponibles. Ouvrir `/#videos` sur le serveur local pour vérifier les lecteurs. Le dossier medias-prives est ignoré et n’est plus nécessaire.
+Pour tester : ouvrir une fiche avec vidéo, toucher « Garder la vidéo », attendre « C'est fait », couper la connexion, recharger, lancer la vidéo.
 
-## Installation et hors connexion
+Un nouveau fichier JavaScript ou CSS doit être ajouté à `FILES` dans `sw.js`. Si le contenu d'une vidéo change, lui donner un nouveau nom de fichier.
 
-Le manifeste utilise le chemin relatif du site. Le service worker fonctionne sur HTTPS et en local sur 127.0.0.1 ou localhost. Garder la même adresse et le même port pour retrouver les copies enregistrées. Une adresse locale de l’ordinateur ne permet pas l’installation sur un téléphone distant.
+## Publier
 
-1. Ouvrir le site avec une connexion et attendre le message en bas de page.
-2. Choisir « Garder hors connexion » sous une vidéo disponible. Attendre la confirmation.
-3. Couper la connexion puis recharger la page. Tester la recherche, la carte, une fiche et la lecture de la vidéo choisie. Les liens externes nécessitent Internet.
-4. Utiliser « Retirer de cet appareil » pour effacer la copie du navigateur. Les fichiers téléchargés séparément restent dans le dossier de téléchargement.
+GitHub Actions (`.github/workflows/pages.yml`) lance les tests sur `develop` et `main`, puis, sur `main` seulement, `node scripts/preparer.cjs` et la publication. Le script ne publie que les fichiers déclarés, écrit les listes « À découvrir » et « Je veux… » directement dans la page publiée et donne au cache une version calculée à partir des fichiers.
 
-Mettre à jour FILES dans sw.js si nécessaire. Pour une publication, scripts/preparer.cjs calcule automatiquement la version du cache. Fermer les anciens onglets pour laisser la nouvelle version prendre la main. Le cache des vidéos est séparé du cache de l’interface. Utiliser de nouveaux noms de fichiers si le contenu d’une vidéo change.
+Avant la mise en service publique : voir les points à valider dans [docs/rapport-refonte.md](docs/rapport-refonte.md).
 
-Tests avec Node.js 20 ou plus récent : `node --test tests/site.test.cjs tests/hors-ligne.test.cjs`.
+## Accessibilité
 
-## Préparer la publication
-
-Exécuter `node --test tests/site.test.cjs tests/hors-ligne.test.cjs` puis `node scripts/preparer.cjs` avec un dossier dist absent ou vide. La sortie dist est réservée au site public. Seuls les médias déclarés dans les fiches sont inclus. Les dossiers de travail, les tests et les archives privées sont exclus.
-
-GitHub Actions lance les contrôles sur develop et main. Seule main peut déployer. Avant de fusionner, confirmer les informations de l’éditeur, relire les liens Mistral et vérifier les parcours sur téléphone.
+Site non conforme au RGAA 4.1.2 tant qu'aucun audit n'a été fait. Ce qui a été vérifié : [docs/grille-rgaa.md](docs/grille-rgaa.md).

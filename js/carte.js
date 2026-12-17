@@ -70,7 +70,7 @@ var Carte = (function () {
     var noms = {};
     Object.keys(CONTOURS.communes).forEach(function (cle) { noms[cle] = CONTOURS.communes[cle].etiquette; });
     return figure("", [5, 5, 925, 655],
-      "Carte des 12 communes. Les mêmes villes sont dans la liste.", fond(ici, 31, noms));
+      "Carte des 12 communes de la métropole. Les mêmes communes sont dans la liste.", fond(ici, 31, noms));
   }
 
   // Écarte les numéros qui se chevauchent. Un trait les relie au point exact.
@@ -120,12 +120,37 @@ var Carte = (function () {
     return '<div class="exploration"><div class="detail-plan">' +
       figure("commune-seule", cadre, titre, dessin) + '</div>' +
       '<div class="ensemble" hidden>' + metropole(cle) + '</div>' +
-      '<div class="outils-plan"><button type="button" class="ensemble-btn">Voir les 12 villes</button>' +
+      '<div class="outils-plan"><button type="button" class="ensemble-btn">Voir les 12 communes</button>' +
       '<button type="button" class="recentrer" hidden>Recentrer</button></div>' +
       '<p class="indication">Faites glisser la carte pour la déplacer.</p></div>';
   }
 
+  // La carte et la liste suivent le même choix, au pointeur comme au clavier.
+  function lierCommunes(territoire) {
+    var liens = territoire.querySelectorAll("a.commune");
+    var zones = territoire.querySelectorAll("[data-commune]");
+    function reperer(cle) {
+      liens.forEach(function (a) { a.classList.toggle("reperee", a.hash === "#" + cle); });
+      zones.forEach(function (zone) { zone.classList.toggle("reperee", zone.getAttribute("data-commune") === cle); });
+    }
+    function retablir() {
+      var actif = document.activeElement;
+      reperer(territoire.contains(actif) && actif.hash ? actif.hash.slice(1) : "");
+    }
+    liens.forEach(function (a) {
+      a.onfocus = a.onmouseenter = function () { reperer(a.hash.slice(1)); };
+      a.onmouseleave = retablir;
+      a.onblur = function () { reperer(""); };
+    });
+    zones.forEach(function (zone) {
+      zone.onmouseenter = function () { reperer(zone.getAttribute("data-commune")); };
+      zone.onmouseleave = retablir;
+    });
+  }
+
   function activer(page) {
+    var territoire = page.querySelector(".territoire");
+    if (territoire) lierCommunes(territoire);
     var bloc = page.querySelector(".exploration");
     if (!bloc) return;
     var detail = bloc.querySelector(".detail-plan");
@@ -144,7 +169,7 @@ var Carte = (function () {
       recentrer.hidden = true;
       ensemble.hidden = true;
       detail.hidden = false;
-      bouton.textContent = "Voir les 12 villes";
+      bouton.textContent = "Voir les 12 communes";
       indication.textContent = "Faites glisser la carte pour la déplacer.";
     }
     recentrer.onclick = function () {
@@ -157,7 +182,7 @@ var Carte = (function () {
       ensemble.hidden = false;
       recentrer.hidden = true;
       bouton.textContent = "Revoir les lieux";
-      indication.textContent = "Touchez une ville pour voir ses adresses.";
+      indication.textContent = "Touchez une commune pour voir ses adresses.";
     };
 
     // Attendre un vrai mouvement avant de capturer le pointeur pour préserver les clics.

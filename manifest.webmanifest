@@ -2,13 +2,13 @@
   "id": "./",
   "name": "La Balise",
   "short_name": "La Balise",
-  "description": "Des tutoriels et des lieux d’aide pour vos démarches du quotidien.",
+  "description": "Des tutoriels gratuits, étape par étape, pour faire vos démarches sur Internet. Et des lieux d’aide près de chez vous, dans la métropole de Toulon.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F3F6F8",
-  "theme_color": "#F3F6F8",
+  "background_color": "#14145E",
+  "theme_color": "#14145E",
   "icons": [
     {"src":"assets/icons/balise-192.png","sizes":"192x192","type":"image/png"},
     {"src":"assets/icons/balise-512.png","sizes":"512x512","type":"image/png"}

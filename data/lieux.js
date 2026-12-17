@@ -52,13 +52,24 @@ var LIEUX = {
   "ccas-saint-mandrier": { type: "ccas", nom: "CCAS de Saint-Mandrier", adresse: "Place des Résistants, 83430 Saint-Mandrier-sur-Mer", tel: "04 94 11 24 56", position: [43.077395, 5.928659] }
 };
 
+// « nom » : l'étiquette affichée sur chaque lieu. « texte » : ce qu'on y fait, en une ou deux phrases.
 var TYPES_LIEUX = {
-  "france-services": "On vous aide à faire vos démarches : CAF, impôts, Ameli, France Travail. C'est gratuit.",
-  "mairie": "Pour les actes de naissance, l'école, les élections et la vie de la ville.",
-  "ccas": "C'est le service social de la ville. On vous dit quelles aides existent pour vous."
+  "france-services": {
+    nom: "France Services",
+    texte: "On vous aide à faire vos démarches : CAF, impôts, Ameli, France Travail. C'est gratuit."
+  },
+  "ccas": {
+    nom: "CCAS, le service social de la ville",
+    texte: "CCAS veut dire « centre communal d'action sociale ». On vous dit quelles aides existent pour vous."
+  },
+  "mairie": {
+    nom: "Mairie",
+    texte: "Pour les actes de naissance, l'école, les élections et la vie de la ville. Appelez pour savoir quels papiers apporter et s'il faut un rendez-vous."
+  }
 };
 
-// « voisin » : pas de France Services dans la commune, on indique la plus proche.
+// Une page par commune : ses lieux, puis sa mairie (MAIRIES, même clé avec « ville- »),
+// puis « voisin » : quand la commune n'a pas de France Services, on indique la plus proche.
 var COMMUNES = {
   "aide-carqueiranne": { nom: "Carqueiranne", lieux: ["ccas-carqueiranne"], voisin: "fs-la-garde" },
   "aide-hyeres": { nom: "Hyères", lieux: ["fs-hyeres", "ccas-hyeres"] },
@@ -74,8 +85,8 @@ var COMMUNES = {
   "aide-toulon": { nom: "Toulon", lieux: ["fs-beaucaire", "fs-sainte-musse", "ccas-toulon"] }
 };
 
-// Mairies, pour la page « Ma ville ». Même annuaire officiel, relu le 14 décembre 2026.
-// La clé reprend celle de COMMUNES : « ville-toulon » va avec « aide-toulon ».
+// Mairies, affichées sur la page de chaque commune. Même annuaire officiel, relu le 14 décembre 2026.
+// La clé reprend celle de COMMUNES : « ville-toulon » va avec « aide-toulon ». « site » : le site de la ville.
 var MAIRIES = {
   "ville-carqueiranne": {
     type: "mairie", nom: "Mairie de Carqueiranne",
