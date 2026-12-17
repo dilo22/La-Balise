@@ -138,15 +138,38 @@
   </main>
 
   <footer class="pied">
+    <!-- Silhouette décorative de la rade, dessinée au trait. -->
+    <svg class="rade" viewBox="0 0 1440 132" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <path class="relief" d="M0 48L26 45 39 38 62 39 74 34 96 33 131 24 170 20 181 22 202 14 220 20 251 18 270 26 296 29 309 34 333 37 350 44 369 45 408 58 446 63 455 61 492 68 511 66 543 72 576 70 631 87 710 96 787 101H0ZM830 101L892 93 940 92 975 84 1008 85 1040 76 1092 83 1149 78 1194 81 1286 57 1324 58 1340 52 1393 57 1440 30V102Z"/>
+      <path class="cote" d="M0 72L74 70 109 58 133 61 165 50 213 46 250 58 267 58 310 73 347 75 371 69 417 77 458 79 532 94 640 99V104H0ZM1020 104L1067 99 1124 98 1183 83 1238 86 1324 74 1357 63 1440 67V104Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Quai, mâts et maisons -->
+        <path d="M0 96H30V78h18V88h11V70h17V91h6V78h16V66h13V81h19v-9l12-6 12 6v9h14V65h6l6-11 6 11h5v20h11v-9h17v10h16V73h16v9h16v12h16m-223-17h15m92-12h25M90 86v4m14-18v4m38-1v3m38-9v6m65 3v4m-232 20h529m87 0h67m33 0h133"/>
+        <path d="M266 94h66l-8 6h-49zM289 94V43l-18 49m18-45 24 45M316 94V58l13 34M346 94h43l-6 6h-32zM357 94V65m0 2 20 25m31 1h51l-5 7h-39zM431 93V51l-16 40m16-36 22 36M468 98h34m-21-2V71l12 23"/>
+        <!-- Voilier, silhouettes de mouettes -->
+        <path d="M729 99h92l-12 9h-66zM773 97V17m-4 9q-28 30-33 66h33zm9 20 34 46h-34z"/>
+        <path d="M537 34q11-4 18 5 5-11 18-12m15 19q8-2 13 4 4-7 11-8m382 4q9-5 16 2 3-10 13-11"/>
+        <!-- Le phare et la jetée -->
+        <path d="M933 104h204l9-6 15-1 13-7 26 2 16-10 12 4 34-5 14 5 60-3 13 4 34-8 57 2M1194 89l5-52h18l5 46m-28-47h28v-5h-28zm5-6V19h18v11m-21-12 12-7 12 7zM1208 11V6m0 37v5m0 12v4m-3 24V77h6v8M1222 65h21v17m-21-17 10-7 14 7m-12 5v4"/>
+        <path d="M1138 104h300M1199 25l-162-7m276 68V64m1 7-15-12m14 14 14-13m-39-4q-2-8 10-8 6-10 22-6 18-2 18 13-1 8-21 7h-20q-9-1-9-6z"/>
+        <path opacity=".55" d="M16 113h90m28 3h110m-50 8h64m25-16h32m4 7h53m12-3h54m-13 7h37m55-9h81m67 6h22m-85 6h35m87-9h41m17 2h20m-57 7h48m56-10h64m20 7h109m30-7h59m27 3h130m25-3h51m16 7h60m-244 5h53"/>
+      </g>
+    </svg>
     <p class="reseau" id="reseau" role="status"></p>
-    <nav aria-label="Informations sur le site">
-      <ul>
-        <li><a href="#hors-ligne">Utiliser La Balise sans Internet</a></li>
-        <li><a href="#a-propos">Qui sommes-nous&nbsp;?</a></li>
-        <li><a href="#confidentialite">Vos données</a></li>
-        <li><a href="#accessibilite">Accessibilité&nbsp;: non conforme</a></li>
-      </ul>
-    </nav>
+    <div class="bas-de-page">
+      <a class="marque" href="#accueil">
+        <img src="assets/icons/logo-96.png" width="48" height="48" alt="">
+        <span>La Balise<span class="lecteur">, accueil</span></span>
+      </a>
+      <nav aria-label="Informations sur le site">
+        <ul>
+          <li><a href="#a-propos">Qui sommes-nous&nbsp;?</a></li>
+          <li><a href="#hors-ligne">Utiliser La Balise sans Internet</a></li>
+          <li><a href="#confidentialite">Vos données</a></li>
+          <li><a href="#accessibilite">Accessibilité&nbsp;: non conforme</a></li>
+        </ul>
+      </nav>
+    </div>
     <p>La Balise est le volet «&nbsp;ON avance&nbsp;» du projet ON, imaginé par l'agence Com'Osé pour la métropole Toulon Provence Méditerranée.</p>
     <p>Gratuit, sans inscription, sans publicité. Ce n'est pas un site de l'administration.</p>
   </footer>
